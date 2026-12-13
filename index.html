@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <div class="st"><i>4</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>Agregar a pantalla de inicio</span></div></div>
 </div>
 <button class="big" id="instBtn" style="display:none;width:min(400px,100%)">Instalar</button>
-<button class="link" id="instSkip" style="width:min(400px,100%)">Seguir en el navegador</button>
+<button class="link" id="instSkip" style="width:min(400px,100%)">Volver</button>
 </section>
 <section class="scr" id="hi">
 <h1>Guardá tu historial</h1>
@@ -106,6 +106,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
 </div>
 <p id="hBal" class="dim"></p>
+<button class="link" id="bInst" style="display:none;width:min(440px,100%)">Agregar a la pantalla de inicio</button>
 <button class="link" id="gLater" style="display:none;width:min(440px,100%)">Entrar con Google para guardar tu historial</button>
 <button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
 </section>
@@ -263,11 +264,11 @@ function home(){
  document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
  $("cxTxt").textContent=cx?"Sin estudio previo, muchas lesiones o hallazgos dudosos.":"Con estudio previo, pocas lesiones y sin hallazgos dudosos.";
  $("gSin").textContent=`Objetivo ${gl("sin")} minutos`;$("gCon").textContent=`Objetivo ${gl("con")} minutos`;
- if(!STAND&&(IOS||dp)&&!get("petInst",false)){$("instIos").style.display=IOS?"":"none";$("instBtn").style.display=dp&&!IOS?"":"none";show("inst");return}
  if(CLOUDX&&!C.ready){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("show"));return}
  if(cloudOn()&&!C.user&&!get("petGuest",false)){$("gErr").textContent="";show("hi");return}
  const nm=get("petName","");
  if(!C.user&&!nm){show("nm");setTimeout(()=>$("iNm").focus(),50);return}
+ $("bInst").style.display=!STAND&&(IOS||dp)?"":"none";
  $("gLater").style.display=cloudOn()&&!C.user?"":"none";
  $("out").style.display=C.user?"":"none";
  $("hName").textContent=nm?"Hola, "+nm:"Hola";
@@ -347,8 +348,9 @@ function arm(b,txt,fn){if(b.dataset.a){fn();delete b.dataset.a;return}b.dataset.
 $("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
 $("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);$("delAll").textContent="Borrar todo el historial";stats()});
 $("hist").addEventListener("click",e=>{const b=e.target.closest(".he");if(b)detail(+b.dataset.t)});
-$("instSkip").onclick=()=>{put("petInst",true);home()};
-$("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;put("petInst",true);home()};
+$("instSkip").onclick=home;
+$("bInst").onclick=()=>{if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
+$("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;home()};
 $("guest").onclick=()=>{$("iNm").value=get("petName","");show("nm");setTimeout(()=>$("iNm").focus(),50)};
 $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value.trim();if(v){put("petName",v);put("petGuest",true);home()}});
 $("gLater").onclick=()=>{$("gErr").textContent="";show("hi")};
