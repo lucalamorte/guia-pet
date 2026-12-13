@@ -103,6 +103,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button class="ic tright" id="bMenu" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
 <div class="menu" id="menu" hidden>
 <button id="bStats"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Historial y estadísticas</button>
+<button id="bCfg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/></svg>Ajustar pasos</button>
 <button id="bInst"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Agregar a pantalla de inicio</button>
 <button id="gLater"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H3"/></svg>Entrar con Google</button>
 <button id="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg>Cerrar sesión</button>
@@ -230,6 +231,29 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <div class="rows" id="dRows"></div>
 </section>
 
+<section class="scr" id="cfg">
+<div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="con" aria-pressed="true">Con preinforme</button><button data-v="sin" aria-pressed="false">Sin preinforme</button></div><button class="ic" id="cReset" aria-label="Volver a los pasos de fábrica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button></div>
+<div class="ctot" id="cTot"></div>
+<div class="clist" id="cList"></div>
+<div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</section>
+<style>
+#cfg{gap:12px}
+.ctot{text-align:center;font-size:15px;color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
+.ctot b{color:var(--ink);font-size:20px}
+.clist{flex:1 1 0;min-height:0;width:min(620px,100%);margin:0 auto;display:flex;flex-direction:column}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);min-height:68px}
+.ct{display:flex;flex-direction:column}
+.ct input{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:3px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
+.ct input.cs{font-weight:400;color:var(--dim)}
+.ct input:focus{outline:none;border-bottom-color:var(--acc)}
+.tm{display:flex;align-items:center}
+.tm b{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
+.tm button{width:40px;height:44px;font-size:22px;color:var(--acc)}
+.cr .x{width:40px;height:44px;display:grid;place-items:center;color:var(--warn);border-radius:50%}
+.cr .x[data-a]{background:var(--warn);color:#fff}
+@media (orientation:landscape) and (max-height:600px){.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.cr{min-height:60px}}
+</style>
 <style>
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
 .ic{background:none;width:44px;height:44px;color:var(--ink)}
@@ -264,7 +288,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 {
 /* Abrir el link con #reset borra los datos de este navegador y muestra el recorrido desde cero (para probar). */
 if(location.hash==="#reset"){try{localStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname)}
-const S=[
+const DEF=[
 {n:"Leé la historia",t:"Primario, tratamientos, pregunta clínica",s:60,c:30},
 {n:"Chequeá la técnica",t:"Glucemia, captación, artefactos",s:30,c:15},
 {n:"Mirá el MIP",t:"Tu impresión antes de leer nada",s:60,c:45},
@@ -277,6 +301,14 @@ const S=[
 {n:"Escribí la conclusión",t:"Primera línea: responder la pregunta",s:90,c:30},
 {n:"Controlá y firmá",t:"Lateralidad, coherencia, hallazgo crítico avisado",s:30,c:15}
 ];
+DEF.forEach((x,i)=>x.id="d"+i);
+const NAME2ID=Object.fromEntries(DEF.map(x=>[x.n,x.id]));
+/* Pasos editables por modo: si no hay ajustes guardados, se usan los de fábrica. b = segundos base (paciente simple). */
+let CFG={};
+const defMode=m=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:m==="sin"?x.s:x.c}));
+const stepsOf=m=>CFG[m]||defMode(m);
+const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
+function saveCfg(){put("petCfg",CFG);C.saveCfg(CFG)}
 const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
 const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
 const CX=[1,5/3],CXN=["Simple","Complejo"];
@@ -289,9 +321,10 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){ret
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const H=()=>get("petHist",[]);
+CFG=get("petCfg",{});
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
 const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>',PL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const C={user:null,ready:false,save(){},del(){},delAll(){}};window.PET_C=C;
+const C={user:null,ready:false,save(){},del(){},delAll(){},saveCfg(){}};window.PET_C=C;
 const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
 const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -303,8 +336,7 @@ window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;C.ready=true;
  if(!$("run").classList.contains("show"))home()});
 window.addEventListener("pet-err",e=>{$("gErr").textContent=e.detail});
 let cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
-function dur(x,m,c){return Math.round((m==="sin"?x.s:x.c)*CX[c]/5)*5}
-function gl(m){return Math.round(S.reduce((a,x)=>a+dur(x,m,cx),0)/60)}
+function gl(m){const t=stepsOf(m).reduce((a,x)=>a+scale(x.b,cx),0);return t%60?f(t):t/60}
 const el=()=>used[k]+(run?now()-t0:0);
 /* Paso salteado: menos de 5 segundos o menos del 10% de su tiempo. */
 function rushed(r){return r.st.filter(s=>s.u<Math.max(5,s.d*.1))}
@@ -334,7 +366,7 @@ let awake=false;const vid=document.createElement("video");vid.muted=true;vid.loo
 async function grab(){if(!awake)return;try{if(navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}try{await vid.play()}catch(e){}}
 function wake(on){awake=on;if(on)grab();else{try{lock&&lock.release()}catch(e){}lock=null;vid.pause()}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")grab()});
-function mk(m,c){return S.map(x=>({...x,d:dur(x,m,c)})).filter(x=>x.d)}
+function mk(m,c){return stepsOf(m).map(x=>({...x,d:scale(x.b,c)}))}
 /* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
 function save(){put("petRun",{mode,cx,k,used,run,t0,at:now()})}
 function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
@@ -365,7 +397,7 @@ function msg(r){const x=state(r);
 function finish(){
  bank();run=false;clearInterval(timer);wake(false);
  put("petRun",null);
- const st=steps.map((s,i)=>({n:s.n,d:s.d,u:Math.round(used[i]*10)/10}));
+ const st=steps.map((s,i)=>({id:s.id,n:s.n,d:s.d,u:Math.round(used[i]*10)/10}));
  const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st};
  const h=H();h.push(r);put("petHist",h.slice(-2000));C.save(r);
  $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);
@@ -378,8 +410,10 @@ function stats(){
  const h=H(),l=h.slice(-20),t=today();
  if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";setTab(0);show("stats");return}
  $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
- const sn={};l.forEach(r=>r.st.forEach(s=>(sn[s.n]=sn[s.n]||[]).push(s.u/s.d)));
- const sr=S.filter(x=>sn[x.n]).map(x=>({n:x.n,r:avg(sn[x.n]),q:sn[x.n].filter(v=>v<.1).length/sn[x.n].length}));
+ const sn={},nm={};l.forEach(r=>r.st.forEach(s=>{const k=s.id||NAME2ID[s.n]||s.n;(sn[k]=sn[k]||[]).push(s.u/s.d);nm[k]=s.n}));
+ [...stepsOf("con"),...stepsOf("sin")].forEach(x=>nm[x.id]=x.n);
+ const order=[...new Set([...stepsOf("con"),...stepsOf("sin")].map(x=>x.id).concat(Object.keys(sn)))];
+ const sr=order.filter(k=>sn[k]).map(k=>({n:nm[k],r:avg(sn[k]),q:sn[k].filter(v=>v<.1).length/sn[k].length}));
 
  const mr=Math.max(1.5,...sr.map(s=>s.r));
  $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
@@ -413,7 +447,7 @@ $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row
  if(e.target.closest(".op")){detail(t);return}
  if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));C.del(t);stats()});return}
  if(e.target.closest(".cx")){const h=H(),r=h.find(x=>x.t===t);if(!r)return;const c=r.c?0:1;
-  r.st=r.st.map(s=>{const x=S.find(y=>y.n===s.n);return x?{...s,d:dur(x,r.m,c)}:s});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
+  const cur=stepsOf(r.m);r.st=r.st.map(s=>{const x=cur.find(y=>y.id===(s.id||NAME2ID[s.n]));return{...s,d:x?scale(x.b,c):Math.round(s.d*CX[c]/CX[r.c||0])}});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
   put("petHist",h);C.save(r);stats()}});
 $("instSkip").onclick=home;
 $("bInst").onclick=()=>{menu(false);if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
@@ -430,6 +464,34 @@ $("bMenu").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});$("sBack").onclick=home;$("dBack").onclick=stats;
 document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;
  if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft")back()});
+/* Pantalla de ajustes: editar título, detalle y tiempo de cada paso; agregar y borrar pasos; volver a los de fábrica. Sin scroll: paginado. */
+let cm="con",cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function cfgOpen(){menu(false);cp=0;cfgDraw();show("cfg");cfgDraw()}
+function cfgList(){if(!CFG[cm])CFG[cm]=defMode(cm);return CFG[cm]}
+function cfgDraw(){
+ document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));
+ const L=stepsOf(cm),box=$("cList");
+ const land=matchMedia("(orientation:landscape) and (max-height:600px)").matches;
+ const per=Math.max(1,Math.floor((box.clientHeight||500)/(land?60:68))*(land?2:1));
+ const pages=Math.max(1,Math.ceil(L.length/per));cp=Math.min(cp,pages-1);
+ $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+scale(x.b,0),0))}</b> en total`;
+ box.innerHTML=L.slice(cp*per,cp*per+per).map((x,j)=>{const i=cp*per+j;return`<div class="cr" data-i="${i}"><div class="ct"><input class="cn" value="${esc(x.n)}" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done"><input class="cs" value="${esc(x.t)}" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done"></div><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button></div>`}).join("");
+ $("cNum").textContent=pages>1?`${cp+1}/${pages}`:"";$("cPrev").style.visibility=cp>0?"visible":"hidden";$("cNext").style.visibility=cp<pages-1?"visible":"hidden";
+ $("cReset").style.visibility=CFG[cm]?"visible":"hidden";
+}
+$("bCfg").onclick=cfgOpen;$("cBack").onclick=home;
+$("cTab").onclick=e=>{const b=e.target.closest("button");if(b){cm=b.dataset.v;cp=0;cfgDraw()}};
+$("cPrev").onclick=()=>{cp--;cfgDraw()};$("cNext").onclick=()=>{cp++;cfgDraw()};
+$("cAdd").onclick=()=>{const L=cfgList();L.push({id:"u"+Date.now(),n:"Nuevo paso",t:"",b:60});saveCfg();cp=99;cfgDraw();const ins=$("cList").querySelectorAll(".cn");const el=ins[ins.length-1];if(el){el.focus();el.select()}};
+$("cReset").onclick=e=>arm(e.currentTarget,"",()=>{delete CFG[cm];saveCfg();cp=0;cfgDraw()});
+$("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=e.target.value.trim();if(v)x.n=v;else e.target.value=x.n}else x.t=e.target.value.trim();saveCfg()});
+$("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const i=+r.dataset.i,L=cfgList();
+ if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),x=L[i],st=x.b>=120?30:15;x.b=Math.max(5,Math.min(1800,x.b+(up?st:-(x.b>120?30:15))));if(x.b<15&&!up)x.b=5;saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+scale(y.b,0),0))}</b> en total`;$("cReset").style.visibility="visible";return}
+ if(e.target.closest(".x")){if(L.length<=1)return;arm(e.target.closest(".x"),"",()=>{L.splice(i,1);saveCfg();cfgDraw()})}});
+addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
+window.addEventListener("pet-cfg",e=>{CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
+
 const R0=get("petRun",null);
 if(R0&&R0.mode&&now()-R0.at<4*3600){mode=R0.mode;cx=R0.c??R0.cx;steps=mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
  $("pause").innerHTML=run?PA:PL;show("run");step();timer=setInterval(tick,250);wake(true)}
@@ -445,18 +507,22 @@ if(firebaseConfig.apiKey){
  try{
   const {initializeApp}=await import(B+"firebase-app.js");
   const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import(B+"firebase-auth.js");
-  const {getFirestore,collection,doc,setDoc,deleteDoc,getDocs,query,orderBy,limit}=await import(B+"firebase-firestore.js");
+  const {getFirestore,collection,doc,setDoc,getDoc,deleteDoc,getDocs,query,orderBy,limit}=await import(B+"firebase-firestore.js");
   const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),C=window.PET_C;
   const col=uid=>collection(db,"users",uid,"studies");
   C.save=r=>{if(C.user)setDoc(doc(col(C.user.uid),String(r.t)),r).catch(()=>{})};
   C.del=t=>{if(C.user)deleteDoc(doc(col(C.user.uid),String(t))).catch(()=>{})};
   C.delAll=h=>{h.forEach(r=>C.del(r.t))};
+  /* Ajustes de pasos: documento "_cfg" sin campo t, así no aparece en el historial (que se ordena por t). */
+  C.saveCfg=c=>{if(C.user)setDoc(doc(col(C.user.uid),"_cfg"),{cfg:JSON.stringify(c)}).catch(()=>{})};
   document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
   document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;signOut(auth)};
   onAuthStateChanged(auth,async u=>{
    if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
    let hist=[];try{const q=await getDocs(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
+   let cfg=null;try{const d=await getDoc(doc(col(u.uid),"_cfg"));if(d.exists())cfg=JSON.parse(d.data().cfg)}catch(e){}
    window.dispatchEvent(new CustomEvent("pet-user",{detail:{uid:u.uid,name:(u.displayName||"").split(" ")[0]||"",hist}}));
+   if(cfg)window.dispatchEvent(new CustomEvent("pet-cfg",{detail:cfg}));else if(Object.keys(JSON.parse(localStorage.getItem("petCfg")||"{}")).length)C.saveCfg(JSON.parse(localStorage.getItem("petCfg")));
   });
  }catch(e){window.CLOUD=false;window.dispatchEvent(new CustomEvent("pet-user",{detail:null}))}
 }
