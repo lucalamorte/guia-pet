@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261213190056">
+<meta name="pet-version" content="20261213190122">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -313,8 +313,6 @@ const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
 const defMode=(m,c)=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
 const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
 function saveCfg(){put("petCfg",CFG);C.saveCfg(CFG)}
-/* Mini Luca: aparece solo en la pantalla final, con su mensaje. */
-const AV='<svg viewBox="0 0 120 120" width="52" height="52" aria-hidden="true"><defs><clipPath id="cl"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#cl)"><rect width="120" height="120" fill="#8aa0ff"/><path d="M12 120c2-21 21-31 48-31s46 10 48 31z" fill="#4a4b52"/><path d="M47 90c4 5 22 5 26 0" stroke="#3c3d43" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="50" y="74" width="20" height="17" rx="7" fill="#eab99d"/><ellipse cx="32" cy="60" rx="5.5" ry="7.5" fill="#eab99d"/><ellipse cx="88" cy="60" rx="5.5" ry="7.5" fill="#eab99d"/><path d="M33 54c0-17 12-28 27-28s27 11 27 28v7c0 17-12 28-27 28S33 78 33 61z" fill="#f3cbb0"/><path d="M38 70c3 14 14 19 22 19s19-5 22-19c-4 9-12 13-22 13s-18-4-22-13z" fill="#d8b29b" opacity=".35"/><path d="M30 62c-3-12-1-24 6-32 7-9 19-13 31-11 12 2 20 10 22 20 2 8 1 16-2 23-1-7-3-12-6-15-8-1-14-5-18-11-5 7-14 11-27 12-2 4-4 9-6 14z" fill="#9a7650"/><path d="M36 50c4-12 14-20 30-20 10 0 17 5 20 12-9-4-19-4-28 1-8 4-15 6-22 7z" fill="#a88259"/><path d="M48 33c6-4 14-5 22-3" stroke="#c49d70" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M45 53c3-2 7-2 10 0M66 53c3-2 7-2 10 0" stroke="#7a5b3d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="50" cy="60" r="2.6" fill="#3b3226"/><circle cx="71" cy="60" r="2.6" fill="#3b3226"/><path d="M60 61v8h-3" stroke="#dba68a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 76c4 3 11 3 15 0" stroke="#c07468" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="43" cy="69" r="3.8" fill="#f3a9a0" opacity=".4"/><circle cx="77" cy="69" r="3.8" fill="#f3a9a0" opacity=".4"/></g></svg>';
 const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
 const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
 const CX=[1,5/3],CXN=["Simple","Complejo"];
@@ -408,7 +406,7 @@ function finish(){
  const h=H();h.push(r);put("petHist",h.slice(-2000));C.save(r);
  $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);
  const x=state(r),pool=x==="ok"?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
- $("eNote").innerHTML=`${AV}<span>${esc(pool[ix].replace(", {n}",get("petName","")?", "+get("petName",""):""))}</span>`;$("eNote").style.visibility=x==="fast"?"hidden":"";
+ $("eNote").innerHTML=`${esc(pool[ix].replace(", {n}",get("petName","")?", "+get("petName",""):""))}<small>Luca</small>`;$("eNote").style.visibility=x==="fast"?"hidden":"";
  const t=today();
  show("end");
 }
