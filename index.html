@@ -46,9 +46,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #nm input{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px;height:60px;border-radius:18px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 18px;text-align:center}
 #inst{justify-content:center;align-items:center;gap:18px;text-align:center}
 #inst h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(420px,100%);margin:4px 0}
-.stp{position:relative;background:var(--soft);border-radius:18px;padding:46px 12px 16px;display:flex;align-items:center;justify-content:center;min-height:150px}
-.stp>i{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 14px Inter;font-style:normal}
+.steps{display:flex;flex-direction:column;gap:22px;width:min(360px,100%);margin:8px 0}
+.stp{display:flex;align-items:center;gap:18px}
+.stp>i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 14px Inter;font-style:normal}
 .mk{width:100%;display:flex;flex-direction:column;gap:6px;font-size:13px}
 .mk .hl{color:var(--ink);outline:2.5px solid var(--acc);outline-offset:2px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .bar{flex-direction:row;align-items:center;gap:4px}
@@ -56,9 +56,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .pill{flex:1;display:flex;align-items:center;gap:4px;background:var(--line);border-radius:16px;padding:4px 6px;color:var(--dim)}
 .pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%}
 .pill em{font-style:normal;font-size:9px;flex:1;overflow:hidden;white-space:nowrap}
-.menu .g{height:12px;border-radius:6px;background:var(--line);opacity:.7}
-.menu .row{display:flex;align-items:center;gap:6px;padding:8px;border-radius:10px;font-weight:600;font-size:12px;line-height:1.2}
-.menu .row svg{flex:none}
+.mm .g{height:12px;border-radius:6px;background:var(--line);opacity:.7}
+.mm .row{display:flex;align-items:center;gap:6px;padding:8px;border-radius:10px;font-weight:600;font-size:12px;line-height:1.2}
+.mm .row svg{flex:none}
 .circ{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .circ span{width:22%;aspect-ratio:1;border-radius:50%;background:var(--line);display:grid;place-items:center}
 .circ small{width:100%;text-align:right;font-weight:600;color:var(--ink);font-size:12px}
@@ -67,9 +67,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <h1>Instalala en tu celular</h1>
 <div class="steps" id="instIos">
 <div class="stp"><i>1</i><div class="mk bar"><span class="c"></span><span class="pill"><b class="hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></b><em>lucalamorte.github.io</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></span><span class="c"></span></div></div>
-<div class="stp"><i>2</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>Compartir</span><span class="g"></span></div></div>
+<div class="stp"><i>2</i><div class="mk mm"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>Compartir</span><span class="g"></span></div></div>
 <div class="stp"><i>3</i><div class="mk circ"><span></span><span></span><span></span><span class="hl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><small>Ver más</small></div></div>
-<div class="stp"><i>4</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>Agregar a pantalla de inicio</span></div></div>
+<div class="stp"><i>4</i><div class="mk mm"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>Agregar a pantalla de inicio</span></div></div>
 </div>
 <button class="big" id="instBtn" style="display:none;width:min(400px,100%)">Instalar</button>
 <button class="link" id="instSkip" style="width:min(400px,100%)">Volver</button>
@@ -192,7 +192,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;flex:none}
 .pager span{min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
 .hist{flex:1;min-height:0;justify-content:flex-start}
-@media (orientation:landscape) and (max-height:600px){#pSum{width:min(860px,100%);gap:10px}#sRows{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;width:100%}#dRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#det .tt b{font-size:36px}.steps{grid-template-columns:repeat(4,1fr);width:min(860px,100%)}.stp{min-height:120px;padding-top:40px}#inst{gap:12px}#det{gap:10px}.row{min-height:18px}#home{gap:12px}#cxTxt{display:none}}
+@media (orientation:landscape) and (max-height:600px){#pSum{width:min(860px,100%);gap:10px}#sRows{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;width:100%}#dRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#det .tt b{font-size:36px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;width:min(760px,100%)}#inst{gap:12px}#det{gap:10px}.row{min-height:18px}#home{gap:12px}#cxTxt{display:none}}
 .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--soft);color:var(--ink);flex:none;transition:background .15s,color .15s}
 .ic[data-a],.he .x[data-a]{background:var(--warn);color:#fff}
 .del{color:var(--warn)}
@@ -256,7 +256,6 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .he{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0}
 .he .cx{background:none;color:var(--dim);font-weight:500}
 .he .x{background:none}
-.stp{background:none;border:0}
 #nm input{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0}
 #nm input:focus{outline:none;border-bottom-color:var(--acc)}
 @media (orientation:landscape) and (max-height:600px){#pSum .rows{gap:2px;font-size:12px}#pSum .row{min-height:16px}.mode{padding:14px 4px}.mode b{font-size:22px}}
