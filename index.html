@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía mental PET-CT</title>
+<meta name="claude:search" content="App mínima para leer un PET-CT paso a paso: dos botones para empezar, un paso por pantalla con cuenta regresiva y pistas cortas, y un botón grande para avanzar. Cada paso es una orden con un círculo que se toca al terminar. El tiempo que sobra de un paso se acumula a favor para los siguientes. Al terminar muestra puntaje y resumen del día, y un historial permite ver, consultar y borrar cada estudio. Funciona en vertical y horizontal, como un cronómetro de vueltas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Azul: ahora. Rojo: tiempo pasado. Gris: hecho. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f3f3f5,#1c1c20);--line:light-dark(#e4e4e8,#2c2c32);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#6b6b75,#9a9aa5);--acc:light-dark(#3a5bff,#8aa0ff);--warn:light-dark(#e5484d,#ff6b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));animation:in .25s ease;overflow:auto}
+.scr.show{display:flex}
+.big{height:60px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;padding:0 22px}
+.link{color:var(--dim);font-size:15px;min-height:44px;padding:0 12px}
+.dim{color:var(--dim)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hi{justify-content:center;align-items:center;gap:16px;text-align:center}
+#hi h1,#home h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+#hi form{display:flex;flex-direction:column;gap:12px;width:min(400px,100%)}
+#hi input{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px;height:60px;border-radius:18px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 18px;text-align:center}
+</style>
+<section class="scr" id="hi">
+<h1 id="hiT">¿Cómo te llamás?</h1>
+<button class="big" id="gIn" style="display:none;width:min(400px,100%)">Entrar con Google</button>
+<p class="dim" id="gErr" style="font-size:14px"></p>
+<form id="fHi"><input id="iName" autocomplete="given-name" maxlength="30" placeholder="Tu nombre" required><button class="big" type="submit">Listo</button></form>
+</section>
+
+<style>
+#home{justify-content:center;align-items:center;gap:22px;text-align:center}
+.modes{display:grid;gap:12px;width:min(440px,100%)}
+@media (orientation:landscape) and (min-width:640px){.modes{grid-template-columns:1fr 1fr;width:min(660px,100%)}}
+.mode{background:var(--soft);border-radius:22px;padding:24px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.mode:active{transform:scale(.98)}
+.mode b{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.mode span{color:var(--dim)}
+.pac{display:flex;align-items:center;gap:12px;width:min(440px,100%)}
+.seg{flex:1;display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{min-height:44px;border-radius:10px;font-weight:600;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+</style>
+<section class="scr" id="home">
+<h1 id="hName">Hola</h1>
+<div class="pac"><span class="dim">Paciente</span><div class="seg" id="sCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
+<p class="dim" id="cxTxt" style="margin:-10px 0 0;font-size:14px"></p>
+<div class="modes">
+<button class="mode" data-m="sin"><b>Sin preinforme</b><span id="gSin"></span></button>
+<button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
+</div>
+<p id="hBal" class="dim"></p>
+<button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
+</section>
+
+<style>
+#run{gap:16px;text-align:center}
+.cmd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px)}
+@media (orientation:landscape) and (max-height:560px){.cmd{flex-direction:row;gap:40px;text-align:left}.cmd .txt{align-items:flex-start}}
+.txt{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:22ch}
+.cmd h2{margin:0;font-size:clamp(30px,6vmin,48px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.sub{font-size:clamp(16px,2.4vmin,20px);color:var(--dim)}
+.ring{position:relative;width:clamp(180px,42vmin,340px);aspect-ratio:1;border-radius:50%;flex:none;transition:transform .12s}
+.ring:active{transform:scale(.97)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line);fill:var(--soft)}.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring.over .fg{stroke:var(--warn)}
+.ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ring b{font-size:clamp(40px,10vmin,72px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.ring.over b{color:var(--warn)}
+.ring small{font-size:14px;color:var(--dim);font-weight:600}
+.st{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;min-height:1.4em}
+.foot{display:flex;justify-content:space-between;flex:none}
+</style>
+<section class="scr" id="run">
+<div class="foot"><button class="link" id="quit">Salir</button></div>
+<div class="cmd">
+<div class="txt"><h2 id="name"></h2><div class="sub" id="sub"></div></div>
+<button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
+</div>
+<div class="st" id="bank"></div>
+<div class="foot"><button class="link" id="back">Atrás</button><button class="link" id="pause">Pausa</button></div>
+</section>
+
+<style>
+#end,#stats,#det{align-items:center;gap:20px}
+#end>*,#stats>*,#det>*{flex:none}
+.tt{display:flex;gap:32px;justify-content:center;margin-top:auto;text-align:center}
+.tt b{display:block;font-size:clamp(40px,9vmin,64px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.tt span{font-size:13px;color:var(--dim)}
+.scr p{margin:0;text-align:center;max-width:46ch}
+.rows{width:min(560px,100%);margin-inline:auto;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.tr{height:8px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.tr i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--dim)}
+.row.o .tr i{background:var(--warn)}.row.o span:last-child{color:var(--warn)}
+.tr u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.scr .big.w{width:min(440px,100%)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:min(560px,100%)}
+.kpi div{background:var(--soft);border-radius:16px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--dim);font-size:13px}
+.pos{color:var(--acc)}.neg{color:var(--warn)}
+.tip{background:var(--soft);border-radius:16px;padding:14px 18px;width:min(560px,100%)}
+h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
+.hist{width:min(560px,100%);display:flex;flex-direction:column;gap:6px}
+.he{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:52px}
+.he small{color:var(--dim)}
+.he b{font-size:17px}
+.del{color:var(--warn);font-weight:600;min-height:48px;padding:0 16px;border-radius:14px;background:var(--soft)}
+.end{margin-bottom:auto}
+.more{width:min(560px,100%)}
+.more summary{cursor:pointer;color:var(--dim);font-size:15px;text-align:center;list-style:none;min-height:44px;display:grid;place-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more .rows{width:100%;margin-top:8px}
+#end{gap:16px}#end p{font-size:17px}
+.note{margin-top:auto;text-align:center;font-size:20px;font-weight:500}
+.note small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+#end .tt{margin-top:0}
+</style>
+<section class="scr" id="end">
+<div class="note" id="eNote"></div>
+<div class="tt"><div><span>Tiempo total</span><b id="eTot"></b></div><div><span>Puntaje</span><b id="eSc"></b></div></div>
+<p id="eMsg"></p>
+<details class="more"><summary>Ver tiempo por paso</summary><div class="rows" id="rows"></div></details>
+<p class="dim" id="eDay" style="font-size:14px"></p>
+<button class="big w" id="again">Nuevo estudio</button>
+<button class="link end" id="eStats">Historial y estadísticas</button>
+</section>
+
+<section class="scr" id="stats">
+<div class="kpi" id="kpi" style="margin-top:auto"></div>
+<div class="tip" id="tip"></div>
+<h3>Tiempo por paso (últimos 20)</h3>
+<div class="rows" id="sRows"></div>
+<p class="dim" style="font-size:13px">Porcentaje del tiempo objetivo usado. La línea es el 100%.</p>
+<h3>Historial</h3>
+<div class="hist" id="hist"></div>
+<p class="dim" style="font-size:13px">Puntaje: 100 si terminás dentro del objetivo. Resta 1 punto por cada 1% de exceso y 10 por cada paso hecho en menos de un cuarto de su tiempo. Los datos quedan solo en este dispositivo.</p>
+<button class="del" id="delAll">Borrar todo el historial</button>
+<button class="link" id="out" style="display:none">Cerrar sesión</button>
+<button class="big w end" id="sBack">Volver</button>
+</section>
+
+<section class="scr" id="det">
+<div class="tt"><div><span>Tiempo total</span><b id="dTot"></b></div><div><span>Puntaje</span><b id="dSc"></b></div></div>
+<p id="dMeta" class="dim"></p>
+<p id="dMsg"></p>
+<div class="rows" id="dRows"></div>
+<button class="del" id="delOne">Borrar este estudio</button>
+<button class="big w end" id="dBack">Volver al historial</button>
+</section>
+
+<script>
+{
+const S=[
+{n:"Leé la historia",t:"Primario, tratamientos, pregunta clínica",s:60,c:30},
+{n:"Chequeá la técnica",t:"Glucemia, captación, artefactos",s:30,c:15},
+{n:"Mirá el MIP",t:"Tu impresión antes de leer nada",s:60,c:45},
+{n:"Leé el preinforme",t:"¿Coincide con lo que viste?",s:0,c:30},
+{n:"Barré de cabeza a pies",t:"Fusión, más TC de pulmón y hueso",s:240,c:90},
+{n:"Revisá zonas ciegas",t:"Cavum, axilas, suprarrenales, pelvis, médula",s:30,c:30},
+{n:"Descartá trampas",t:"Fisiológico, fármacos, tumores poco ávidos",s:60,c:30},
+{n:"Caracterizá hallazgos",t:"SUV, TC, diferencial, previo",s:90,c:30},
+{n:"Aplicá el criterio",t:"Solo si es control de respuesta",s:30,c:15},
+{n:"Escribí la conclusión",t:"Primera línea: responder la pregunta",s:90,c:30},
+{n:"Controlá y firmá",t:"Lateralidad, coherencia, hallazgo crítico avisado",s:30,c:15}
+];
+const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
+const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
+const CX=[1,5/3],CXN=["Simple","Complejo"];
+const $=id=>document.getElementById(id);
+const f=x=>{const a=Math.abs(Math.round(x)),m=Math.floor(a/60);return m+":"+String(a%60).padStart(2,"0")};
+const sg=x=>(x>=0?"+":"−")+f(x);
+const now=()=>Date.now()/1000;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const H=()=>get("petHist",[]);
+/* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
+const C={user:null,save(){},del(){},delAll(){}};window.PET_C=C;
+window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;
+ if(u){put("petName",u.name);const loc=H(),ids=new Set(loc.map(r=>r.t));const m=[...loc,...u.hist.filter(r=>!ids.has(r.t))].sort((a,b)=>a.t-b.t);put("petHist",m);
+  const rem=new Set(u.hist.map(r=>r.t));loc.filter(r=>!rem.has(r.t)).forEach(r=>C.save(r))}
+ if(!$("run").classList.contains("show"))home()});
+window.addEventListener("pet-err",e=>{$("gErr").textContent=e.detail});
+let cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
+function dur(x,m,c){return Math.round((m==="sin"?x.s:x.c)*CX[c]/5)*5}
+function gl(m){return Math.round(S.reduce((a,x)=>a+dur(x,m,cx),0)/60)}
+const el=()=>used[k]+(run?now()-t0:0);
+function rushed(r){return r.st.filter(s=>s.u<s.d*.25)}
+function score(r){return Math.max(0,Math.min(100,Math.round(100-Math.max(0,(r.tot-r.goal)/r.goal*100)-10*rushed(r).length)))}
+function dateTxt(t){const d=new Date(t);return`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
+function today(){const d0=new Date().setHours(0,0,0,0);return H().filter(r=>r.t>=d0)}
+function bal(rs){return rs.reduce((a,r)=>a+r.goal-r.tot,0)}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("show",s.id===id));document.querySelector(".scr.show").scrollTop=0}
+function home(){
+ document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
+ $("cxTxt").textContent=cx?"Sin estudio previo, muchas lesiones o hallazgos dudosos.":"Con estudio previo, pocas lesiones y sin hallazgos dudosos.";
+ $("gSin").textContent=`Objetivo ${gl("sin")} minutos`;$("gCon").textContent=`Objetivo ${gl("con")} minutos`;
+ const nm=get("petName","");if(window.CLOUD&&!C.user){$("hiT").textContent="Entrá para guardar tu historial";$("gIn").style.display="";$("fHi").style.display="none";show("hi");return}
+ if(!nm){show("hi");setTimeout(()=>$("iName").focus(),50);return}
+ $("out").style.display=C.user?"":"none";
+ $("hName").textContent="Hola, "+nm;
+ const t=today();$("hBal").innerHTML=t.length?`Hoy: ${t.length} estudio${t.length>1?"s":""} · tiempo a favor <b class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</b>`:"";
+ show("home");
+}
+/* Pantalla siempre encendida: Wake Lock si el navegador lo permite, y además un video mudo en bucle (método que usan iPhone y Android viejos). Se reactiva al volver a la app. */
+let awake=false;const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute("playsinline","");vid.setAttribute("muted","");vid.src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMpbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlN0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHLbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABdm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATZzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAK/+EAFWdCwAraewEQAAADABAAAAMAIPEiagEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAKZAAACmQAAAAYc3R0cwAAAAAAAAABAAAAAgAAQAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAAgAAAAEAAAAcc3RzegAAAAAAAAAAAAAAAgAAApAAAAAJAAAAFHN0Y28AAAAAAAAAAQAAA1kAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAACoW1kYXQAAAJ6BgX//3bcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MSBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0wIHdlaWdodHA9MCBrZXlpbnQ9MjUwIGtleWludF9taW49MSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAA5liIQGf///D0UAAU9/gAAAAAVBmiAY9Q==";vid.style.cssText="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0";document.body.appendChild(vid);
+async function grab(){if(!awake)return;try{if(navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}try{await vid.play()}catch(e){}}
+function wake(on){awake=on;if(on)grab();else{try{lock&&lock.release()}catch(e){}lock=null;vid.pause()}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")grab()});
+function mk(m,c){return S.map(x=>({...x,d:dur(x,m,c)})).filter(x=>x.d)}
+/* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
+function save(){put("petRun",{mode,cx,k,used,run,t0,at:now()})}
+function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").textContent="Pausa";show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
+function step(){
+ const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
+ $("back").style.visibility=k?"visible":"hidden";tick();
+}
+/* Tiempo a favor: lo que sobra de cada paso compensa los siguientes. */
+function tick(){
+ const d=steps[k].d,r=d-el(),over=r<0;
+ const b=steps.slice(0,k).reduce((a,s,i)=>a+s.d-used[i],0)+Math.min(0,r);
+ $("left").textContent=run?f(r):"Pausa";
+ $("lab").textContent=!run?"Tocá Seguir":k===steps.length-1?"Tocá para terminar":"Tocá al terminar";
+ $("ring").classList.toggle("over",b<0);
+ $("arc").style.strokeDashoffset=over?0:100*(1-r/d);
+ $("bank").innerHTML=b>=0?`<span class="pos">Vas a tiempo${b>=5?` · ${f(b)} a favor`:""}</span>`:`<span class="neg">Vas ${f(b)} tarde</span>`;
+ if(b<0&&buzzed!==k){buzzed=k;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+}
+function bank(){if(run){const n=now();used[k]+=n-t0;t0=n}save()}
+function next(){bank();if(k<steps.length-1){k++;save();step()}else finish()}
+function back(){if(!k)return;bank();k--;save();step()}
+function pause(){if(run){bank();run=false}else{run=true;t0=now()}save();$("pause").textContent=run?"Pausa":"Seguir";tick()}
+function rowsHtml(st){const mx=Math.max(...st.map(s=>Math.max(s.d,s.u)));return st.map(s=>`<div class="row${s.u>s.d?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.u/mx*100}%"></i><u style="left:${s.d/mx*100}%"></u></div><span>${f(s.u)}</span></div>`).join("")}
+function msg(r){
+ const w=[...r.st].sort((a,b)=>(b.u-b.d)-(a.u-a.d))[0],q=rushed(r).length;
+ return(r.tot<=r.goal?`<span class="pos">A tiempo · ${f(r.goal-r.tot)} a favor</span>`:`<span class="neg">${f(r.tot-r.goal)} tarde</span> · más lento: ${esc(w.n)}`)
+ +(q?`<br><span class="dim">${q===1?"1 paso muy rápido":q+" pasos muy rápidos"}: revisá que no se haya salteado nada.</span>`:"");
+}
+function finish(){
+ bank();run=false;clearInterval(timer);wake(false);
+ put("petRun",null);
+ const st=steps.map((s,i)=>({n:s.n,d:s.d,u:Math.round(used[i]*10)/10}));
+ const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st};
+ const h=H();h.push(r);put("petHist",h.slice(-2000));C.save(r);
+ $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);$("rows").innerHTML=rowsHtml(st);
+ const pool=score(r)>=80?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
+ $("eNote").innerHTML=`${esc(pool[ix].replace("{n}",get("petName","")))}<small>Luca</small>`;
+ const t=today();
+ $("eDay").textContent=`Hoy: ${t.length} estudio${t.length>1?"s":""} · ${bal(t)>=0?f(bal(t))+" a favor":f(bal(t))+" tarde"} · puntaje promedio ${Math.round(avg(t.map(score)))}`;$("end").querySelector("details").open=false;
+ show("end");
+}
+function stats(){
+ const h=H(),l=h.slice(-20),t=today();
+ if(!h.length){$("kpi").innerHTML="";$("tip").textContent="Todavía no hay estudios guardados.";$("sRows").innerHTML="";$("hist").innerHTML="";$("delAll").style.display="none";show("stats");return}
+ $("delAll").style.display="";
+ $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+ const sn={};l.forEach(r=>r.st.forEach(s=>(sn[s.n]=sn[s.n]||[]).push(s.u/s.d)));
+ const sr=S.filter(x=>sn[x.n]).map(x=>({n:x.n,r:avg(sn[x.n]),q:sn[x.n].filter(v=>v<.25).length/sn[x.n].length}));
+ const slow=[...sr].sort((a,b)=>b.r-a.r)[0],fast=[...sr].sort((a,b)=>b.q-a.q)[0],tips=[];
+ if(slow&&slow.r>1.15)tips.push(`Paso más lento: <b>${esc(slow.n)}</b>, usa ${Math.round(slow.r*100)}% de su tiempo objetivo.`);
+ if(fast&&fast.q>=.3)tips.push(`<b>${esc(fast.n)}</b> se hace en menos de un cuarto del tiempo en ${Math.round(fast.q*100)}% de los estudios. Confirmá que no se saltea.`);
+ if(!tips.length)tips.push(l.length<5?"Con 5 estudios o más aparece acá qué paso mejorar.":"Todos los pasos están dentro de su tiempo objetivo.");
+ $("tip").innerHTML=tips.join("<br>");
+ const mr=Math.max(1.5,...sr.map(s=>s.r));
+ $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
+ $("hist").innerHTML=h.slice(-100).reverse().map(r=>`<button class="he" data-t="${r.t}"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme · ${CXN[r.c||0]}</span><span class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</span><b>${score(r)}</b></button>`).join("");
+ show("stats");
+}
+function detail(t){
+ cur=H().find(r=>r.t===t);if(!cur)return;
+ $("dTot").textContent=f(cur.tot);$("dSc").textContent=score(cur);
+ $("dMeta").textContent=`${dateTxt(cur.t)} · ${cur.m==="sin"?"Sin":"Con"} preinforme · Paciente ${CXN[cur.c||0].toLowerCase()}`;
+ $("dMsg").innerHTML=msg(cur);$("dRows").innerHTML=rowsHtml(cur.st);
+ $("delOne").textContent="Borrar este estudio";show("det");
+}
+function arm(b,txt,fn){if(b.dataset.a){fn();delete b.dataset.a;return}b.dataset.a=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent=o}},4000)}
+$("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
+$("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);$("delAll").textContent="Borrar todo el historial";stats()});
+$("hist").addEventListener("click",e=>{const b=e.target.closest(".he");if(b)detail(+b.dataset.t)});
+$("fHi").addEventListener("submit",e=>{e.preventDefault();const v=$("iName").value.trim();if(v){put("petName",v);home()}});
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
+$("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
+let lastTap=0;$("ring").onclick=()=>{grab();const n=Date.now();if(!run||n-lastTap<700)return;lastTap=n;next()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);$("quit").textContent="Salir";home()});$("back").onclick=back;$("pause").onclick=pause;
+$("again").onclick=home;$("eStats").onclick=stats;$("bStats").onclick=stats;$("sBack").onclick=home;$("dBack").onclick=stats;
+document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;
+ if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft")back()});
+const R0=get("petRun",null);
+if(R0&&R0.mode&&now()-R0.at<4*3600){mode=R0.mode;cx=R0.c??R0.cx;steps=mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
+ $("pause").textContent=run?"Pausa":"Seguir";show("run");step();timer=setInterval(tick,250);wake(true)}
+else{put("petRun",null);home()}
+}
+</script>
+<script type="module">
+/* Configuración de Firebase: completar con los datos del proyecto. Vacío = la app funciona sin login, solo local. */
+const firebaseConfig = {apiKey:"",authDomain:"",projectId:"",appId:""};
+if(firebaseConfig.apiKey){
+ window.CLOUD=true;
+ const V="10.12.2",B=`https://www.gstatic.com/firebasejs/${V}/`;
+ try{
+  const {initializeApp}=await import(B+"firebase-app.js");
+  const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import(B+"firebase-auth.js");
+  const {getFirestore,collection,doc,setDoc,deleteDoc,getDocs,query,orderBy,limit}=await import(B+"firebase-firestore.js");
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),C=window.PET_C;
+  const col=uid=>collection(db,"users",uid,"studies");
+  C.save=r=>{if(C.user)setDoc(doc(col(C.user.uid),String(r.t)),r).catch(()=>{})};
+  C.del=t=>{if(C.user)deleteDoc(doc(col(C.user.uid),String(t))).catch(()=>{})};
+  C.delAll=h=>{h.forEach(r=>C.del(r.t))};
+  document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
+  document.getElementById("out").onclick=()=>signOut(auth);
+  onAuthStateChanged(auth,async u=>{
+   if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
+   let hist=[];try{const q=await getDocs(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
+   window.dispatchEvent(new CustomEvent("pet-user",{detail:{uid:u.uid,name:(u.displayName||"").split(" ")[0]||"",hist}}));
+  });
+ }catch(e){window.CLOUD=false}
+}
+</script>
+</body>
+</html>
