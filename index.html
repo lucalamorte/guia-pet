@@ -198,6 +198,8 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 
 <script>
 {
+/* Abrir el link con #reset borra los datos de este navegador y muestra el recorrido desde cero (para probar). */
+if(location.hash==="#reset"){try{localStorage.clear()}catch(e){}history.replaceState(null,"",location.pathname)}
 const S=[
 {n:"Leé la historia",t:"Primario, tratamientos, pregunta clínica",s:60,c:30},
 {n:"Chequeá la técnica",t:"Glucemia, captación, artefactos",s:30,c:15},
