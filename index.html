@@ -33,17 +33,36 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-cloud="1">
 
 <style>
 #hi{justify-content:center;align-items:center;gap:16px;text-align:center}
 #hi h1,#home h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
-#hi form{display:flex;flex-direction:column;gap:12px;width:min(400px,100%)}
-#hi input{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px;height:60px;border-radius:18px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 18px;text-align:center}
+#hi p,#inst p{margin:0;max-width:34ch}
+#inst{justify-content:center;align-items:center;gap:18px;text-align:center}
+#inst h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.steps{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:10px;width:min(400px,100%);text-align:left}
+.steps li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:14px 16px;font-size:17px}
+.steps li span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps svg{color:var(--acc);vertical-align:-4px;margin:0 2px}
 </style>
+<section class="scr" id="inst">
+<h1>Instalala en tu celular</h1>
+<p class="dim">Se abre como una app, a pantalla completa.</p>
+<ol class="steps" id="instIos">
+<li><span>1</span><div>Tocá <b>Compartir</b> <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> abajo en Safari</div></li>
+<li><span>2</span><div>Elegí <b>Agregar a pantalla de inicio</b></div></li>
+<li><span>3</span><div>Abrila desde el ícono <b>Guía PET</b></div></li>
+</ol>
+<button class="big" id="instBtn" style="display:none;width:min(400px,100%)">Instalar</button>
+<button class="link" id="instSkip">Seguir en el navegador</button>
+</section>
 <section class="scr" id="hi">
-<h1 id="hiT">¿Cómo te llamás?</h1>
-<form id="fHi"><input id="iName" autocomplete="given-name" maxlength="30" placeholder="Tu nombre" required><button class="big" type="submit">Listo</button></form>
+<h1>Guardá tu historial</h1>
+<p class="dim">Con tu cuenta de Google no perdés tus estudios si cambiás de celular.</p>
+<button class="big" id="gIn" style="width:min(400px,100%)">Entrar con Google</button>
+<p class="dim" id="gErr" style="font-size:14px"></p>
+<button class="link" id="guest">Seguir como invitado</button>
 </section>
 
 <style>
@@ -68,8 +87,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
 </div>
 <p id="hBal" class="dim"></p>
-<button class="link" id="gIn" style="display:none">Entrar con Google (opcional): guarda en tu cuenta los estudios de este dispositivo</button>
-<p class="dim" id="gErr" style="font-size:14px"></p>
+<button class="link" id="gLater" style="display:none">Entrar con Google para guardar tu historial</button>
 <button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
 </section>
 
@@ -199,8 +217,13 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const H=()=>get("petHist",[]);
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
-const C={user:null,save(){},del(){},delAll(){}};window.PET_C=C;
-window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;
+const C={user:null,ready:false,save(){},del(){},delAll(){}};window.PET_C=C;
+const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
+const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(document.querySelector("#home.show,#inst.show"))home()});
+setTimeout(()=>{if(!C.ready){C.ready=true;if(!document.querySelector(".scr.show"))home()}},4000);
+window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;C.ready=true;
  if(u){put("petName",u.name);const loc=H(),ids=new Set(loc.map(r=>r.t));const m=[...loc,...u.hist.filter(r=>!ids.has(r.t))].sort((a,b)=>a.t-b.t);put("petHist",m);
   const rem=new Set(u.hist.map(r=>r.t));loc.filter(r=>!rem.has(r.t)).forEach(r=>C.save(r))}
  if(!$("run").classList.contains("show"))home()});
@@ -219,8 +242,11 @@ function home(){
  document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
  $("cxTxt").textContent=cx?"Sin estudio previo, muchas lesiones o hallazgos dudosos.":"Con estudio previo, pocas lesiones y sin hallazgos dudosos.";
  $("gSin").textContent=`Objetivo ${gl("sin")} minutos`;$("gCon").textContent=`Objetivo ${gl("con")} minutos`;
- const nm=get("petName","");
- $("gIn").style.display=window.CLOUD&&!C.user?"":"none";
+ if(!STAND&&(IOS||dp)&&!get("petInst",false)){$("instIos").style.display=IOS?"":"none";$("instBtn").style.display=dp&&!IOS?"":"none";show("inst");return}
+ if(CLOUDX&&!C.ready){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("show"));return}
+ if(cloudOn()&&!C.user&&!get("petGuest",false)){$("gErr").textContent="";show("hi");return}
+ const nm=C.user?get("petName",""):"";
+ $("gLater").style.display=cloudOn()&&!C.user?"":"none";
  $("out").style.display=C.user?"":"none";
  $("hName").textContent=nm?"Hola, "+nm:"Hola";
  const t=today();$("hBal").innerHTML=t.length?`Hoy: ${t.length} estudio${t.length>1?"s":""} · tiempo a favor <b class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</b>`:"";
@@ -299,7 +325,10 @@ function arm(b,txt,fn){if(b.dataset.a){fn();delete b.dataset.a;return}b.dataset.
 $("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
 $("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);$("delAll").textContent="Borrar todo el historial";stats()});
 $("hist").addEventListener("click",e=>{const b=e.target.closest(".he");if(b)detail(+b.dataset.t)});
-$("fHi").addEventListener("submit",e=>{e.preventDefault();const v=$("iName").value.trim();if(v){put("petName",v);home()}});
+$("instSkip").onclick=()=>{put("petInst",true);home()};
+$("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;put("petInst",true);home()};
+$("guest").onclick=()=>{put("petGuest",true);home()};
+$("gLater").onclick=()=>{$("gErr").textContent="";$("guest").textContent="Ahora no";show("hi")};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
 let lastTap=0;$("ring").onclick=()=>{grab();const n=Date.now();if(!run||n-lastTap<700)return;lastTap=n;next()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);$("quit").textContent="Salir";home()});$("back").onclick=back;$("pause").onclick=pause;
@@ -334,7 +363,7 @@ if(firebaseConfig.apiKey){
    let hist=[];try{const q=await getDocs(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
    window.dispatchEvent(new CustomEvent("pet-user",{detail:{uid:u.uid,name:(u.displayName||"").split(" ")[0]||"",hist}}));
   });
- }catch(e){window.CLOUD=false}
+ }catch(e){window.CLOUD=false;window.dispatchEvent(new CustomEvent("pet-user",{detail:null}))}
 }
 </script>
 </body>
