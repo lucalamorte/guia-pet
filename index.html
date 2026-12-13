@@ -26,7 +26,7 @@ html,body{height:100%}
 body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));animation:in .25s ease;overflow:auto}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));animation:in .25s ease;overflow:hidden}
 .scr.show{display:flex}
 .big{height:60px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;padding:0 22px}
 .link{min-height:50px;padding:0 20px;border-radius:16px;background:var(--soft);color:var(--ink);font-size:16px;font-weight:600}
@@ -47,8 +47,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #inst{justify-content:center;align-items:center;gap:18px;text-align:center}
 #inst h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(420px,100%);margin:4px 0}
-.st{position:relative;background:var(--soft);border-radius:18px;padding:46px 12px 16px;display:flex;align-items:center;justify-content:center;min-height:150px}
-.st>i{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 14px Inter;font-style:normal}
+.stp{position:relative;background:var(--soft);border-radius:18px;padding:46px 12px 16px;display:flex;align-items:center;justify-content:center;min-height:150px}
+.stp>i{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 14px Inter;font-style:normal}
 .mk{width:100%;display:flex;flex-direction:column;gap:6px;font-size:13px}
 .mk .hl{color:var(--ink);outline:2.5px solid var(--acc);outline-offset:2px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .bar{flex-direction:row;align-items:center;gap:4px}
@@ -66,10 +66,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <section class="scr" id="inst">
 <h1>Instalala en tu celular</h1>
 <div class="steps" id="instIos">
-<div class="st"><i>1</i><div class="mk bar"><span class="c"></span><span class="pill"><b class="hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></b><em>lucalamorte.github.io</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></span><span class="c"></span></div></div>
-<div class="st"><i>2</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>Compartir</span><span class="g"></span></div></div>
-<div class="st"><i>3</i><div class="mk circ"><span></span><span></span><span></span><span class="hl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><small>Ver más</small></div></div>
-<div class="st"><i>4</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>Agregar a pantalla de inicio</span></div></div>
+<div class="stp"><i>1</i><div class="mk bar"><span class="c"></span><span class="pill"><b class="hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></b><em>lucalamorte.github.io</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></span><span class="c"></span></div></div>
+<div class="stp"><i>2</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>Compartir</span><span class="g"></span></div></div>
+<div class="stp"><i>3</i><div class="mk circ"><span></span><span></span><span></span><span class="hl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><small>Ver más</small></div></div>
+<div class="stp"><i>4</i><div class="mk menu"><span class="g"></span><span class="g"></span><span class="row hl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>Agregar a pantalla de inicio</span></div></div>
 </div>
 <button class="big" id="instBtn" style="display:none;width:min(400px,100%)">Instalar</button>
 <button class="link" id="instSkip" style="width:min(400px,100%)">Volver</button>
@@ -100,17 +100,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
 </style>
 <section class="scr" id="home">
+<button class="ic tright" id="bMenu" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+<div class="menu" id="menu" hidden>
+<button id="bStats"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Historial y estadísticas</button>
+<button id="bInst"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Agregar a pantalla de inicio</button>
+<button id="gLater"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H3"/></svg>Entrar con Google</button>
+<button id="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg>Cerrar sesión</button>
+</div>
 <h1 id="hName">Hola</h1>
-<div class="pac"><span class="dim">Paciente</span><div class="seg" id="sCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
+<div class="pac"><div class="seg" id="sCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
 <p class="dim" id="cxTxt" style="margin:-10px 0 0;font-size:14px"></p>
 <div class="modes">
-<button class="mode" data-m="sin"><b>Sin preinforme</b><span id="gSin"></span></button>
-<button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
+<button class="mode" data-m="sin"><b>Sin preinforme</b><span id="gSin"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 <p id="hBal" class="dim"></p>
-<button class="link" id="bInst" style="display:none;width:min(440px,100%)">Agregar a la pantalla de inicio</button>
-<button class="link" id="gLater" style="display:none;width:min(440px,100%)">Entrar con Google para guardar tu historial</button>
-<button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
+
 </section>
 
 <style>
@@ -134,13 +139,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .foot{display:flex;justify-content:space-between;flex:none}
 </style>
 <section class="scr" id="run">
-<div class="foot"><button class="link" id="quit">Salir</button></div>
+<div class="foot"><button class="ic" id="quit" aria-label="Salir sin guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="cmd">
 <div class="txt"><h2 id="name"></h2><div class="sub" id="sub"></div></div>
 <button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
 </div>
 <div class="st" id="bank"></div>
-<div class="foot"><button class="link" id="back">Atrás</button><button class="link" id="pause">Pausa</button></div>
+<div class="foot"><button class="ic" id="back" aria-label="Paso anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="ic" id="pause" aria-label="Pausa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div>
 </section>
 
 <style>
@@ -176,6 +181,24 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .he b{font-size:17px;display:block}
 .del{color:var(--warn);font-weight:600;min-height:48px;padding:0 16px;border-radius:14px;background:var(--soft)}
 .end{margin-bottom:auto}
+#stats{gap:14px}
+.shead{display:flex;gap:10px;align-items:center;width:100%;flex:none}
+.shead .seg{flex:1}
+#stats .pane{flex:1 1 0;min-height:0;width:min(620px,100%);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.pane .kpi{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px}
+.pane .kpi div{padding:10px 4px}.pane .kpi b{font-size:22px}.pane .kpi small{font-size:11px;line-height:1.2;display:block}
+.rows .row span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{min-height:22px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;flex:none}
+.pager span{min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+.hist{flex:1;min-height:0;justify-content:flex-start}
+@media (orientation:landscape) and (max-height:600px){#pSum{width:min(860px,100%);gap:10px}#sRows{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;width:100%}#dRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#det .tt b{font-size:36px}.steps{grid-template-columns:repeat(4,1fr);width:min(860px,100%)}.stp{min-height:120px;padding-top:40px}#inst{gap:12px}#det{gap:10px}.row{min-height:18px}#home{gap:12px}#cxTxt{display:none}}
+.ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--soft);color:var(--ink);flex:none;transition:background .15s,color .15s}
+.ic[data-a],.he .x[data-a]{background:var(--warn);color:#fff}
+.del{color:var(--warn)}
+.tright{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+.tl{align-self:flex-start}
+.sbar{display:flex;gap:10px;justify-content:center;margin-bottom:auto}
 .more{width:min(560px,100%)}
 .more summary{cursor:pointer;color:var(--dim);font-size:15px;text-align:center;list-style:none;min-height:44px;display:grid;place-items:center}
 .more summary::-webkit-details-marker{display:none}
@@ -190,29 +213,54 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <div class="tt"><div><span>Tiempo total</span><b id="eTot"></b></div><div><span>Puntaje</span><b id="eSc"></b></div></div>
 <p id="eMsg"></p>
 <button class="big w" id="again">Nuevo estudio</button>
-<button class="link end" id="eStats">Historial y estadísticas</button>
+<button class="ic end" id="eStats" aria-label="Historial y estadísticas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></button>
 </section>
 
 <section class="scr" id="stats">
-<div class="kpi" id="kpi" style="margin-top:auto"></div>
-<h3>Tiempo por paso (últimos 20)</h3>
-<div class="rows" id="sRows"></div>
-<h3>Historial</h3>
-<div class="hist" id="hist"></div>
-<button class="del" id="delAll">Borrar todo el historial</button>
-<button class="link" id="out" style="display:none">Cerrar sesión</button>
-<button class="big w end" id="sBack">Volver</button>
+<div class="shead"><button class="ic" id="sBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="sTab"><button data-v="0" aria-pressed="true">Resumen</button><button data-v="1" aria-pressed="false">Historial</button></div></div>
+<div class="pane" id="pSum"><div class="kpi" id="kpi"></div><div class="rows" id="sRows"></div></div>
+<div class="pane" id="pHist" style="display:none"><div class="hist" id="hist"></div><div class="pager"><button class="ic" id="pPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="pNum"></span><button class="ic" id="pNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic del" id="delAll" aria-label="Borrar todo el historial"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
 </section>
 
 <section class="scr" id="det">
+<div class="shead" style="justify-content:space-between"><button class="ic" id="dBack" aria-label="Volver al historial"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="ic del" id="delOne" aria-label="Borrar este estudio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
 <div class="tt"><div><span>Tiempo total</span><b id="dTot"></b></div><div><span>Puntaje</span><b id="dSc"></b></div></div>
 <p id="dMeta" class="dim"></p>
 <p id="dMsg"></p>
 <div class="rows" id="dRows"></div>
-<button class="del" id="delOne">Borrar este estudio</button>
-<button class="big w end" id="dBack">Volver al historial</button>
 </section>
 
+<style>
+/* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
+.ic{background:none;width:44px;height:44px;color:var(--ink)}
+.ic.del,.he .x{color:var(--warn)}
+.ic[data-a],.he .x[data-a]{background:var(--warn);color:#fff;border-radius:50%}
+.link{background:none;color:var(--acc);padding:0 8px}
+.seg{background:none;padding:0;gap:4px;width:auto}
+.seg button{background:none!important;box-shadow:none!important;border-radius:0;color:var(--dim);font-size:17px;position:relative}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg button[aria-pressed=true]::after{content:"";position:absolute;left:30%;right:30%;bottom:4px;height:2px;border-radius:2px;background:var(--acc)}
+.pac{justify-content:center}
+.modes{gap:0;grid-template-columns:1fr!important}
+.mode{background:none;border-radius:0;padding:22px 4px;flex-direction:row;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.mode:last-child{border-bottom:1px solid var(--line)}
+.mode b{flex:1;font-size:26px}
+.mode span{font-size:17px;font-variant-numeric:tabular-nums}
+.mode svg{color:var(--dim)}
+.menu{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 50px);right:max(16px,env(safe-area-inset-right));z-index:5;background:var(--soft);border-radius:16px;padding:6px;display:flex;flex-direction:column;min-width:250px;box-shadow:0 12px 40px #0006}
+.menu[hidden]{display:none}
+.menu button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;text-align:left;font-size:16px;border-radius:10px}
+.menu button svg{color:var(--dim);flex:none}
+.ring .bg{fill:none}
+.kpi div{background:none;padding:6px 2px}
+.he{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0}
+.he .cx{background:none;color:var(--dim);font-weight:500}
+.he .x{background:none}
+.stp{background:none;border:0}
+#nm input{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0}
+#nm input:focus{outline:none;border-bottom-color:var(--acc)}
+@media (orientation:landscape) and (max-height:600px){#pSum .rows{gap:2px;font-size:12px}#pSum .row{min-height:16px}.mode{padding:14px 4px}.mode b{font-size:22px}}
+</style>
 <script>
 {
 /* Abrir el link con #reset borra los datos de este navegador y muestra el recorrido desde cero (para probar). */
@@ -243,6 +291,7 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const H=()=>get("petHist",[]);
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
+const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>',PL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const C={user:null,ready:false,save(){},del(){},delAll(){}};window.PET_C=C;
 const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
 const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -268,8 +317,8 @@ function bal(rs){return rs.reduce((a,r)=>a+r.goal-r.tot,0)}
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("show",s.id===id));document.querySelector(".scr.show").scrollTop=0}
 function home(){
  document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
- $("cxTxt").textContent=cx?"Sin estudio previo, muchas lesiones o hallazgos dudosos.":"Con estudio previo, pocas lesiones y sin hallazgos dudosos.";
- $("gSin").textContent=`Objetivo ${gl("sin")} minutos`;$("gCon").textContent=`Objetivo ${gl("con")} minutos`;
+ $("cxTxt").textContent=cx?"Muchas lesiones o hallazgos dudosos.":"Pocas lesiones y hallazgos claros.";
+ $("gSin").textContent=`${gl("sin")} min`;$("gCon").textContent=`${gl("con")} min`;
  if(CLOUDX&&!C.ready){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("show"));return}
  if(cloudOn()&&!C.user&&!get("petGuest",false)){$("gErr").textContent="";show("hi");return}
  const nm=get("petName","");
@@ -289,7 +338,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function mk(m,c){return S.map(x=>({...x,d:dur(x,m,c)})).filter(x=>x.d)}
 /* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
 function save(){put("petRun",{mode,cx,k,used,run,t0,at:now()})}
-function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").textContent="Pausa";show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
+function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
 function step(){
  const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
  $("back").style.visibility=k?"visible":"hidden";tick();
@@ -308,7 +357,7 @@ function tick(){
 function bank(){if(run){const n=now();used[k]+=n-t0;t0=n}save()}
 function next(){bank();if(k<steps.length-1){k++;save();step()}else finish()}
 function back(){if(!k)return;bank();k--;save();step()}
-function pause(){if(run){bank();run=false}else{run=true;t0=now()}save();$("pause").textContent=run?"Pausa":"Seguir";tick()}
+function pause(){if(run){bank();run=false}else{run=true;t0=now()}save();$("pause").innerHTML=run?PA:PL;tick()}
 function rowsHtml(st){const mx=Math.max(...st.map(s=>Math.max(s.d,s.u)));return st.map(s=>`<div class="row${s.u>s.d?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.u/mx*100}%"></i><u style="left:${s.d/mx*100}%"></u></div><span>${f(s.u)}</span></div>`).join("")}
 /* Un solo estado por estudio: muy rápido (3+ pasos salteados), a tiempo o tarde. */
 function state(r){return rushed(r).length>=3?"fast":r.tot<=r.goal?"ok":"late"}
@@ -328,28 +377,39 @@ function finish(){
 }
 function stats(){
  const h=H(),l=h.slice(-20),t=today();
- if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";$("delAll").style.display="none";show("stats");return}
- $("delAll").style.display="";
+ if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";setTab(0);show("stats");return}
  $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
  const sn={};l.forEach(r=>r.st.forEach(s=>(sn[s.n]=sn[s.n]||[]).push(s.u/s.d)));
  const sr=S.filter(x=>sn[x.n]).map(x=>({n:x.n,r:avg(sn[x.n]),q:sn[x.n].filter(v=>v<.1).length/sn[x.n].length}));
 
  const mr=Math.max(1.5,...sr.map(s=>s.r));
  $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
- $("hist").innerHTML=h.slice(-100).reverse().map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x">Borrar</button></div>`).join("");
- show("stats");
+ show("stats");drawHist();
+}
+/* Historial paginado: entran tantas filas como permite la pantalla, sin scroll. */
+let hp=0,tab=0;
+function setTab(v){tab=v;document.querySelectorAll("#sTab button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v));$("pSum").style.display=v?"none":"";$("pHist").style.display=v?"":"none";drawHist()}
+function drawHist(){
+ if(!tab)return;const h=H().slice().reverse(),box=$("hist");
+ const per=Math.max(1,Math.floor((box.clientHeight+6)/62));const pages=Math.max(1,Math.ceil(h.length/per));hp=Math.min(hp,pages-1);
+ box.innerHTML=h.slice(hp*per,hp*per+per).map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x" aria-label="Borrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join("");
+ $("pNum").textContent=h.length?`${hp+1}/${pages}`:"";$("pPrev").style.visibility=hp>0?"visible":"hidden";$("pNext").style.visibility=hp<pages-1?"visible":"hidden";$("delAll").style.display=h.length?"":"none";
 }
 function detail(t){
  cur=H().find(r=>r.t===t);if(!cur)return;
  $("dTot").textContent=f(cur.tot);$("dSc").textContent=score(cur);
  $("dMeta").textContent=`${dateTxt(cur.t)} · ${cur.m==="sin"?"Sin":"Con"} preinforme · Paciente ${CXN[cur.c||0].toLowerCase()}`;
  $("dMsg").innerHTML=msg(cur);$("dRows").innerHTML=rowsHtml(cur.st);
- $("delOne").textContent="Borrar este estudio";show("det");
+ show("det");
 }
-function arm(b,txt,fn){if(b.dataset.a){fn();delete b.dataset.a;return}b.dataset.a=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent=o}},4000)}
+/* Doble toque para confirmar: el primer toque marca el botón en rojo, el segundo ejecuta. */
+function arm(b,txt,fn){if(b.dataset.a){delete b.dataset.a;fn();return}b.dataset.a=1;setTimeout(()=>{delete b.dataset.a},3000)}
 $("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
-$("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);$("delAll").textContent="Borrar todo el historial";stats()});
+$("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);stats()});
 /* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar pide un segundo toque. */
+$("sTab").onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.v)};
+$("pPrev").onclick=()=>{hp--;drawHist()};$("pNext").onclick=()=>{hp++;drawHist()};
+addEventListener("resize",()=>{if($("stats").classList.contains("show"))drawHist()});
 $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row)return;const t=+row.dataset.t;
  if(e.target.closest(".op")){detail(t);return}
  if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));C.del(t);stats()});return}
@@ -357,20 +417,23 @@ $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row
   r.st=r.st.map(s=>{const x=S.find(y=>y.n===s.n);return x?{...s,d:dur(x,r.m,c)}:s});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
   put("petHist",h);C.save(r);stats()}});
 $("instSkip").onclick=home;
-$("bInst").onclick=()=>{if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
+$("bInst").onclick=()=>{menu(false);if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
 $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;home()};
 $("guest").onclick=()=>{$("iNm").value=get("petName","");show("nm");setTimeout(()=>$("iNm").focus(),50)};
 $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value.trim();if(v){put("petName",v);put("petGuest",true);home()}});
-$("gLater").onclick=()=>{$("gErr").textContent="";show("hi")};
+$("gLater").onclick=()=>{menu(false);$("gErr").textContent="";show("hi")};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
-let lastTap=0;$("ring").onclick=()=>{grab();const n=Date.now();if(!run||n-lastTap<700)return;lastTap=n;next()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);$("quit").textContent="Salir";home()});$("back").onclick=back;$("pause").onclick=pause;
-$("again").onclick=home;$("eStats").onclick=stats;$("bStats").onclick=stats;$("sBack").onclick=home;$("dBack").onclick=stats;
+let lastTap=0;$("ring").onclick=()=>{grab();const n=Date.now();if(!run||n-lastTap<700)return;lastTap=n;next()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()});$("back").onclick=back;$("pause").onclick=pause;
+$("again").onclick=home;$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
+function menu(o){$("menu").hidden=!o;$("bMenu").setAttribute("aria-expanded",o)}
+$("bMenu").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};
+document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});$("sBack").onclick=home;$("dBack").onclick=stats;
 document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;
  if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft")back()});
 const R0=get("petRun",null);
 if(R0&&R0.mode&&now()-R0.at<4*3600){mode=R0.mode;cx=R0.c??R0.cx;steps=mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
- $("pause").textContent=run?"Pausa":"Seguir";show("run");step();timer=setInterval(tick,250);wake(true)}
+ $("pause").innerHTML=run?PA:PL;show("run");step();timer=setInterval(tick,250);wake(true)}
 else{put("petRun",null);home()}
 }
 </script>
@@ -390,7 +453,7 @@ if(firebaseConfig.apiKey){
   C.del=t=>{if(C.user)deleteDoc(doc(col(C.user.uid),String(t))).catch(()=>{})};
   C.delAll=h=>{h.forEach(r=>C.del(r.t))};
   document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
-  document.getElementById("out").onclick=()=>signOut(auth);
+  document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;signOut(auth)};
   onAuthStateChanged(auth,async u=>{
    if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
    let hist=[];try{const q=await getDocs(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
