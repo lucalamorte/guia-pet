@@ -195,13 +195,12 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 
 <section class="scr" id="stats">
 <div class="kpi" id="kpi" style="margin-top:auto"></div>
-<div class="tip" id="tip"></div>
 <h3>Tiempo por paso (últimos 20)</h3>
 <div class="rows" id="sRows"></div>
-<p class="dim" style="font-size:13px">Porcentaje del tiempo objetivo usado. La línea es el 100%.</p>
+<p class="dim" style="font-size:13px">La línea es el objetivo.</p>
 <h3>Historial</h3>
 <div class="hist" id="hist"></div>
-<p class="dim" style="font-size:13px">Puntaje: 90 justo en el objetivo. Suma 1 por cada 1% de tiempo ahorrado, hasta 100. Resta 1 por cada 1% de exceso y 10 por cada paso salteado (menos de 5 segundos o del 10% de su tiempo). Los datos quedan solo en este dispositivo.</p>
+<p class="dim" style="font-size:13px">Puntaje: 90 en el objetivo, 100 si ahorrás 10%. Pasarte o saltear pasos resta.</p>
 <button class="del" id="delAll">Borrar todo el historial</button>
 <button class="link" id="out" style="display:none">Cerrar sesión</button>
 <button class="big w end" id="sBack">Volver</button>
@@ -331,16 +330,12 @@ function finish(){
 }
 function stats(){
  const h=H(),l=h.slice(-20),t=today();
- if(!h.length){$("kpi").innerHTML="";$("tip").textContent="Todavía no hay estudios guardados.";$("sRows").innerHTML="";$("hist").innerHTML="";$("delAll").style.display="none";show("stats");return}
+ if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";$("delAll").style.display="none";show("stats");return}
  $("delAll").style.display="";
  $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
  const sn={};l.forEach(r=>r.st.forEach(s=>(sn[s.n]=sn[s.n]||[]).push(s.u/s.d)));
  const sr=S.filter(x=>sn[x.n]).map(x=>({n:x.n,r:avg(sn[x.n]),q:sn[x.n].filter(v=>v<.1).length/sn[x.n].length}));
- const slow=[...sr].sort((a,b)=>b.r-a.r)[0],fast=[...sr].sort((a,b)=>b.q-a.q)[0],tips=[];
- if(slow&&slow.r>1.15)tips.push(`Paso más lento: <b>${esc(slow.n)}</b>, usa ${Math.round(slow.r*100)}% de su tiempo objetivo.`);
- if(fast&&fast.q>=.3)tips.push(`<b>${esc(fast.n)}</b> parece salteado en ${Math.round(fast.q*100)}% de los estudios.`);
- if(!tips.length)tips.push(l.length<5?"Con 5 estudios o más aparece acá qué paso mejorar.":"Todos los pasos están dentro de su tiempo objetivo.");
- $("tip").innerHTML=tips.join("<br>");
+
  const mr=Math.max(1.5,...sr.map(s=>s.r));
  $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
  $("hist").innerHTML=h.slice(-100).reverse().map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x">Borrar</button></div>`).join("");
