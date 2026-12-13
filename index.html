@@ -166,9 +166,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .tip{background:var(--soft);border-radius:16px;padding:14px 18px;width:min(560px,100%)}
 h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .hist{width:min(560px,100%);display:flex;flex-direction:column;gap:6px}
-.he{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:52px}
-.he small{color:var(--dim)}
-.he b{font-size:17px}
+.he{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:14px;background:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:56px}
+.he .op{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px;justify-content:center}
+.he .cx,.he .x{min-height:40px;padding:0 10px;border-radius:10px;background:var(--bg);font-size:13px;font-weight:600}
+.he .x{color:var(--warn)}
+.he .x[data-a]{background:var(--warn);color:#fff}
+.he .r{text-align:right;line-height:1.2}
+.he small{color:var(--dim);font-size:12px}
+.he b{font-size:17px;display:block}
 .del{color:var(--warn);font-weight:600;min-height:48px;padding:0 16px;border-radius:14px;background:var(--soft)}
 .end{margin-bottom:auto}
 .more{width:min(560px,100%)}
@@ -338,7 +343,7 @@ function stats(){
  $("tip").innerHTML=tips.join("<br>");
  const mr=Math.max(1.5,...sr.map(s=>s.r));
  $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
- $("hist").innerHTML=h.slice(-100).reverse().map(r=>`<button class="he" data-t="${r.t}"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme · ${CXN[r.c||0]}</span><span class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</span><b>${score(r)}</b></button>`).join("");
+ $("hist").innerHTML=h.slice(-100).reverse().map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x">Borrar</button></div>`).join("");
  show("stats");
 }
 function detail(t){
@@ -351,7 +356,13 @@ function detail(t){
 function arm(b,txt,fn){if(b.dataset.a){fn();delete b.dataset.a;return}b.dataset.a=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent=o}},4000)}
 $("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
 $("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);$("delAll").textContent="Borrar todo el historial";stats()});
-$("hist").addEventListener("click",e=>{const b=e.target.closest(".he");if(b)detail(+b.dataset.t)});
+/* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar pide un segundo toque. */
+$("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row)return;const t=+row.dataset.t;
+ if(e.target.closest(".op")){detail(t);return}
+ if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));C.del(t);stats()});return}
+ if(e.target.closest(".cx")){const h=H(),r=h.find(x=>x.t===t);if(!r)return;const c=r.c?0:1;
+  r.st=r.st.map(s=>{const x=S.find(y=>y.n===s.n);return x?{...s,d:dur(x,r.m,c)}:s});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
+  put("petHist",h);C.save(r);stats()}});
 $("instSkip").onclick=home;
 $("bInst").onclick=()=>{if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
 $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;home()};
