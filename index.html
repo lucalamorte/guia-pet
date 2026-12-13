@@ -35,8 +35,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </style>
 <section class="scr" id="hi">
 <h1 id="hiT">¿Cómo te llamás?</h1>
-<button class="big" id="gIn" style="display:none;width:min(400px,100%)">Entrar con Google</button>
-<p class="dim" id="gErr" style="font-size:14px"></p>
 <form id="fHi"><input id="iName" autocomplete="given-name" maxlength="30" placeholder="Tu nombre" required><button class="big" type="submit">Listo</button></form>
 </section>
 
@@ -62,6 +60,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
 </div>
 <p id="hBal" class="dim"></p>
+<button class="link" id="gIn" style="display:none">Entrar con Google para guardar el historial en la nube</button>
+<p class="dim" id="gErr" style="font-size:14px"></p>
 <button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
 </section>
 
@@ -213,10 +213,10 @@ function home(){
  document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
  $("cxTxt").textContent=cx?"Sin estudio previo, muchas lesiones o hallazgos dudosos.":"Con estudio previo, pocas lesiones y sin hallazgos dudosos.";
  $("gSin").textContent=`Objetivo ${gl("sin")} minutos`;$("gCon").textContent=`Objetivo ${gl("con")} minutos`;
- const nm=get("petName","");if(window.CLOUD&&!C.user){$("hiT").textContent="Entrá para guardar tu historial";$("gIn").style.display="";$("fHi").style.display="none";show("hi");return}
- if(!nm){show("hi");setTimeout(()=>$("iName").focus(),50);return}
+ const nm=get("petName","");
+ $("gIn").style.display=window.CLOUD&&!C.user?"":"none";
  $("out").style.display=C.user?"":"none";
- $("hName").textContent="Hola, "+nm;
+ $("hName").textContent=nm?"Hola, "+nm:"Hola";
  const t=today();$("hBal").innerHTML=t.length?`Hoy: ${t.length} estudio${t.length>1?"s":""} · tiempo a favor <b class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</b>`:"";
  show("home");
 }
@@ -262,7 +262,7 @@ function finish(){
  const h=H();h.push(r);put("petHist",h.slice(-2000));C.save(r);
  $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);$("rows").innerHTML=rowsHtml(st);
  const pool=score(r)>=80?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
- $("eNote").innerHTML=`${esc(pool[ix].replace("{n}",get("petName","")))}<small>Luca</small>`;
+ $("eNote").innerHTML=`${esc(pool[ix].replace(", {n}",get("petName","")?", "+get("petName",""):""))}<small>Luca</small>`;
  const t=today();
  $("eDay").textContent=`Hoy: ${t.length} estudio${t.length>1?"s":""} · ${bal(t)>=0?f(bal(t))+" a favor":f(bal(t))+" tarde"} · puntaje promedio ${Math.round(avg(t.map(score)))}`;$("end").querySelector("details").open=false;
  show("end");
