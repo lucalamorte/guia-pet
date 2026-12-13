@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="pet-version" content="20261213185355">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -494,6 +495,10 @@ $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)re
  if(e.target.closest(".x")){if(L.length<=1)return;arm(e.target.closest(".x"),"",()=>{L.splice(i,1);saveCfg();cfgDraw()})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
 window.addEventListener("pet-cfg",e=>{CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
+
+/* Auto-actualización: al volver a la app, si hay una versión nueva publicada y no hay un estudio en curso, se recarga sola. */
+async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run)location.reload()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
 
 const R0=get("petRun",null);
 if(R0&&R0.mode&&now()-R0.at<4*3600){mode=R0.mode;cx=R0.c??R0.cx;steps=mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
