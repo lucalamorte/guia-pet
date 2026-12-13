@@ -233,6 +233,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 
 <section class="scr" id="cfg">
 <div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="con" aria-pressed="true">Con preinforme</button><button data-v="sin" aria-pressed="false">Sin preinforme</button></div><button class="ic" id="cReset" aria-label="Volver a los pasos de fábrica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button></div>
+<div class="seg" id="cCx" style="align-self:center;flex:none"><button data-v="0" aria-pressed="true">Simple</button><button data-v="1" aria-pressed="false">Complejo</button></div>
 <div class="ctot" id="cTot"></div>
 <div class="clist" id="cList"></div>
 <div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -305,9 +306,10 @@ DEF.forEach((x,i)=>x.id="d"+i);
 const NAME2ID=Object.fromEntries(DEF.map(x=>[x.n,x.id]));
 /* Pasos editables por modo: si no hay ajustes guardados, se usan los de fábrica. b = segundos base (paciente simple). */
 let CFG={};
-const defMode=m=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:m==="sin"?x.s:x.c}));
-const stepsOf=m=>CFG[m]||defMode(m);
+/* 4 modos independientes: con/sin preinforme × paciente simple/complejo (claves con0, con1, sin0, sin1). De fábrica, complejo = simple × 5/3. */
 const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
+const defMode=(m,c)=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
+const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
 function saveCfg(){put("petCfg",CFG);C.saveCfg(CFG)}
 const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
 const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
@@ -321,7 +323,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){ret
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const H=()=>get("petHist",[]);
-CFG=get("petCfg",{});
+CFG=get("petCfg",{});if(CFG.con||CFG.sin){if(CFG.con)CFG.con0=CFG.con;if(CFG.sin)CFG.sin0=CFG.sin;delete CFG.con;delete CFG.sin;put("petCfg",CFG)}
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
 const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>',PL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const C={user:null,ready:false,save(){},del(){},delAll(){},saveCfg(){}};window.PET_C=C;
@@ -336,7 +338,7 @@ window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;C.ready=true;
  if(!$("run").classList.contains("show"))home()});
 window.addEventListener("pet-err",e=>{$("gErr").textContent=e.detail});
 let cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
-function gl(m){const t=stepsOf(m).reduce((a,x)=>a+scale(x.b,cx),0);return t%60?f(t):t/60}
+function gl(m){const t=stepsOf(m,cx).reduce((a,x)=>a+x.b,0);return t%60?f(t):t/60}
 const el=()=>used[k]+(run?now()-t0:0);
 /* Paso salteado: menos de 5 segundos o menos del 10% de su tiempo. */
 function rushed(r){return r.st.filter(s=>s.u<Math.max(5,s.d*.1))}
@@ -366,7 +368,7 @@ let awake=false;const vid=document.createElement("video");vid.muted=true;vid.loo
 async function grab(){if(!awake)return;try{if(navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}try{await vid.play()}catch(e){}}
 function wake(on){awake=on;if(on)grab();else{try{lock&&lock.release()}catch(e){}lock=null;vid.pause()}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")grab()});
-function mk(m,c){return stepsOf(m).map(x=>({...x,d:scale(x.b,c)}))}
+function mk(m,c){return stepsOf(m,c).map(x=>({...x,d:x.b}))}
 /* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
 function save(){put("petRun",{mode,cx,k,used,run,t0,at:now()})}
 function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
@@ -411,8 +413,8 @@ function stats(){
  if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";setTab(0);show("stats");return}
  $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
  const sn={},nm={};l.forEach(r=>r.st.forEach(s=>{const k=s.id||NAME2ID[s.n]||s.n;(sn[k]=sn[k]||[]).push(s.u/s.d);nm[k]=s.n}));
- [...stepsOf("con"),...stepsOf("sin")].forEach(x=>nm[x.id]=x.n);
- const order=[...new Set([...stepsOf("con"),...stepsOf("sin")].map(x=>x.id).concat(Object.keys(sn)))];
+ const ALL=[...stepsOf("con",0),...stepsOf("con",1),...stepsOf("sin",0),...stepsOf("sin",1)];ALL.forEach(x=>nm[x.id]=x.n);
+ const order=[...new Set(ALL.map(x=>x.id).concat(Object.keys(sn)))];
  const sr=order.filter(k=>sn[k]).map(k=>({n:nm[k],r:avg(sn[k]),q:sn[k].filter(v=>v<.1).length/sn[k].length}));
 
  const mr=Math.max(1.5,...sr.map(s=>s.r));
@@ -447,7 +449,7 @@ $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row
  if(e.target.closest(".op")){detail(t);return}
  if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));C.del(t);stats()});return}
  if(e.target.closest(".cx")){const h=H(),r=h.find(x=>x.t===t);if(!r)return;const c=r.c?0:1;
-  const cur=stepsOf(r.m);r.st=r.st.map(s=>{const x=cur.find(y=>y.id===(s.id||NAME2ID[s.n]));return{...s,d:x?scale(x.b,c):Math.round(s.d*CX[c]/CX[r.c||0])}});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
+  const cur=stepsOf(r.m,c);r.st=r.st.map(s=>{const x=cur.find(y=>y.id===(s.id||NAME2ID[s.n]));return{...s,d:x?x.b:Math.round(s.d*CX[c]/CX[r.c||0])}});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
   put("petHist",h);C.save(r);stats()}});
 $("instSkip").onclick=home;
 $("bInst").onclick=()=>{menu(false);if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
@@ -465,29 +467,30 @@ document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#
 document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;
  if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft")back()});
 /* Pantalla de ajustes: editar título, detalle y tiempo de cada paso; agregar y borrar pasos; volver a los de fábrica. Sin scroll: paginado. */
-let cm="con",cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-function cfgOpen(){menu(false);cp=0;cfgDraw();show("cfg");cfgDraw()}
-function cfgList(){if(!CFG[cm])CFG[cm]=defMode(cm);return CFG[cm]}
+let cm="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function cfgOpen(){menu(false);cp=0;cc=cx;cfgDraw();show("cfg");cfgDraw()}
+function cfgList(){const k=cm+cc;if(!CFG[k])CFG[k]=defMode(cm,cc);return CFG[k]}
 function cfgDraw(){
- document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));
- const L=stepsOf(cm),box=$("cList");
+ document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));document.querySelectorAll("#cCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cc));
+ const L=stepsOf(cm,cc),box=$("cList");
  const land=matchMedia("(orientation:landscape) and (max-height:600px)").matches;
  const per=Math.max(1,Math.floor((box.clientHeight||500)/(land?60:68))*(land?2:1));
  const pages=Math.max(1,Math.ceil(L.length/per));cp=Math.min(cp,pages-1);
- $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+scale(x.b,0),0))}</b> en total`;
+ $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+x.b,0))}</b> en total`;
  box.innerHTML=L.slice(cp*per,cp*per+per).map((x,j)=>{const i=cp*per+j;return`<div class="cr" data-i="${i}"><div class="ct"><input class="cn" value="${esc(x.n)}" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done"><input class="cs" value="${esc(x.t)}" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done"></div><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button></div>`}).join("");
  $("cNum").textContent=pages>1?`${cp+1}/${pages}`:"";$("cPrev").style.visibility=cp>0?"visible":"hidden";$("cNext").style.visibility=cp<pages-1?"visible":"hidden";
- $("cReset").style.visibility=CFG[cm]?"visible":"hidden";
+ $("cReset").style.visibility=CFG[cm+cc]?"visible":"hidden";
 }
 $("bCfg").onclick=cfgOpen;$("cBack").onclick=home;
 $("cTab").onclick=e=>{const b=e.target.closest("button");if(b){cm=b.dataset.v;cp=0;cfgDraw()}};
 $("cPrev").onclick=()=>{cp--;cfgDraw()};$("cNext").onclick=()=>{cp++;cfgDraw()};
 $("cAdd").onclick=()=>{const L=cfgList();L.push({id:"u"+Date.now(),n:"Nuevo paso",t:"",b:60});saveCfg();cp=99;cfgDraw();const ins=$("cList").querySelectorAll(".cn");const el=ins[ins.length-1];if(el){el.focus();el.select()}};
-$("cReset").onclick=e=>arm(e.currentTarget,"",()=>{delete CFG[cm];saveCfg();cp=0;cfgDraw()});
+$("cReset").onclick=e=>arm(e.currentTarget,"",()=>{delete CFG[cm+cc];saveCfg();cp=0;cfgDraw()});
+$("cCx").onclick=e=>{const b=e.target.closest("button");if(b){cc=+b.dataset.v;cp=0;cfgDraw()}};
 $("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=e.target.value.trim();if(v)x.n=v;else e.target.value=x.n}else x.t=e.target.value.trim();saveCfg()});
 $("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const i=+r.dataset.i,L=cfgList();
- if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),x=L[i],st=x.b>=120?30:15;x.b=Math.max(5,Math.min(1800,x.b+(up?st:-(x.b>120?30:15))));if(x.b<15&&!up)x.b=5;saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+scale(y.b,0),0))}</b> en total`;$("cReset").style.visibility="visible";return}
+ if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),x=L[i],st=x.b>=120?30:15;x.b=Math.max(5,Math.min(1800,x.b+(up?st:-(x.b>120?30:15))));if(x.b<15&&!up)x.b=5;saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+y.b,0))}</b> en total`;$("cReset").style.visibility="visible";return}
  if(e.target.closest(".x")){if(L.length<=1)return;arm(e.target.closest(".x"),"",()=>{L.splice(i,1);saveCfg();cfgDraw()})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
 window.addEventListener("pet-cfg",e=>{CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
