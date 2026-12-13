@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261213185355">
+<meta name="pet-version" content="20261213185532">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -238,6 +238,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <div class="ctot" id="cTot"></div>
 <div class="clist" id="cList"></div>
 <div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<button class="link" id="cResetAll" style="flex:none;align-self:center">Restaurar todo de fábrica</button>
 </section>
 <style>
 #cfg{gap:12px}
@@ -487,6 +488,8 @@ $("cTab").onclick=e=>{const b=e.target.closest("button");if(b){cm=b.dataset.v;cp
 $("cPrev").onclick=()=>{cp--;cfgDraw()};$("cNext").onclick=()=>{cp++;cfgDraw()};
 $("cAdd").onclick=()=>{const L=cfgList();L.push({id:"u"+Date.now(),n:"Nuevo paso",t:"",b:60});saveCfg();cp=99;cfgDraw();const ins=$("cList").querySelectorAll(".cn");const el=ins[ins.length-1];if(el){el.focus();el.select()}};
 $("cReset").onclick=e=>arm(e.currentTarget,"",()=>{delete CFG[cm+cc];saveCfg();cp=0;cfgDraw()});
+$("cResetAll").onclick=e=>{const b=e.currentTarget;if(!b.dataset.a){b.dataset.a=1;b.textContent="Tocá de nuevo para confirmar";b.style.color="var(--warn)";setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent="Restaurar todo de fábrica";b.style.color=""}},3000);return}
+ delete b.dataset.a;CFG={};saveCfg();b.textContent="Listo";b.style.color="";setTimeout(()=>b.textContent="Restaurar todo de fábrica",1500);cp=0;cfgDraw()};
 $("cCx").onclick=e=>{const b=e.target.closest("button");if(b){cc=+b.dataset.v;cp=0;cfgDraw()}};
 $("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=e.target.value.trim();if(v)x.n=v;else e.target.value=x.n}else x.t=e.target.value.trim();saveCfg()});
 $("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
