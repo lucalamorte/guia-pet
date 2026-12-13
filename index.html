@@ -2,7 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guía PET">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Guía mental PET-CT</title>
 <meta name="claude:search" content="App mínima para leer un PET-CT paso a paso: dos botones para empezar, un paso por pantalla con cuenta regresiva y pistas cortas, y un botón grande para avanzar. Cada paso es una orden con un círculo que se toca al terminar. El tiempo que sobra de un paso se acumula a favor para los siguientes. Al terminar muestra puntaje y resumen del día, y un historial permite ver, consultar y borrar cada estudio. Funciona en vertical y horizontal, como un cronómetro de vueltas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +24,7 @@ html,body{height:100%}
 body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));animation:in .25s ease;overflow:auto}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));animation:in .25s ease;overflow:auto}
 .scr.show{display:flex}
 .big{height:60px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;padding:0 22px}
 .link{color:var(--dim);font-size:15px;min-height:44px;padding:0 12px}
@@ -60,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span></button>
 </div>
 <p id="hBal" class="dim"></p>
-<button class="link" id="gIn" style="display:none">Entrar con Google para guardar el historial en la nube</button>
+<button class="link" id="gIn" style="display:none">Entrar con Google (opcional): guarda en tu cuenta los estudios de este dispositivo</button>
 <p class="dim" id="gErr" style="font-size:14px"></p>
 <button class="big" id="bStats" style="background:var(--soft);color:var(--ink);width:min(440px,100%)">Historial y estadísticas</button>
 </section>
@@ -68,11 +76,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <style>
 #run{gap:16px;text-align:center}
 .cmd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px)}
-@media (orientation:landscape) and (max-height:560px){.cmd{flex-direction:row;gap:40px;text-align:left}.cmd .txt{align-items:flex-start}}
+@media (orientation:landscape) and (max-height:560px){.ring{width:min(30vw,62vh,300px)}.cmd{flex-direction:row;gap:40px;text-align:left}.cmd .txt{align-items:flex-start}}
 .txt{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:22ch}
 .cmd h2{margin:0;font-size:clamp(30px,6vmin,48px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
 .sub{font-size:clamp(16px,2.4vmin,20px);color:var(--dim)}
-.ring{position:relative;width:clamp(180px,42vmin,340px);aspect-ratio:1;border-radius:50%;flex:none;transition:transform .12s}
+.ring{position:relative;width:min(62vw,40vh,340px);aspect-ratio:1;border-radius:50%;flex:none;transition:transform .12s}
 .ring:active{transform:scale(.97)}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:5}
