@@ -44,7 +44,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - Siete finales (`SC` textos, `scene` reglas, `foxy` caras): Impecable, A tiempo, Casi a tiempo (hasta 10% de más), Tarde (hasta 50%), Muy tarde, Casi completo (1 o 2 pasos salteados) y Muy rápido (3 o más). Los salteados van antes que el tiempo. Impecable: a tiempo, sin saltear y con 8 de cada 10 pasos dentro de su tiempo; nunca premia apurarse. Con salteados, al tocar el globo se ven todos (`skp`).
 - "Vestir a Foxy" (menú, y la percha junto a él en la pantalla final): cabeza, anteojos y cuerpo (`FOX`). Con las flechas se ven los siete finales con lo puesto. Se guarda en `CFG.fox`; "Restaurar todo" no lo borra. Los ojos se ven siempre, también con los lentes de sol. Foxy aparece solo ahí y en la pantalla final.
 - Confirmaciones en un popup al centro (`ask`); "Deshacer" abajo (`toast`).
-- Ajustes: pestañas PET y Tomografía; con y sin preinforme van dentro de PET.
+- Ajustes: pestañas PET y Tomografía; con y sin preinforme van dentro de PET. Un solo renglón de opciones: interruptor "Preinforme" (o "Cánceres") a la izquierda, Simple y Complejo a la derecha. El total va al pie de la lista. Abajo, solo las acciones que hacen falta, centradas.
 - Cánceres: 18 frecuentes y "Más", que abre los menos frecuentes (`MORE`).
 - Datos en `localStorage`; con login de Google (Firebase Auth + Firestore) se sincronizan. Los ajustes van en el doc `_cfg`, sin campo `t`, para que no aparezca en el historial.
 - Invitado: pide nombre. Al loguearse después, el historial local se sube a la cuenta.
