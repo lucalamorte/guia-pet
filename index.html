@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228132358">
+<meta name="pet-version" content="20261228132937">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -716,22 +716,23 @@ function state(r){return rushed(r).length>=3?"fast":r.tot<=r.goal?"ok":"late"}
 function scene(r){const k=rushed(r).length,o=r.tot/r.goal;return k>=3?"fast":k?"miss":o<=1?(r.st.filter(s=>Math.round(s.u)<=s.d).length>=r.st.length*.8?"top":"ok"):o<=1.1?"near":o<=1.5?"late":"vlate"}
 const skN=r=>{const k=rushed(r).length;return`${k} paso${k>1?"s":""}`};
 function msg(r){const x=scene(r),d=r.goal-r.tot;return`<span class="${SC[x][1]||"dim"}">${SC[x][0]} · ${SC[x][2]?f(Math.abs(d))+(d<0?" de más":" a favor"):skN(r)+` salteado${rushed(r).length>1?"s":""}`}</span>`}
-/* La ropa de Foxy, en las medidas de su dibujo: b cuerpo, h cabeza, f anteojos (siempre transparentes: los ojos son la expresión).
+/* La ropa de Foxy, en las medidas de su dibujo: b cuerpo, h cabeza, f anteojos (los ojos se ven siempre, también con los de sol: son la expresión).
    Las mismas piezas son los botones de su pantalla. Lo elegido va en CFG.fox. */
-const TOP="M0 300H104Q200 404 296 300H400V460H0Z",NK=(c,w)=>`<path fill="none" stroke="${c}" stroke-width="${w}" d="M104 312Q200 412 296 312"/>`;
-const GL=(d,c,t="#fff")=>`<g stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M182 194Q200 184 218 194"/><path fill="${t}" fill-opacity=".14" d="${d}"/></g>`;
+/* El cuello es la curva del collar (M96 304Q200 372 304 304) corrida hacia abajo: queda pegado a él y se lee como uno solo. */
+const TOP="M0 316H96Q200 384 304 316H400V460H0Z",NK=c=>`<path fill="none" stroke="${c}" stroke-width="12" d="M96 324Q200 392 304 324"/>`;
+const GL=(d,c,t="#fff",o=.14)=>`<g stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M182 194Q200 184 218 194"/><path fill="${t}" fill-opacity="${o}" d="${d}"/></g>`;
 const FOX={
-b:{co:["Camiseta de Colombia","#fcd116",`<path fill="#fcd116" d="${TOP}"/>${NK("#ce1126",22)}${NK("#003893",13)}<path fill="#003893" d="M60 396L128 408V418L60 406Z"/><path fill="#ce1126" d="M60 406L128 418V428L60 416Z"/><path fill="#003893" d="M340 396L272 408V418L340 406Z"/><path fill="#ce1126" d="M340 406L272 418V428L340 416Z"/>`],
- ar:["Camiseta de Argentina","#fff",`<path fill="#fff" d="${TOP}"/><g fill="#75c0ea"><path d="M84 300h30v160h-30zM142 340L172 354V460H142ZM228 354L258 340V460H228ZM286 300h30v160h-30z"/></g>${NK("#1c2040",16)}`],
- am:["Ambo","#3f9fa3",`<path fill="#3f9fa3" d="${TOP}"/>${NK("#2f7f86",16)}<path fill="none" stroke="#2f7f86" stroke-width="5" d="M270 392h40v40h-40z"/><path fill="none" stroke="#1c2040" stroke-width="8" stroke-linecap="round" d="M126 326C118 356 112 376 114 398"/><circle cx="114" cy="408" r="12" fill="#dfe3f5" stroke="#1c2040" stroke-width="6"/>`]},
+b:{co:["Camiseta de Colombia","#fcd116",`<path fill="#fcd116" d="${TOP}"/>${NK("#003893")}<path fill="#003893" d="M60 396L128 408V418L60 406Z"/><path fill="#ce1126" d="M60 406L128 418V428L60 416Z"/><path fill="#003893" d="M340 396L272 408V418L340 406Z"/><path fill="#ce1126" d="M340 406L272 418V428L340 416Z"/>`],
+ ar:["Camiseta de Argentina","#fff",`<path fill="#fff" d="${TOP}"/><g fill="#75c0ea"><path d="M84 300h30v160h-30zM142 342L172 350V460H142ZM228 350L258 342V460H228ZM286 300h30v160h-30z"/></g>${NK("#1c2040")}`],
+ am:["Ambo","#3f9fa3",`<path fill="#3f9fa3" d="${TOP}"/>${NK("#2f7f86")}<path fill="none" stroke="#2f7f86" stroke-width="5" d="M270 392h40v40h-40z"/><path fill="none" stroke="#1c2040" stroke-width="8" stroke-linecap="round" d="M122 342C116 362 112 380 114 398"/><circle cx="114" cy="408" r="12" fill="#dfe3f5" stroke="#1c2040" stroke-width="6"/>`]},
 h:{go:["Gorrito","",`<circle cx="200" cy="34" r="20" fill="#fff" stroke="#8f98cc" stroke-width="5"/><path fill="#2f9470" stroke="#1c2040" stroke-width="5" stroke-linejoin="round" d="M134 112C134 70 162 48 200 48C238 48 266 70 266 112Z"/><path fill="none" stroke="#a9e0c8" stroke-width="7" stroke-linecap="round" d="M168 92V72M200 92V64M232 92V72"/><rect x="124" y="98" width="152" height="30" rx="15" fill="#fff" stroke="#1c2040" stroke-width="5"/>`],
  vi:["Gorra","",`<path fill="#5b7cff" stroke="#1c2040" stroke-width="5" stroke-linejoin="round" d="M136 112C136 68 164 46 200 46C236 46 264 68 264 112Z"/><path fill="none" stroke="#3a55c9" stroke-width="5" d="M200 48V106M168 54Q158 78 158 108M232 54Q242 78 242 108"/><circle cx="200" cy="45" r="7" fill="#3a55c9"/><path fill="#3a55c9" stroke="#1c2040" stroke-width="5" stroke-linejoin="round" d="M128 110Q200 88 272 110C284 120 280 134 262 132Q200 112 138 132C120 134 116 120 128 110Z"/>`],
  vu:["Sombrero vueltiao","",`<g stroke="#1c2040" stroke-width="5" stroke-linejoin="round"><path fill="#f3e3bd" d="M66 104C96 122 130 90 200 90C270 90 304 122 334 104C330 134 268 142 200 142C132 142 70 134 66 104Z"/><path fill="#f3e3bd" d="M142 112C140 72 152 42 172 40C184 39 190 48 200 48C210 48 216 39 228 40C248 42 260 72 258 112Q200 126 142 112Z"/><path d="M141 94Q200 108 259 94V113Q200 127 141 113Z"/></g><path fill="none" stroke="#1c2040" stroke-width="6" d="M147 74Q200 86 253 74"/><path fill="none" stroke="#1c2040" stroke-width="5" stroke-dasharray="14 9" d="M88 119C126 130 160 132 200 132C240 132 274 130 312 119"/><path fill="none" stroke="#f3e3bd" stroke-width="4" stroke-dasharray="7 7" d="M146 105Q200 118 254 105"/>`,"58 22 284 134"]},
 f:{re:["Anteojos redondos","",GL("M113 198a35 35 0 1 0 70 0a35 35 0 1 0 -70 0M217 198a35 35 0 1 0 70 0a35 35 0 1 0 -70 0","#d9932b")],
  cu:["Anteojos cuadrados","",GL("M124 168H172Q184 168 183 180L180 216Q179 228 167 228H130Q118 228 117 216L113 180Q112 168 124 168ZM276 168H228Q216 168 217 180L220 216Q221 228 233 228H270Q282 228 283 216L287 180Q288 168 276 168Z","#7a5cf0")],
- av:["Anteojos de aviador","",GL("M114 178Q114 170 124 170H172Q184 170 183 184C182 212 168 232 150 232C128 232 114 208 114 178ZM286 178Q286 170 276 170H228Q216 170 217 184C218 212 232 232 250 232C272 232 286 208 286 178ZM168 170Q200 160 232 170","#7f8bb0")]}};
+ av:["Lentes de sol","",GL("M114 178Q114 170 124 170H172Q184 170 183 184C182 212 168 232 150 232C128 232 114 208 114 178ZM286 178Q286 170 276 170H228Q216 170 217 184C218 212 232 232 250 232C272 232 286 208 286 178ZM168 170Q200 160 232 170","#7f8bb0","#14162c",.6)+'<path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linecap="round" d="M127 196L141 181M229 196L243 181"/>']}};
 const BODY="M128 270C130 306 118 332 96 350C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 304 350C282 332 270 306 272 270Z";
-const VB={b:"60 326 280 112",h:"112 6 176 134",f:"100 148 200 98"},wear=k=>FOX[k][CFG.fox?.[k]]||["","",""];
+const VB={b:"60 320 280 118",h:"112 6 176 134",f:"100 148 200 98"},wear=k=>FOX[k][CFG.fox?.[k]]||["","",""];
 /* Foxy: un solo dibujo con siete expresiones. top: festeja con las dos patas. ok: contento. near: guiña y saluda. late: respira con los ojos cerrados. vlate: cansado, orejas bajas. miss: mira el globo con una ceja levantada. fast: ladea la cabeza. */
 function foxy(x){
  const D="#3d4268",W="#f7f5fc",N="#1c2040",S='stroke="#1c2040" stroke-width="8" stroke-linecap="round" fill="none"';
@@ -772,7 +773,7 @@ function says(r,x){const full=get("petName",""),nm=full.length>14?full.split(" "
  let i,last=get("petNote",-1);do{i=Math.floor(Math.random()*P.length)}while(i===last);put("petNote",i);return[P[i].replace("{n}",nm?", "+nm:""),""]}
 /* Vestir a Foxy: un toque pone, otro saca. Las flechas, o tocarlo, muestran sus siete finales con lo puesto. Se guarda solo, con los ajustes. */
 let fx=1;const FXS=Object.keys(SC);
-function foxDraw(){const x=FXS[fx];$("fDog").innerHTML=foxy(x);$("fNam").textContent=SC[x][0];$("fNam").className=SC[x][1];$("fOpt").innerHTML=["h","f","b"].map(k=>Object.entries(FOX[k]).map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-label="${x[0]}" aria-pressed="${CFG.fox?.[k]===v}"><svg viewBox="${x[3]||VB[k]}" aria-hidden="true">${k==="b"?`<defs><clipPath id="fxT"><path d="${BODY}"/></clipPath></defs><g clip-path="url(#fxT)">${x[2]}</g><path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M104 344C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 296 344"/>`:x[2]}</svg></button>`).join("")).join("")}
+function foxDraw(){const x=FXS[fx];$("fDog").innerHTML=foxy(x);$("fNam").textContent=SC[x][0];$("fNam").className=SC[x][1];$("fOpt").innerHTML=["h","f","b"].map(k=>Object.entries(FOX[k]).map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-label="${x[0]}" aria-pressed="${CFG.fox?.[k]===v}"><svg viewBox="${x[3]||VB[k]}" aria-hidden="true">${k==="b"?`<defs><clipPath id="fxT"><path d="${BODY}"/></clipPath></defs><g clip-path="url(#fxT)">${x[2]}</g><path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M118 330C112 339 105 344 96 350C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 304 350C295 344 288 339 282 330"/>`:x[2]}</svg></button>`).join("")).join("")}
 $("fOpt").onclick=e=>{const b=e.target.closest("button");if(!b)return;const{k,v}=b.dataset,o={...CFG.fox};if(o[k]===v)delete o[k];else o[k]=v;if(Object.keys(o).length)CFG.fox=o;else delete CFG.fox;saveCfg();foxDraw()};
 const fGo=n=>{fx=(fx+n+FXS.length)%FXS.length;foxDraw()};$("fPrev").onclick=()=>fGo(-1);$("fNext").onclick=$("fDog").onclick=()=>fGo(1);
 /* Se abre desde el menú o desde la percha del final, y vuelve a donde estaba. */
