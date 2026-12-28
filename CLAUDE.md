@@ -8,7 +8,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 
 - `index.html`: toda la app (HTML, CSS y JS en un archivo).
 - `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon.png`: instalación como app e íconos.
-- `husky-*.webp`: Mip, la mascota. Aparece solo en la pantalla final: a tiempo, tranqui (tarde) o seguro (muy rápido).
+- Foxy, el husky, es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
 - `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).
 
 ## Reglas de producto (pedidas explícitamente)
@@ -32,7 +32,10 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - "Caso raro": lo lleva el paso con `raro`. Cambia las regiones sin cortar el estudio. Si se borra ese paso, pasa al paso común más cercano.
 - El contenido médico se cambia solo con fuente y con el visto bueno de ella.
 - Puntaje: 90 justo en el objetivo, +1 por cada 1% ahorrado (tope 100), −1 por cada 1% de exceso, −10 por paso salteado (menos de 5 s o del 10% de su tiempo).
-- Pantalla final: un solo estado (a tiempo, tarde o muy rápido) y un mensaje de Luca acorde. Con "muy rápido" no hay mensaje.
+- Pantalla final: primero el resultado (a tiempo, tarde o muy rápido), después los números y Foxy, que lo dice con la cara y en un globo, llamándola por su nombre. A tiempo y tarde: un mensaje de Luca. Muy rápido: pregunta por un paso salteado. Foxy no aparece en ninguna otra pantalla.
+- Confirmaciones en un popup al centro (`ask`); "Deshacer" abajo (`toast`).
+- Ajustes: pestañas PET y Tomografía; con y sin preinforme van dentro de PET.
+- Cánceres: 18 frecuentes y "Más", que abre los menos frecuentes (`MORE`).
 - Datos en `localStorage`; con login de Google (Firebase Auth + Firestore) se sincronizan. Los ajustes van en el doc `_cfg`, sin campo `t`, para que no aparezca en el historial.
 - Invitado: pide nombre. Al loguearse después, el historial local se sube a la cuenta.
 

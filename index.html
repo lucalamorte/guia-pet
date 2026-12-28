@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228121841">
+<meta name="pet-version" content="20261228123750">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Azul: ahora. Rojo: tiempo pasado. Gris: hecho. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f3f3f5,#1c1c20);--line:light-dark(#e4e4e8,#2c2c32);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#6b6b75,#9a9aa5);--acc:light-dark(#3a5bff,#8aa0ff);--warn:light-dark(#e5484d,#ff6b70)}
+/* Lila: ahora. Rojo: tiempo pasado. Gris: hecho. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f3f3f5,#1c1c20);--line:light-dark(#e4e4e8,#2c2c32);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#6b6b75,#9a9aa5);--acc:light-dark(#7440e0,#b79aff);--warn:light-dark(#e5484d,#ff6b70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -95,6 +95,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .mode:active{transform:scale(.98)}
 .mode b{font-size:24px;font-weight:700;letter-spacing:-.01em}
 .mode span{color:var(--dim)}
+#logo{flex:none;width:84px;height:84px;margin-bottom:-6px}
+@media (orientation:landscape) and (max-height:600px){#logo{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));width:48px;height:48px;margin:0}}
 .pac{display:flex;align-items:center;gap:12px;width:min(440px,100%)}
 .seg{flex:1;display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px}
 .seg button{min-height:44px;border-radius:10px;font-weight:600;color:var(--dim)}
@@ -109,6 +111,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <button id="gLater"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l4 4-4 4M14 12H3"/></svg>Entrar con Google</button>
 <button id="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg>Cerrar sesión</button>
 </div>
+<svg id="logo" viewBox="200 200 624 624" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#a9b9ff"/><stop offset="1" stop-color="#b58bff"/></linearGradient><mask id="lm1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path fill="#fff" d="M0 0h1024v1024H0z"/><g fill="#000" stroke="#000"><path d="M512 232L792 372L512 512L232 372Z" stroke-width="92" stroke-linejoin="round"/></g></mask><linearGradient id="lg2" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#5a63d8"/><stop offset="1" stop-color="#5f3fb8"/></linearGradient><mask id="lm2" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path fill="#fff" d="M0 0h1024v1024H0z"/><g fill="#000" stroke="#000"><path d="M512 372L792 512L512 652L232 512Z" stroke-width="92" stroke-linejoin="round"/></g></mask></defs><g fill="url(#lg2)" stroke="url(#lg2)" mask="url(#lm2)"><path d="M512 512L792 652L512 792L232 652Z" stroke-width="44" stroke-linejoin="round"/></g><g fill="#f28db5" stroke="#f28db5" mask="url(#lm1)"><path d="M512 372L792 512L512 652L232 512Z" stroke-width="44" stroke-linejoin="round"/></g><g fill="url(#lg0)" stroke="url(#lg0)"><path d="M512 232L792 372L512 512L232 372Z" stroke-width="44" stroke-linejoin="round"/></g></svg>
 <h1 id="hName">Hola</h1>
 <div class="pac"><div class="seg" id="sCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
 <p class="dim" id="cxTxt" style="margin:-10px 0 0;font-size:14px"></p>
@@ -122,14 +125,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </section>
 
 <style>
-.ttl{flex:1;text-align:center;font-size:20px;font-weight:700;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding-right:54px}
+.ttl{white-space:nowrap;flex:1;text-align:center;font-size:20px;font-weight:700;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding-right:54px}
 .ttl svg{width:26px;height:26px;color:var(--acc)}
 #ca{gap:12px}
-.cas{flex:1;min-height:0;width:min(620px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+.cas{flex:1;min-height:0;width:min(620px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:4px}
 .cas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;font-size:13px;font-weight:600;line-height:1.15;border-radius:14px}
 .cas button:active{background:var(--soft)}
 .cas svg{width:42px;height:42px;color:var(--acc);stroke-width:1.6}
-.cas span{min-height:2.3em}
+.cas span{min-height:2.3em;max-width:100%}
 #reg{gap:16px;align-items:center}
 .rbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px;width:100%}
 .rbox svg.fig{height:min(100%,380px);flex:none}
@@ -149,10 +152,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .foc{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
 .foc svg{flex:none}
 #rare{display:flex;align-items:center;gap:8px}
-@media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#cfg .l2{margin:-8px 0}#eRst{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
+@media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#cfg .l2{margin:-8px 0}#eRst{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
 </style>
 <section class="scr" id="ca">
-<div class="shead"><button class="ic" id="caBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl">Tipo de cáncer</h2></div>
+<div class="shead"><button class="ic" id="caBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl" id="caTtl">Tipo de cáncer</h2></div>
 <div class="cas" id="cas"></div>
 </section>
 <section class="scr reg" id="reg">
@@ -176,7 +179,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .ring:active{transform:scale(.97)}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:5}
-.ring .bg{stroke:var(--line);fill:var(--soft)}.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .bg{stroke:var(--line);fill:var(--soft)}.ring .fg{stroke:url(#gRing);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .ring.over .fg{stroke:var(--warn)}
 .ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .ring b{font-size:clamp(40px,10vmin,72px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
@@ -189,7 +192,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <div class="foot"><button class="ic" id="quit" aria-label="Salir sin guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mini"></div></div>
 <div class="cmd">
 <div class="txt"><h2><span id="name"></span></h2><div class="sub"><span id="sub"></span></div><div class="fs"><div class="foc" id="foc"></div></div></div>
-<button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
+<button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8aa0ff"/><stop offset=".5" stop-color="#b58bff"/><stop offset="1" stop-color="#f28db5"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
 </div>
 <div class="st" id="bank"></div>
 <div class="foot"><button class="ic" id="back" aria-label="Paso anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="link" id="rare"><i data-i="raro"></i>Caso raro</button><button class="ic" id="pause" aria-label="Pausa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div>
@@ -248,18 +251,30 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .more summary{cursor:pointer;color:var(--dim);font-size:15px;text-align:center;list-style:none;min-height:44px;display:grid;place-items:center}
 .more summary::-webkit-details-marker{display:none}
 .more .rows{width:100%;margin-top:8px}
-#end{gap:16px}#end p{font-size:17px}
-#eDog{margin-top:auto;width:180px;height:180px;object-fit:contain}
-.note{width:min(440px,100%);height:58px;white-space:nowrap;text-align:center;font-size:20px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:8px}
-.note small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+#end{gap:20px}#end p{font-size:17px}
+/* El globo tiene ancho fijo: el mensaje cambia, el lugar no. */
+.mip{display:flex;flex-direction:column;align-items:center;gap:18px;width:min(320px,100%)}#eDog{width:176px;height:194px}
+.say{position:relative;width:100%;height:74px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 16px;white-space:nowrap;font-size:20px;font-weight:600;line-height:1.25}
+.say::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:0 0 5px 0;background:inherit;transform:rotate(45deg)}
+.say span{height:26px;line-height:26px}.say small{font-size:14px;font-weight:500;color:var(--dim);min-height:1.25em}
+.res{margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}.res h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.res p{height:1.45em}.res .tt{margin-top:16px!important}
+/* Foxy se mueve unos segundos y queda quieto; después solo parpadea. */
+.fx{display:block;width:100%;height:100%;overflow:visible}.fx g{transform-box:view-box}
+.fxH{transform-origin:200px 320px}.fxE{transform-origin:140px 130px}.fxP{transform-origin:330px 430px}
+.fx-ok .fxH{animation:fxNod .5s ease-in-out .2s 6 alternate}.fx-ok .fxE{animation:fxEar .25s ease-in-out .2s 12 alternate}
+.fx-late .fxP{animation:fxPaw .4s ease-in-out .3s 8 alternate}.fx-late .fxH{transform:rotate(-3deg)}
+.fx-fast .fxH{transform:rotate(-11deg);animation:fxTilt .7s cubic-bezier(.3,1.5,.5,1) .25s backwards}
+.fxB{animation:fxBlink 4.5s linear 2s infinite}
+@keyframes fxNod{to{transform:translateY(-10px) rotate(3deg)}}@keyframes fxEar{to{transform:rotate(-5deg)}}@keyframes fxPaw{from{transform:rotate(-7deg)}to{transform:rotate(11deg)}}@keyframes fxTilt{from{transform:rotate(0)}}@keyframes fxBlink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+
+
 #end .tt{margin-top:0}#end p,#det p{min-height:1.45em}
-@media (orientation:landscape) and (max-height:600px){#end{gap:10px;padding-left:220px}#end .note{margin-top:auto}#eDog{position:absolute;top:50%;left:calc(50% - 300px);margin:-85px 0 0;width:170px;height:170px}}
+@media (orientation:landscape) and (max-height:600px){#end.show{display:grid;grid-template-columns:320px 320px;grid-template-rows:1fr auto auto auto 1fr;column-gap:64px;row-gap:14px;justify-content:center;justify-items:center}.mip{grid-area:2/1/5/2;gap:16px}.res{grid-area:2/2;margin:0}#again{grid-area:3/2}#eStats{grid-area:4/2;margin:0}#eDog{width:150px;height:165px}}
 </style>
 <section class="scr" id="end">
-<img id="eDog" width="180" height="180" alt="">
-<div class="note" id="eNote"></div>
-<div class="tt"><div><span>Tiempo total</span><b id="eTot"></b></div><div><span>Puntaje</span><b id="eSc"></b></div></div>
-<p id="eMsg"></p>
+<div class="res"><h2 id="eMsg"></h2><p id="eSub" class="dim"></p>
+<div class="tt"><div><span>Tiempo total</span><b id="eTot"></b></div><div><span>Puntaje</span><b id="eSc"></b></div></div></div>
+<div class="mip"><div class="say" id="eNote"><span></span><small></small></div><div id="eDog"></div></div>
 <button class="big w" id="again">Nuevo estudio</button>
 <button class="ic end" id="eStats" aria-label="Historial y estadísticas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></button>
 </section>
@@ -279,18 +294,21 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 </section>
 
 <section class="scr" id="cfg">
-<div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="con" aria-pressed="true"><i data-i="con"></i>Con preinforme</button><button data-v="sin" aria-pressed="false"><i data-i="sin"></i>Sin preinforme</button><button data-v="tc" aria-pressed="false"><i data-i="tc"></i>Tomografía</button></div></div>
-<div class="seg" id="cCx" style="align-self:center;flex:none;width:190px"><button data-v="0" aria-pressed="true">Simple</button><button data-v="1" aria-pressed="false">Complejo</button><button data-v="ca" id="cCa">Cánceres ›</button></div>
+<div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="pet"><i data-i="pet"></i>PET</button><button data-v="tc"><i data-i="tc"></i>Tomografía</button></div></div>
+<div class="crow"><div class="csub"><div class="seg" id="cPre"><button data-v="con">Con preinforme</button><button data-v="sin">Sin preinforme</button></div><button class="link" id="cCa">Cánceres ›</button></div>
+<div class="seg" id="cCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
 <div class="ctot" id="cTot"></div>
 <div class="clist" id="cList"></div>
 <div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div class="crs"><button class="link" id="cReset">Restaurar este modo</button><button class="link" id="cResetAll">Restaurar todo</button></div>
 </section>
 <div class="menu" id="rMenu" hidden></div>
+<dialog id="ask" aria-labelledby="aT"><h2 id="aT"></h2><p id="aP"></p><div><button id="aNo"></button><button id="aYes"></button></div></dialog>
 <div class="toast" id="toast" role="status" hidden><span id="tTxt"></span><button id="tBtn"></button></div>
 <style>
-#cfg{gap:12px}#cCx{position:relative}#cCx #cCa{position:absolute;left:100%;top:0;padding:0 0 0 6px;font-size:15px;white-space:nowrap;color:var(--acc)}
-#cTab{grid-template-columns:repeat(3,auto)}#cTab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;padding:0 2px 9px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
+#cfg{gap:12px}/* Los dos renglones miden igual en PET y en Tomografía: al cambiar de pestaña nada se corre. */
+.crow{flex:none;display:flex;flex-direction:column;align-items:center}.csub{width:320px;height:44px;display:flex;justify-content:center}.csub .seg{flex:1}#cPre button{font-size:16px;white-space:nowrap}#cCx{flex:none;width:200px}#cCa{min-height:44px}
+#cTab{padding-right:54px}#cTab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;padding:0 2px 9px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
 .l2{grid-column:1/-1;display:flex;align-items:center;margin:-2px 0 -6px}.l2 .cs{flex:1}.cr .rg{flex:none;min-height:44px;min-width:44px;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--dim)}.cr .rr{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--dim);opacity:.45}.cr .rr svg{width:20px;height:20px}.cr .rr[aria-pressed=true]{color:var(--acc);opacity:1}
 .crs{display:flex;justify-content:space-between;flex:none;width:min(400px,100%);align-self:center}
 .ctot{text-align:center;font-size:15px;color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
@@ -304,7 +322,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .tm b{min-width:2.7em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
 .tm button{width:44px;height:44px;font-size:22px;color:var(--acc)}
 .cr .x{width:44px;height:44px;display:grid;place-items:center;color:var(--warn);border-radius:50%}
-@media (orientation:landscape) and (max-height:600px){.cr{padding-bottom:2px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.ctot{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));line-height:44px;margin-top:56px}}
+@media (orientation:landscape) and (max-height:600px){.crow{flex-direction:row;justify-content:center;gap:32px}.cr{padding-bottom:2px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.ctot{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));line-height:44px;margin-top:56px}}
 </style>
 <style>
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
@@ -326,9 +344,14 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .menu{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 50px);right:max(16px,env(safe-area-inset-right));z-index:5;background:var(--soft);border-radius:16px;padding:6px;display:flex;flex-direction:column;min-width:250px;box-shadow:0 12px 40px #0006}
 #rMenu{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);min-width:220px}#rMenu button[aria-pressed=true]{color:var(--acc)}
 .menu[hidden],.toast[hidden]{display:none}
+#ask{width:min(340px,calc(100% - 40px));margin:auto;border:0;border-radius:22px;padding:26px 20px 16px;background:var(--soft);color:var(--ink);text-align:center}
+#ask[open]{animation:in .18s ease}#ask::backdrop{background:#000a}
+#ask h2{margin:0;font-size:21px;line-height:1.25;letter-spacing:-.01em}#ask p{margin:8px 0 0;font-size:16px;color:var(--dim)}#ask p:empty{display:none}
+#ask div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}#ask button{min-height:50px;border-radius:14px;font-size:17px;font-weight:600}
+#aNo{background:var(--line)}#aYes{color:var(--warn)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:min(400px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:16px;padding:4px 6px 4px 18px;font-size:16px;box-shadow:0 12px 40px #0006}
 #tTxt{flex:1;padding:8px 0;line-height:1.25}
-.toast button{flex:none;min-height:44px;padding:0 12px;font-weight:600;color:var(--acc)}.toast button.neg{color:var(--warn)}
+.toast button{flex:none;min-height:44px;padding:0 12px;font-weight:600;color:var(--acc)}
 .menu button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;text-align:left;font-size:16px;border-radius:10px}
 .menu button svg{color:var(--dim);flex:none}
 .ring .bg{fill:none}
@@ -368,6 +391,7 @@ const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
 function saveCfg(){hush();put("petCfg",CFG);if(get("petOwner",""))put("petCfgD",true);C.saveCfg(CFG)}
 /* Íconos: grilla de 24, trazo de 2, un solo color. */
 const IC={
+pet:'<circle cx="12" cy="5.500" r="2.800"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/><circle cx="12" cy="16" r="1.200" fill="currentColor"/>',
 con:'<path d="M6 3h8l4 4v14H6zM9 11h6M9 15h6"/>',sin:'<path d="M6 3h8l4 4v14H6z"/>',tc:'<circle cx="12" cy="10" r="7.500"/><circle cx="12" cy="10" r="3"/><path d="M4 21h16"/>',
 raro:'<circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l5 5M8.500 8.800a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M10.500 14.400v.01"/>',foco:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500"/>',
 cyc:'<path d="M9 21v-4H7a2 2 0 0 1-2-2v-2.500H3.500L5.500 9A7 7 0 0 1 19 9.500c0 3-2 4.500-2 7V21"/>',
@@ -388,6 +412,11 @@ cervix:'<path d="M8 4h8l-2 9h-4zM8 4C5.500 2.500 3.500 3 3.500 6M16 4c2.500-1.50
 ovario:'<ellipse cx="12" cy="12" rx="9" ry="7"/><circle cx="8.500" cy="11" r="2"/><circle cx="14.500" cy="14" r="1.500"/><circle cx="15" cy="9.500" r=".8"/>',
 melanoma:'<path d="M8 5c3-2 6 0 8 1s4 4 3 7 1 4-2 6-5 0-8 1-5-2-5-5-1-3 0-6 2-3 4-4z" fill="currentColor" fill-opacity=".25"/><path d="M10 10v.01M14 9v.01M13 14v.01M9 15v.01"/>',
 linfoma:'<ellipse cx="12" cy="12" rx="5" ry="6.500"/><path d="M2.500 6L7.500 9M2.500 18l5-3M16.500 9l5-3M16.500 15l5 3M12 10v4"/>',
+sarcoma:'<path d="M8.500 4.500a2.300 2.300 0 0 0-4 2 2.300 2.300 0 0 0 2 4l7 7a2.300 2.300 0 0 0 4 2 2.300 2.300 0 0 0-2-4z"/><circle cx="17" cy="7" r="3"/>',
+vesicula:'<path d="M12 3v4M12 7c-4 2-6 6-5 9.500a5 5 0 0 0 10 0C18 13 16 9 12 7zM12 5c2 0 4-1 5-2"/>',
+meso:'<path d="M10 5v5l-1 1M9 7c-3 1-5 6-4.500 11 0 2 3 2 4.500 0V7M15 7c3 1 5 6 4.500 11 0 2-3 2-4.500 0V7"/><path d="M6 4C3 7 1.500 12 2 20M18 4c3 3 4.500 8 4 16" stroke-dasharray="1.500 3"/>',
+neuro:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.600"/><path d="M7.500 9h.01M9 16.500h.01M15 16.500h.01M16.500 9h.01M12 6.500h.01"/>',
+cup:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 3.300"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.200c-.8.4-1.200.9-1.200 1.800M12 16.500h.01"/>',
 otro:'<path d="M5 12v.01M12 12v.01M19 12v.01" stroke-width="4"/>'};
 const ico=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 document.querySelectorAll("i[data-i]").forEach(e=>e.innerHTML=ico(e.dataset.i));
@@ -421,7 +450,10 @@ const CA={cyc:["Cabeza y cuello","CNTA","pul hue hig gcu"],tiroides:["Tiroides",
 esofago:["Esófago","NTA","hig pul ple rin gcu"],estomago:["Estómago","TAP","hig pul per"],higado:["Hígado","TAP","pul per hue sup gre"],pancreas:["Páncreas","TAP","hig pul per"],
 rinon:["Riñón","TAP","sup hue cer hig pul"],colon:["Colon y recto","TAP","hig pul per"],vejiga:["Vejiga","TAP","hue hig pul gpe"],prostata:["Próstata","TAP","hue sup hig pul gpe"],
 testiculo:["Testículo","TAP","gre pul hig hue cer"],utero:["Útero","TAP","hue hig pul per vag"],cervix:["Cuello de útero","TAP","hue pul cer hig gre"],ovario:["Ovario","TAP","hig pul per"],
-melanoma:["Melanoma","CNTAP","hue cer hig pul mus"],linfoma:["Linfoma","NTAP","gcu gto gax gre gpe baz hig int"],otro:["Otro","",""]};
+melanoma:["Melanoma","CNTAP","hue cer hig pul mus"],linfoma:["Linfoma","NTAP","gcu gto gax gre gpe baz hig int"],
+sarcoma:["Sarcoma","TAP","pul hue hig"],vesicula:["Vesícula y vía biliar","TAP","hig gre pul per hue"],meso:["Mesotelioma","TAP","pul per hue hig"],neuro:["Neuro\u00adendocrino","TAP","hig pul hue"],cup:["Primario desconocido","CNTAP","hue hig cer per pul gcu gto gre"],otro:["Otro cáncer","",""]};
+/* Segunda página: los menos frecuentes. "Otro cáncer" es para lo que no figura: ahí las regiones se eligen a mano. */
+const MORE="sarcoma vesicula meso neuro cup otro".split(" ");
 const SN={pul:"Pulmón",hig:"Hígado",hue:"Hueso",cer:"Cerebro",sup:"Suprarrenales",per:"Peritoneo",ple:"Pleura",rin:"Riñón",pan:"Páncreas",baz:"Bazo",int:"Tubo digestivo",ova:"Ovarios",vag:"Vagina",mus:"Piel y músculo",gcu:"Ganglios del cuello",gto:"Ganglios del tórax",gax:"Ganglios axilares",gre:"Ganglios del abdomen",gpe:"Ganglios de la pelvis"};
 /* Lo que ella cambió en Ajustes (CFG.ca) o lo de fábrica: [regiones, sitios]. */
 const caOf=k=>CFG.ca?.[k]||[CA[k][1],CA[k][2]];
@@ -430,8 +462,8 @@ function focus(ca,id){const w=(CA[ca]?caOf(ca)[1]:"").split(" ").map(k=>SITE[k]?
 function fig(st){const z=(r,d)=>`<path data-r="${r}" class="${st(r)}" d="${d}"/>`;
  return`<svg class="fig" viewBox="0 0 100 200" aria-hidden="true"><path class="out" d="M21 60C13 78 12 98 10 122M79 60C87 78 88 98 90 122M35 172L34 197M65 172L66 197"/>${z("C","M50 3C61 3 66 11 66 20S59 39 50 39 34 29 34 20 39 3 50 3z")}${z("N","M43 42H57V53H43z")}${z("T","M42 56H58C68 57 74 60 75 68L71 98H29L25 68C26 60 32 57 42 56z")}${z("A","M29.500 101H70.500L69 133H31z")}${z("P","M31 136H69L73 156C73 163 66 169 58 169H42C34 169 27 163 27 156z")}</svg>`}
 const groups=st=>{const o=[];let mid=false;st.forEach(x=>{if(x.r)mid=true;const k=x.r||(mid?"z":"a");let g=o.find(y=>y.k===k);if(!g)o.push(g={k,n:RN[k]||(k==="a"?"Inicio":"Cierre"),d:0,u:0});g.d+=x.d;g.u+=x.u});return o};
-const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
-const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
+const OK=["Bien ahí{n}.","Uno menos{n}.","Vas re bien{n}.","Sos una genia{n}.","Seguí así{n}.","Estoy orgulloso de vos{n}.","Qué crack{n}.","Te admiro mucho{n}.","Impecable{n}.","Así se hace{n}.","Te quiero{n}."];
+const LATE=["Tranqui{n}. El próximo sale.","No pasa nada{n}. Seguí.","Hecho es mejor que perfecto{n}.","Respirá{n}, y seguimos.","Tomá agua y dale{n}.","Vas bien igual{n}.","Ya falta menos{n}."];
 const CX=[1,5/3],CXN=["Simple","Complejo"];
 const $=id=>document.getElementById(id);
 const f=x=>{const a=Math.abs(Math.round(x)),m=Math.floor(a/60);return m+":"+String(a%60).padStart(2,"0")};
@@ -517,6 +549,8 @@ function save(){put("petRun",{mode,cx,ca,regs,steps,k,used,run,t0,at:now()})}
 function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();lastTap=Date.now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
 /* Un texto más largo que su lugar se achica; el lugar no cambia. */
 function fit(...a){for(const e of a){const b=e.parentNode;e.style.fontSize="";let z=parseFloat(getComputedStyle(e).fontSize);while(z>12&&(e.getBoundingClientRect().height>b.clientHeight+1||e.getBoundingClientRect().width>b.clientWidth+1||e.scrollWidth>b.clientWidth+1))e.style.fontSize=--z+"px"}}
+/* El globo tiene un renglón: un nombre largo achica la letra. */
+function fitNote(){const e=$("eNote").children[0],w=$("eNote").clientWidth-32;e.style.fontSize="";let z=20;while(z>12&&e.getBoundingClientRect().width>w)e.style.fontSize=--z+"px"}
 const fitRun=()=>{if($("run").classList.contains("show"))fit($("name"),$("sub"),$("foc"))};addEventListener("resize",fitRun);document.fonts?.ready.then(fitRun);
 function step(){
  const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
@@ -528,10 +562,14 @@ function step(){
 /* Tomografía: tipo de cáncer, regiones ya elegidas y a leer. En "Caso raro" la misma pantalla cambia las regiones sin cortar el estudio. */
 /* edit: la misma pantalla, abierta desde Ajustes, cambia lo que viene elegido para cada cáncer. */
 let pick="",rareOn=false,edit=false,eca="",etab=0;
-$("cas").innerHTML=Object.entries(CA).map(([k,v])=>`<button data-c="${k}">${ico(k)}<span>${v[0]}</span></button>`).join("");
-$("cas").onclick=e=>{const b=e.target.closest("button");if(b){if(edit){eca=b.dataset.c;etab=0}else ca=b.dataset.c;pick=caOf(b.dataset.c)[0];rareOn=false;regDraw();show("reg")}};
+let caPg=0;
+function caDraw(pg){caPg=pg;$("caTtl").textContent=pg?"Menos frecuentes":"Tipo de cáncer";const B=(k,n,a)=>`<button ${a}>${ico(k)}<span>${n}</span></button>`;
+ $("cas").innerHTML=Object.keys(CA).filter(k=>MORE.includes(k)===!!pg).map(k=>B(k,CA[k][0],`data-c="${k}"`)).join("")+(pg?"":B("otro","Más","data-more"))}
+const caOpen=()=>{caDraw(0);show("ca")};caDraw(0);
+$("cas").onclick=e=>{const b=e.target.closest("button");if(b&&!b.dataset.c)caDraw(1);else if(b){if(edit){eca=b.dataset.c;etab=0}else ca=b.dataset.c;pick=caOf(b.dataset.c)[0];rareOn=false;regDraw();show("reg");fitTtl()}};
+const fitTtl=()=>{const e=$("rTtl");e.style.fontSize="";let z=20;while(z>14&&e.clientWidth&&e.scrollWidth>e.clientWidth)e.style.fontSize=--z+"px"};
 function regDraw(){
- const c=edit?eca:ca;$("rTtl").innerHTML=ico(rareOn?"raro":c)+(rareOn?"Caso raro":CA[c][0]);
+ const c=edit?eca:ca;$("rTtl").innerHTML=ico(rareOn?"raro":c)+(rareOn?"Caso raro":CA[c][0]);fitTtl();
  $("eTab").style.display=edit?"":"none";document.querySelectorAll("#eTab button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===etab));
  $("rBox").style.display=edit&&etab?"none":"";$("sites").style.display=edit&&etab?"":"none";$("rGo").style.display=$("rTot").style.display=edit?"none":"";$("eRst").style.display=edit?"":"none";$("eRst").style.visibility=CFG.ca?.[c]?"visible":"hidden";
  if(edit){const on=caOf(c)[1].split(" ");$("sites").innerHTML=Object.keys(SN).map(k=>`<button data-s="${k}" aria-pressed="${on.includes(k)}">${SN[k]}</button>`).join("")}$("rFig").innerHTML=fig(r=>pick.includes(r)?"on":"");
@@ -542,14 +580,14 @@ function caSet(r,w){const same=r===CA[eca][1]&&w.split(" ").sort().join()===CA[e
  const m={...CFG.ca};if(same)delete m[eca];else m[eca]=[r,w];if(Object.keys(m).length)CFG.ca=m;else delete CFG.ca;saveCfg()}
 $("sites").onclick=e=>{const b=e.target.closest("button");if(!b)return;const on=caOf(eca)[1].split(" "),s=b.dataset.s;caSet(pick,Object.keys(SN).filter(k=>k===s?!on.includes(k):on.includes(k)).join(" "));regDraw()};
 $("eTab").onclick=e=>{const b=e.target.closest("button");if(b){hush();etab=+b.dataset.v;regDraw()}};
-$("eRst").onclick=()=>{const c=eca;toast(`¿Restaurar ${CA[c][0]}? Se borran tus cambios en sus regiones y sitios.`,"Restaurar",()=>{const old=JSON.stringify(CFG),go=()=>{pick=caOf(eca)[0];regDraw()};caSet(CA[c][1],CA[c][2]);go();toast(CA[c][0]+" restaurado","Deshacer",()=>{CFG=JSON.parse(old);saveCfg();go()})},true)};
+$("eRst").onclick=()=>{const c=eca;ask(`¿Restaurar ${CA[c][0]}?`,"Se borran tus cambios en sus regiones y sitios.","Cancelar","Restaurar",()=>{const old=JSON.stringify(CFG),go=()=>{pick=caOf(eca)[0];regDraw()};caSet(CA[c][1],CA[c][2]);go();toast(CA[c][0]+" restaurado","Deshacer",()=>{CFG=JSON.parse(old);saveCfg();go()})})};
 /* Arma los pasos con las regiones nuevas y conserva lo ya leído con su tiempo. */
 function rebuild(rg){const old=new Map(steps.map((x,i)=>[x.id,i])),want=new Set(mk("tc",cx,rg).map(x=>x.id)),keep=i=>i<=k||used[i]>0;
  const all=[...stepsOf("tc",cx).map(x=>old.has(x.id)?steps[old.get(x.id)]:{...x,d:x.b})];steps.forEach((x,i)=>{if(keep(i)&&!all.some(y=>y.id===x.id))all.splice(Math.min(i,all.length),0,x)});
  const st=all.filter(x=>want.has(x.id)||(old.has(x.id)&&keep(old.get(x.id))));
  return{steps:st,used:st.map(x=>old.has(x.id)?used[old.get(x.id)]:0),k:st.findIndex(x=>x.id===steps[k].id)}}
-$("rare").onclick=()=>{bank();edit=false;pick=regs;rareOn=true;regDraw();show("reg")};
-$("rBack").onclick=()=>{if(rareOn){show("run");step()}else show("ca")};$("caBack").onclick=()=>edit?cfgBack():home();
+$("rare").onclick=()=>{bank();edit=false;pick=regs;rareOn=true;regDraw();show("reg");fitTtl()};
+$("rBack").onclick=()=>{if(rareOn){show("run");step()}else show("ca")};$("caBack").onclick=()=>caPg?caDraw(0):edit?cfgBack():home();
 $("rGo").onclick=()=>{if(!pick)return;if(!rareOn){regs=pick;begin("tc");return}
  bank();const n=rebuild(pick);regs=pick;steps=n.steps;used=n.used;k=n.k;save();show("run");step()};
 /* Tiempo a favor: lo que sobra de cada paso compensa los siguientes. */
@@ -574,20 +612,49 @@ function rowsHtml(st){const mx=Math.max(...st.map(s=>Math.max(s.d,s.u)));return 
 function state(r){return rushed(r).length>=3?"fast":r.tot<=r.goal?"ok":"late"}
 function msg(r){const x=state(r);
  return x==="fast"?`<span class="dim">Muy rápido. ¿Salteaste pasos?</span>`:x==="ok"?`<span class="pos">A tiempo · ${f(r.goal-r.tot)} a favor</span>`:`<span class="neg">${f(r.tot-r.goal)} tarde</span>`}
-/* Mip acompaña solo al terminar. Se cargan al abrir para que no aparezcan tarde. */
-const DOG={ok:"husky-a-tiempo.webp",late:"husky-tranqui.webp",fast:"husky-seguro.webp"};Object.values(DOG).forEach(u=>{new Image().src=u});
+/* Foxy: un solo dibujo con tres expresiones. ok: festeja. late: guiña y levanta la pata. fast: ladea la cabeza y pregunta. */
+function foxy(x){
+ const D="#3d4268",W="#f7f5fc",N="#1c2040",S='stroke="#1c2040" stroke-width="8" stroke-linecap="round" fill="none"';
+ const ear=c=>`<g class="${c}"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C74 104 88 44 116 22C150 38 180 82 190 122Z"/><path fill="${W}" d="M103 150C97 104 105 70 119 52C142 68 160 96 168 120Z"/><path fill="#f7bccb" d="M116 140C112 110 116 92 123 82C138 94 148 110 152 126Z"/></g>`;
+ const drop=`<g class="fxE"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C76 132 80 98 98 74L152 70C172 86 184 104 190 122Z"/><path fill="${W}" d="M108 150C104 128 108 112 118 98L148 86C160 96 166 108 168 120Z"/><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M96 78C108 54 142 50 154 72C142 88 120 96 106 118C94 138 70 146 56 134C48 114 68 88 96 78Z"/></g>`;
+ const eye=(cx,look=0)=>`<g class="fxB" style="transform-origin:${cx}px 198px"><ellipse cx="${cx}" cy="198" rx="19" ry="21" fill="${N}"/><ellipse cx="${cx+look}" cy="200" rx="14.500" ry="16.500" fill="#47b8ee"/><circle cx="${cx+look*1.4}" cy="199" r="7.500" fill="${N}"/><circle cx="${cx+look+5}" cy="192" r="4.500" fill="#fff"/></g>`;
+ const shut=cx=>`<path ${S} d="M${cx-21} 205Q${cx} 178 ${cx+21} 205"/>`;
+ const open=`<path fill="${N}" d="M160 252Q182 270 200 260Q218 270 240 252C242 288 226 308 200 308C174 308 158 288 160 252Z"/><path fill="#ff7d9e" d="M176 288C182 274 194 274 200 279C206 274 218 274 224 288C220 300 212 304 200 304C188 304 180 300 176 288Z"/>`;
+ const smile=`<path ${S} d="M200 250V260M164 258Q182 280 200 262Q218 280 236 258"/>`;
+ const ask=`<path ${S} d="M200 250V262M180 268Q192 272 200 262Q212 278 228 264"/>`;
+ const brow=(a,b)=>`<path ${S} d="${a}"/><path ${S} d="${b}"/>`;
+ const face={ok:shut(148)+shut(252)+open,late:eye(148)+shut(252)+smile,fast:brow("M130 164Q146 150 164 160","M238 170Q254 164 270 172")+eye(148,3)+eye(252,3)+ask}[x];
+ /* El collar va detrás de la cabeza y recortado con la silueta: así rodea el cuello. El nombre cuelga en la chapita. */
+ const body="M128 270C130 306 118 332 96 350C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 304 350C282 332 270 306 272 270Z";
+ return`<svg class="fx fx-${x}" viewBox="0 0 400 440" role="img" aria-label="Foxy"><defs><linearGradient id="fxC"><stop offset="0" stop-color="#8aa0ff"/><stop offset=".5" stop-color="#b58bff"/><stop offset="1" stop-color="#f28db5"/></linearGradient><clipPath id="fxK"><path d="${body}"/></clipPath></defs>
+<path fill="${D}" d="${body}"/>
+<path fill="${W}" d="M156 330C142 356 128 370 112 376L130 382C124 398 122 410 122 425Q200 442 278 425C278 410 276 398 270 382L288 376C272 370 258 356 244 330Z"/>
+<g clip-path="url(#fxK)" fill="none"><path stroke="${N}" stroke-width="30" d="M96 304Q200 372 304 304"/><path stroke="url(#fxC)" stroke-width="22" d="M96 304Q200 372 304 304"/></g>
+<path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="${body}"/>
+<g class="fxH"><g>${ear("fxE")}</g><g transform="translate(400) scale(-1 1)">${x==="fast"?drop:ear("fxE")}</g>
+<path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M200 88C264 88 308 124 320 176L344 210L328 212L338 236C330 288 276 326 200 328C124 326 70 288 62 236L72 212L56 210L80 176C92 124 136 88 200 88Z"/>
+<path fill="${D}" d="M110 176C130 112 170 96 200 96C230 96 270 112 290 176Z"/>
+<path fill="${W}" d="M200 112C203 140 207 164 212 188C215 160 228 142 250 142C274 142 288 160 290 186C310 198 318 216 316 236C308 284 262 314 200 316C138 314 92 284 84 236C82 216 90 198 110 186C112 160 126 142 150 142C172 142 185 160 188 188C193 164 197 140 200 112Z"/>
+${face}<path fill="${N}" d="M176 226C178 214 222 214 224 226C226 242 212 252 200 252C188 252 174 242 176 226Z"/><path fill="#59608f" d="M187 222Q200 216 212 222Q200 226 187 222Z"/></g>
+<circle cx="200" cy="354" r="8" fill="none" stroke="${N}" stroke-width="5"/><rect x="149" y="360" width="102" height="44" rx="22" fill="${N}" stroke="url(#fxC)" stroke-width="5"/>
+<text x="200" y="393" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="32" letter-spacing="1" fill="#fff" text-anchor="middle">Foxy</text>
+${x==="late"?`<g class="fxP"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M296 424C296 392 306 366 316 344L376 352C378 380 370 402 354 418Q326 432 296 424Z"/><path fill="${W}" stroke="#8f98cc" stroke-width="5" d="M308 338C300 312 304 290 316 288C322 274 340 272 346 282C358 274 374 282 374 298C388 306 386 332 376 350C360 368 322 364 308 338Z"/><ellipse cx="343" cy="334" rx="16" ry="12" fill="#f7a3b8"/><circle cx="320" cy="312" r="6.500" fill="#f7a3b8"/><circle cx="340" cy="302" r="6.500" fill="#f7a3b8"/><circle cx="361" cy="310" r="6.500" fill="#f7a3b8"/></g>`:""}</svg>`}
+/* Lo que dice Foxy. Con pasos salteados pregunta por el primero que se mira en el estudio; el resto son mensajes de Luca. {n} es el nombre de ella. */
+function says(r,x){const full=get("petName",""),nm=full.length>14?full.split(" ")[0].slice(0,14):full,put1=t=>t.replace("{n}",nm?", "+nm:"");
+ if(x==="fast"){const k=rushed(r),a=k.find(s=>/^(Mirá|Revisá|Leé|Recorré) (el|la|los|las) /.test(s.n)),q=a?"¿y "+a.n.replace(/^\S+ /,"")+"?":"¿viste todo?",m=k.length-(a?1:0);return[nm?`${nm}, ${q}`:q[0]+q[1].toUpperCase()+q.slice(2),a&&m?`y ${m} paso${m>1?"s":""} más`:""]}
+ const P=x==="ok"?OK:LATE;let i,last=get("petNote",-1);do{i=Math.floor(Math.random()*P.length)}while(i===last);put("petNote",i);return[put1(P[i]),"De parte de Luca"]}
 function finish(){
  bank();run=false;clearInterval(timer);wake(false);
  put("petRun",null);
  const st=steps.map((s,i)=>({id:s.id,n:s.n,d:s.d,u:Math.round(used[i]*10)/10,...(s.r&&{r:s.r})}));
  const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st,...(mode==="tc"&&{ca,rg:regs})};
  const h=H();h.push(r);put("petHist",h.slice(-2000));saveRec(r);
- $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);
- const x=state(r),pool=x==="ok"?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
- const nm=get("petName",""),fast=x==="fast";$("eNote").innerHTML=`<span>${fast?"Muy rápido":esc(pool[ix].replace(", {n}",nm?", "+nm:""))}</span><small style="visibility:${fast?"hidden":"visible"}">Luca</small>`;
- if(fast)$("eMsg").innerHTML='<span class="dim">¿Salteaste pasos?</span>';$("eDog").src=DOG[x];
+ const x=state(r),[a,b]=says(r,x),k=rushed(r).length;$("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);
+ $("eMsg").className=x==="late"?"neg":x==="ok"?"pos":"";$("eMsg").textContent={ok:"A tiempo",late:"Tarde",fast:"Muy rápido"}[x];
+ $("eSub").textContent=x==="ok"?(r.goal>r.tot?f(r.goal-r.tot)+" a favor":"Justo en el objetivo"):x==="late"?f(r.tot-r.goal)+" de más":`Salteaste ${k} paso${k>1?"s":""}`;
+ $("eNote").children[0].textContent=a;$("eNote").children[1].textContent=b;$("eDog").innerHTML=foxy(x);
  const t=today();
- show("end");fit($("eNote").firstChild);
+ show("end");fitNote();
 }
 let sty="pet";$("sTy").onclick=e=>{const b=e.target.closest("button");if(b){sty=b.dataset.v;stats()}};
 function stats(){
@@ -623,10 +690,12 @@ function detail(t){
  show("det");
 }
 /* Aviso con una acción: deshacer un borrado o confirmar uno grande. Se va solo o al cambiar de pantalla. */
-/* Lo que se confirma en rojo ignora el primer instante, para que un doble toque no lo acepte sin leer. */
 let tT=null;
-function toast(txt,btn,fn,red){clearTimeout(tT);$("tTxt").textContent=txt;const b=$("tBtn");b.textContent=btn;b.className=red?"neg":"";const t=Date.now();b.onclick=()=>{if(red&&Date.now()-t<400)return;hush();fn()};$("toast").hidden=false;tT=setTimeout(hush,6000)}
-function hush(){clearTimeout(tT);$("rMenu").hidden=true;$("toast").hidden=true}
+function toast(txt,btn,fn){clearTimeout(tT);$("tTxt").textContent=txt;const b=$("tBtn");b.textContent=btn;b.onclick=()=>{hush();fn()};$("toast").hidden=false;tT=setTimeout(hush,6000)}
+/* Popup para lo que se pierde. Espera la respuesta e ignora el primer instante, para que un doble toque no confirme sin leer. */
+function ask(q,txt,no,yes,fn){hush();$("aT").textContent=q;$("aP").textContent=txt;$("aNo").textContent=no;$("aYes").textContent=yes;const t=Date.now();$("aYes").onclick=()=>{if(Date.now()-t<400)return;hush();fn()};$("ask").showModal()}
+$("aNo").onclick=()=>hush();$("ask").onclick=e=>{if(e.target===$("ask")){const r=$("ask").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hush()}};
+function hush(){if($("ask").open)$("ask").close();clearTimeout(tT);$("rMenu").hidden=true;$("toast").hidden=true}
 function delStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
  put("petHist",h.filter(x=>x.t!==t));delRecs([t]);stats();
  toast("Estudio borrado","Deshacer",()=>{const d=ids("petDel");d.delete(t);putIds("petDel",d);put("petHist",[...H().filter(x=>x.t!==t),r].sort((a,b)=>a.t-b.t));saveRec(r);stats()})}
@@ -643,7 +712,7 @@ document.addEventListener("click",e=>{const m=$("rMenu");if(m.hidden)return;cons
 /* Cambia los pasos y ofrece volver a como estaban. */
 function cfgUndo(txt,fn){const old=JSON.stringify(CFG);const say=fn();saveCfg();cfgDraw();toast(typeof say==="string"?say:txt,"Deshacer",()=>{CFG=JSON.parse(old);saveCfg();cfgDraw()})}
 $("delOne").onclick=()=>delStudy(cur.t);
-$("delAll").onclick=()=>{const n=H().length;toast(n>1?`¿Borrar los ${n} estudios?`:"¿Borrar el estudio?","Borrar",()=>{delRecs(H().map(r=>r.t));put("petHist",[]);stats()},true)};
+$("delAll").onclick=()=>{const n=H().length;ask(n>1?`¿Borrar los ${n} estudios?`:"¿Borrar el estudio?","No se puede deshacer.","Cancelar","Borrar",()=>{delRecs(H().map(r=>r.t));put("petHist",[]);stats()})};
 /* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar se puede deshacer. */
 $("sTab").onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.v)};
 $("pPrev").onclick=()=>{hp--;drawHist()};$("pNext").onclick=()=>{hp++;drawHist()};
@@ -660,24 +729,24 @@ $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice
 $("guest").onclick=()=>{$("iNm").value=get("petName","");show("nm");setTimeout(()=>$("iNm").focus(),50)};
 $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value.trim();if(v){put("petName",v);put("petGuest",true);home()}});
 $("gLater").onclick=()=>{menu(false);$("gErr").textContent="";show("hi")};
-document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>b.dataset.m==="tc"?(edit=false,show("ca")):begin(b.dataset.m));
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>b.dataset.m==="tc"?(edit=false,caOpen()):begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
-$("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=()=>toast("¿Salir sin guardar?","Salir",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()},true);$("back").onclick=back;$("pause").onclick=pause;
+$("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=()=>ask("¿Salir sin guardar?","","Seguir","Salir",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()});$("back").onclick=back;$("pause").onclick=pause;
 $("again").onclick=()=>{if(Date.now()-lastTap>700)home()};$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
 function menu(o){$("menu").hidden=!o;$("bMenu").setAttribute("aria-expanded",o)}
 $("bMenu").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});$("sBack").onclick=home;$("dBack").onclick=stats;
-document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;if(e.repeat){e.preventDefault();return}
+document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show")||$("ask").open)return;if(e.repeat){e.preventDefault();return}
  if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();go()}else if(e.key==="ArrowLeft")back()});
 /* Pantalla de ajustes: editar título, detalle y tiempo de cada paso; agregar y borrar pasos; volver a los de fábrica. Sin scroll: paginado. */
-let cm="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+let cm="con",pre="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function cfgBack(){edit=false;show("cfg");cfgDraw()}
 function cfgOpen(){menu(false);cp=0;cc=cx;cfgDraw();show("cfg");cfgDraw()}
 function cfgList(){const k=cm+cc;if(!CFG[k])CFG[k]=defMode(cm,cc);return CFG[k]}
 function grow(a){a.style.height="auto";a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+"px"}
 function rstVis(){$("cReset").style.visibility=CFG[cm+cc]?"visible":"hidden";$("cResetAll").style.visibility=Object.keys(CFG).length?"visible":"hidden"}
 function cfgDraw(){
- document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));document.querySelectorAll("#cCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cc));$("cCa").style.display=cm==="tc"?"":"none";
+ const on=(q,v)=>document.querySelectorAll(q+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v))),tc=cm==="tc";on("#cTab",tc?"tc":"pet");on("#cPre",cm);on("#cCx",cc);$("cPre").style.display=tc?"none":"";$("cCa").style.display=tc?"":"none";
  const L=stepsOf(cm,cc),box=$("cList");
  const land=matchMedia("(orientation:landscape) and (max-height:600px)").matches;
  $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+x.b,0))}</b> en total`;
@@ -691,12 +760,12 @@ function cfgDraw(){
  rstVis();
 }
 $("bCfg").onclick=cfgOpen;$("cBack").onclick=home;
-$("cTab").onclick=e=>{const b=e.target.closest("button");if(b){hush();cm=b.dataset.v;cp=0;cfgDraw()}};
+const cGo=m=>{hush();cm=m;if(m!=="tc")pre=m;cp=0;cfgDraw()};$("cTab").onclick=e=>{const b=e.target.closest("button");if(b)cGo(b.dataset.v==="tc"?"tc":pre)};$("cPre").onclick=e=>{const b=e.target.closest("button");if(b)cGo(b.dataset.v)};$("cCa").onclick=()=>{edit=true;caOpen()};
 $("cPrev").onclick=()=>{cp--;cfgDraw()};$("cNext").onclick=()=>{cp++;cfgDraw()};
 $("cAdd").onclick=()=>{const L=cfgList();L.push({id:"u"+Date.now(),n:"Nuevo paso",t:"",b:60});saveCfg();cp=99;cfgDraw();const ins=$("cList").querySelectorAll(".cn");const el=ins[ins.length-1];if(el){el.focus();el.select()}};
-$("cReset").onclick=()=>{const key=cm+cc,nm=`${{con:"Con preinforme",sin:"Sin preinforme",tc:"Tomografía"}[cm]}, ${CXN[cc]}`;toast(`¿Restaurar ${nm}? Se borran tus cambios en estos pasos.`,"Restaurar",()=>cfgUndo(nm+" restaurado",()=>{delete CFG[key];cp=0}),true)};
-$("cResetAll").onclick=()=>toast("¿Restaurar todo? Se borran todos tus cambios en los pasos y los cánceres.","Restaurar",()=>cfgUndo("Todo restaurado",()=>{CFG={};cp=0}),true);
-$("cCx").onclick=e=>{const b=e.target.closest("button");if(b&&b.id==="cCa"){edit=true;show("ca")}else if(b){hush();cc=+b.dataset.v;cp=0;cfgDraw()}};
+$("cReset").onclick=()=>{const key=cm+cc,nm=`${{con:"PET con preinforme",sin:"PET sin preinforme",tc:"Tomografía"}[cm]}, ${CXN[cc].toLowerCase()}`;ask(`¿Restaurar ${nm}?`,"Se borran tus cambios en estos pasos.","Cancelar","Restaurar",()=>cfgUndo("Pasos restaurados",()=>{delete CFG[key];cp=0}))};
+$("cResetAll").onclick=()=>ask("¿Restaurar todo?","Se borran todos tus cambios en los pasos y los cánceres.","Cancelar","Restaurar",()=>cfgUndo("Todo restaurado",()=>{CFG={};cp=0}));
+$("cCx").onclick=e=>{const b=e.target.closest("button");if(b){hush();cc=+b.dataset.v;cp=0;cfgDraw()}};
 $("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=clean(e.target.value);if(v)x.n=v;e.target.value=x.n}else e.target.value=x.t=clean(e.target.value);grow(e.target);saveCfg();rstVis()});
 const clean=v=>v.replace(/\s+/g," ").trim();
 $("cList").addEventListener("input",e=>grow(e.target));
@@ -712,7 +781,7 @@ addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()}
 window.addEventListener("pet-cfg",e=>{hush();CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
 
 /* Auto-actualización: al volver a la app, si hay una versión nueva publicada y no hay un estudio en curso, se recarga sola. */
-async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch(e){}}
+async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="20261228123750(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
 
 const R0=get("petRun",null);
