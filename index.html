@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228150308">
+<meta name="pet-version" content="20261228151613">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -274,7 +274,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .more .rows{width:100%;margin-top:8px}
 #end{gap:20px}#end p{font-size:17px}
 /* El globo tiene ancho fijo: el mensaje cambia, el lugar no. */
-#eFox.new::after{content:"";position:absolute;right:5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--warn)}#eFox{position:absolute;right:0;bottom:0;color:var(--acc)}.mip{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(320px,100%)}#eDog{width:176px;height:194px}
+#eFox.new::after{content:"";position:absolute;right:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--warn)}#eFox{position:absolute;left:calc(50% + 70px);bottom:0;width:44px;height:44px;border-radius:50%;background:var(--soft);box-shadow:0 0 0 4px var(--bg);color:var(--acc)}.mip{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(320px,100%)}#eDog{width:176px;height:194px}
 .say{position:relative;width:100%;height:74px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 8px;white-space:nowrap;font-size:20px;font-weight:600;line-height:1.25}
 .say::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:0 0 5px 0;background:inherit;transform:rotate(45deg)}
 .say span{height:26px;line-height:26px}.say:not(.tap){cursor:default}.say.tap small{color:var(--acc);font-weight:600}.say small{position:absolute;left:0;right:0;bottom:9px;z-index:1;text-align:center;font-size:14px;font-weight:500;color:var(--dim);min-height:1.25em}
@@ -292,7 +292,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 
 
 #end .tt{margin-top:0}#end p,#det p{min-height:1.45em}
-@media (orientation:landscape) and (max-height:600px){#end.show{display:grid;grid-template-columns:320px 320px;grid-template-rows:1fr auto auto auto 1fr;column-gap:64px;row-gap:14px;justify-content:center;justify-items:center}.mip{grid-area:2/1/5/2;gap:16px}.res{grid-area:2/2;margin:0}#again{grid-area:3/2}#eStats{grid-area:4/2;margin:0}#eDog{width:150px;height:165px}}
+@media (orientation:landscape) and (max-height:600px){#end.show{display:grid;grid-template-columns:320px 320px;grid-template-rows:1fr auto auto auto 1fr;column-gap:64px;row-gap:14px;justify-content:center;justify-items:center}.mip{grid-area:2/1/5/2;gap:16px}.res{grid-area:2/2;margin:0}#again{grid-area:3/2}#eStats{grid-area:4/2;margin:0}#eDog{width:150px;height:165px}#eFox{left:calc(50% + 58px)}}
 </style>
 <section class="scr" id="end">
 <div class="res"><b id="eEd"></b><h2 id="eMsg"></h2><p id="eSub" class="dim"></p>
@@ -785,7 +785,9 @@ const edSay=()=>{const e=edOf(now()),d=new Date(now()*1000);return e?`<svg viewB
 const piece=(k,v)=>FOX[k][v]||(v&&v===edOf(now())&&ED[v]?.[k])||null,neck=()=>{const c=(fd||CFG.fox)?.c;return c==="no"?"":FOX.c[c]?.[1]||LI};
 const VB={b:"60 320 280 118",h:"112 6 176 134",f:"100 148 200 98"},wear=k=>piece(k,(fd||CFG.fox)?.[k])||["","",""];
 /* Foxy: un solo dibujo con siete expresiones. top: festeja con las dos patas. ok: contento. near: guiña y saluda. late: respira con los ojos cerrados. vlate: cansado, orejas bajas. miss: mira el globo con una ceja levantada. fast: ladea la cabeza. */
-function foxy(x){
+/* Puede haber dos Foxys en la página (final y "Vestir a Foxy"): cada dibujo lleva sus propios id. */
+let fxN=0;
+function foxy(x){const id=++fxN;
  const D="#3d4268",W="#f7f5fc",N="#1c2040",S='stroke="#1c2040" stroke-width="8" stroke-linecap="round" fill="none"';
  const ear=c=>`<g class="${c}"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C74 104 88 44 116 22C150 38 180 82 190 122Z"/><path fill="${W}" d="M103 150C97 104 105 70 119 52C142 68 160 96 168 120Z"/><path fill="#f7bccb" d="M116 140C112 110 116 92 123 82C138 94 148 110 152 126Z"/></g>`;
  const drop=`<g class="fxE"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C76 132 80 98 98 74L152 70C172 86 184 104 190 122Z"/><path fill="${W}" d="M108 150C104 128 108 112 118 98L148 86C160 96 166 108 168 120Z"/><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M96 78C108 54 142 50 154 72C142 88 120 96 106 118C94 138 70 146 56 134C48 114 68 88 96 78Z"/></g>`;
@@ -804,18 +806,18 @@ const calm=cx=>`<path ${S} d="M${cx-21} 196Q${cx} 220 ${cx+21} 196"/>`;
   fast:brow("M130 164Q146 150 164 160","M238 170Q254 164 270 172")+eye(148,3)+eye(252,3)+ask}[x];
  const paw=`<g class="fxP"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M296 424C296 392 306 366 316 344L376 352C378 380 370 402 354 418Q326 432 296 424Z"/>${wear("b")[1]&&`<path fill="${wear("b")[1]}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M296 424C296 408 299 394 303 380Q340 396 375 384C374 398 366 410 354 418Q326 432 296 424Z"/>`}<path fill="${W}" stroke="#8f98cc" stroke-width="5" d="M308 338C300 312 304 290 316 288C322 274 340 272 346 282C358 274 374 282 374 298C388 306 386 332 376 350C360 368 322 364 308 338Z"/><ellipse cx="343" cy="334" rx="16" ry="12" fill="#f7a3b8"/><circle cx="320" cy="312" r="6.500" fill="#f7a3b8"/><circle cx="340" cy="302" r="6.500" fill="#f7a3b8"/><circle cx="361" cy="310" r="6.500" fill="#f7a3b8"/></g>`,star=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z"/>`;
  /* El collar va detrás de la cabeza y recortado con la silueta: así rodea el cuello. El nombre cuelga en la chapita. */
- return`<svg class="fx fx-${x}" viewBox="0 0 400 440" role="img" aria-label="Foxy"><defs><linearGradient id="fxM" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".5" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8f9ba8"/></linearGradient><clipPath id="fxK"><path d="${BODY}"/></clipPath></defs>
+ return`<svg class="fx fx-${x}" viewBox="0 0 400 440" role="img" aria-label="Foxy"><defs><linearGradient id="fxM${id}" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".5" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8f9ba8"/></linearGradient><clipPath id="fxK${id}"><path d="${BODY}"/></clipPath></defs>
 <path fill="${D}" d="${BODY}"/>
 <path fill="${W}" d="M156 330C142 356 128 370 112 376L130 382C124 398 122 410 122 425Q200 442 278 425C278 410 276 398 270 382L288 376C272 370 258 356 244 330Z"/>
-<g clip-path="url(#fxK)">${wear("b")[2]}</g>
-${neck()&&`<g clip-path="url(#fxK)" fill="none"><path stroke="${N}" stroke-width="30" d="M96 304Q200 372 304 304"/><path stroke="${neck()}" stroke-width="22" d="M96 304Q200 372 304 304"/></g>`}
+<g clip-path="url(#fxK${id})">${wear("b")[2]}</g>
+${neck()&&`<g clip-path="url(#fxK${id})" fill="none"><path stroke="${N}" stroke-width="30" d="M96 304Q200 372 304 304"/><path stroke="${neck()}" stroke-width="22" d="M96 304Q200 372 304 304"/></g>`}
 <path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="${BODY}"/>
 <g class="fxH"><g>${x==="vlate"?drop:ear("fxE")}</g><g transform="translate(400) scale(-1 1)">${x==="fast"||x==="vlate"?drop:ear("fxE")}</g>
 <path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M200 88C264 88 308 124 320 176L344 210L328 212L338 236C330 288 276 326 200 328C124 326 70 288 62 236L72 212L56 210L80 176C92 124 136 88 200 88Z"/>
 <path fill="${D}" d="M110 176C130 112 170 96 200 96C230 96 270 112 290 176Z"/>
 <path fill="${W}" d="M200 112C203 140 207 164 212 188C215 160 228 142 250 142C274 142 288 160 290 186C310 198 318 216 316 236C308 284 262 314 200 316C138 314 92 284 84 236C82 216 90 198 110 186C112 160 126 142 150 142C172 142 185 160 188 188C193 164 197 140 200 112Z"/>
 ${face}<path fill="${N}" d="M176 226C178 214 222 214 224 226C226 242 212 252 200 252C188 252 174 242 176 226Z"/><path fill="#59608f" d="M187 222Q200 216 212 222Q200 226 187 222Z"/>${wear("f")[2]}${wear("h")[2]}</g>
-${neck()&&`<g fill="none"><circle cx="200" cy="350" r="11" stroke="${N}" stroke-width="12"/><circle cx="200" cy="350" r="11" stroke="url(#fxM)" stroke-width="6.500"/><path stroke="#fff" stroke-width="2.500" stroke-linecap="round" d="M190.500 346A10.500 10.500 0 0 1 198 339.700"/></g><rect x="149" y="360" width="102" height="44" rx="22" fill="${N}" stroke="${N}" stroke-width="11"/><rect x="149" y="360" width="102" height="44" rx="22" fill="none" stroke="url(#fxM)" stroke-width="6"/>
+${neck()&&`<g fill="none"><circle cx="200" cy="350" r="11" stroke="${N}" stroke-width="12"/><circle cx="200" cy="350" r="11" stroke="url(#fxM${id})" stroke-width="6.500"/><path stroke="#fff" stroke-width="2.500" stroke-linecap="round" d="M190.500 346A10.500 10.500 0 0 1 198 339.700"/></g><rect x="149" y="360" width="102" height="44" rx="22" fill="${N}" stroke="${N}" stroke-width="11"/><rect x="149" y="360" width="102" height="44" rx="22" fill="none" stroke="url(#fxM${id})" stroke-width="6"/>
 <text x="200" y="393" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="32" letter-spacing="1" fill="#fff" text-anchor="middle">Foxy</text>`}
 ${x==="near"||x==="top"?paw:""}${x==="top"?`<g transform="translate(400) scale(-1 1)">${paw}</g><g class="fxS" fill="#a07bff">${star(34,70,20)}${star(366,70,20)}${star(8,176,13)}${star(392,176,13)}</g>`:""}</svg>`}
 /* Lo que dice Foxy. Con pasos salteados dice cuántos y al tocar el globo se ven; si no, una frase. */
@@ -829,7 +831,7 @@ const fCol=()=>$("fCol").innerHTML=[["no",FOX.c.no],["",["Collar lila",LI]],...O
 /* Un punto en la percha avisa que hay ropa de temporada que todavía no vio. */
 const edKey=()=>{const e=edOf(now());return e&&e+new Date(now()*1000).getFullYear()},edSeen=()=>{if(edKey())put("petEd",edKey());edDot()};
 function edDot(){$("eFox").classList.toggle("new",!!edKey()&&get("petEd","")!==edKey())}
-function foxDraw(){const x=FXS[fx];$("fSave").disabled=fKey(fd)===fKey(CFG.fox);$("fClr").disabled=!Object.keys(fd).length;fCol();$("fDog").innerHTML=foxy(x);$("fNam").textContent=SC[x][0];$("fNam").className=SC[x][1];const ed=edOf(now());$("fOpt").classList.toggle("ed",!!ed);$("fOpt").innerHTML=(ed?`<b class="edn">${edSay()}</b>`:"")+["h","f","b"].map(k=>[...Object.entries(FOX[k]),...(ed?[[ed,ED[ed][k]]]:[])].map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-label="${x[0]}" aria-pressed="${fd[k]===v}"><svg viewBox="${x[3]||VB[k]}" aria-hidden="true">${k==="b"?`<defs><clipPath id="fxT"><path d="${BODY}"/></clipPath></defs><g clip-path="url(#fxT)">${x[2]}</g><path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M118 330C112 339 105 344 96 350C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 304 350C295 344 288 339 282 330"/>`:x[2]}</svg></button>`).join("")).join("")}
+function foxDraw(){const x=FXS[fx];$("fSave").disabled=fKey(fd)===fKey(CFG.fox);$("fClr").disabled=!Object.keys(fd).length;fCol();$("fDog").innerHTML=foxy(x);$("fNam").textContent=SC[x][0];$("fNam").className=SC[x][1];const ed=edOf(now());$("fOpt").classList.toggle("ed",!!ed);$("fOpt").innerHTML=(ed?`<b class="edn">${edSay()}</b>`:"")+["h","f","b"].map(k=>[...Object.entries(FOX[k]),...(ed?[[ed,ED[ed][k]]]:[])].map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-label="${x[0]}" aria-pressed="${fd[k]===v}"><svg viewBox="${x[3]||VB[k]}" aria-hidden="true">${k==="b"?`<defs><clipPath id="fxT${v}"><path d="${BODY}"/></clipPath></defs><g clip-path="url(#fxT${v})">${x[2]}</g><path fill="none" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M118 330C112 339 105 344 96 350C76 368 68 388 66 412Q200 456 334 412C332 388 324 368 304 350C295 344 288 339 282 330"/>`:x[2]}</svg></button>`).join("")).join("")}
 $("fOpt").onclick=e=>{const b=e.target.closest("button");if(!b)return;const{k,v}=b.dataset;if(fd[k]===v)delete fd[k];else fd[k]=v;foxDraw()};
 $("fCol").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v)fd.c=b.dataset.v;else delete fd.c;foxDraw()};
 $("fClr").onclick=()=>{fd={};foxDraw()};
