@@ -1,6 +1,6 @@
-# Guía PET-CT
+# Mip
 
-Cronómetro paso a paso para leer un PET-CT con FDG. Una orden por pantalla, se toca el círculo al terminar.
+Cronómetro paso a paso para leer PET-CT y tomografía oncológica. Una orden por pantalla, se toca el círculo al terminar.
 
 Sitio: https://lucalamorte.github.io/guia-pet/
 

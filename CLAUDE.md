@@ -1,4 +1,4 @@
-# Guía PET
+# Mip (antes Guía PET)
 
 App web de una sola página (`index.html`) que guía la lectura de un PET-CT paso a paso con cronómetro. La hizo Luca para su novia, que es quien la usa en el trabajo (iPhone 18 Pro Max, Safari en español, instalada en la pantalla de inicio).
 
@@ -8,6 +8,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 
 - `index.html`: toda la app (HTML, CSS y JS en un archivo).
 - `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon.png`: instalación como app e íconos.
+- `husky-*.webp`: Mip, la mascota. Aparece solo en la pantalla final: a tiempo, tranqui (tarde) o seguro (muy rápido).
 - `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).
 
 ## Reglas de producto (pedidas explícitamente)
@@ -15,6 +16,8 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - Es para trabajar en serio, no para aprender: nada de niveles, tutoriales ni textos explicativos.
 - Simpleza máxima: las menos palabras posibles; nada que tenga que ser interpretado.
 - Sin cajas ni tarjetas: tipografía, aire y líneas finas. Íconos SVG en vez de texto donde se pueda (borrar = tacho, etc.).
+- Nada se mueve entre una pantalla y otra según cuánto ocupe el texto: cada elemento tiene su lugar reservado. Un texto más largo se achica, el lugar no cambia. Vale para toda la app.
+- Restaurar se puede por separado (un cáncer, un modo) o todo. Siempre pregunta antes, diciendo qué se borra, y después se puede deshacer.
 - Todo lo que se toca es un botón claro; las opciones secundarias van en el menú de tres puntos.
 - Ninguna pantalla puede tener scroll, ni en vertical ni en horizontal. Si algo no entra, se pagina.
 - Cada cambio tiene que sumar y no restar. Ante la duda, no agregar.
