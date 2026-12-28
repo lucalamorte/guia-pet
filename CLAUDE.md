@@ -8,7 +8,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 
 - `index.html`: toda la app (HTML, CSS y JS en un archivo).
 - `mip.webmanifest`, `mip-64.png`, `mip-180.png`, `mip-192.png`, `mip-512.png`: instalación como app e íconos. `mip-link.png`: vista previa al compartir el link. El iPhone guarda los íconos: si cambia el dibujo, cambiar también el nombre del archivo.
-- Foxy, el husky, es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
+- Foxy, el husky (macho), es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
 - `sw.js`: abre la app sin internet. Pide la página a la red y, si no hay señal o tarda más de 3 s, usa la última copia. Al cambiar un ícono o la versión de Firebase, subir el número de `V`.
 - `pruebas/` (solo en la computadora, no se publica): todos los controles.
 - `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).
@@ -37,9 +37,12 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - No hay puntaje: no se premia la velocidad. Se muestran tiempo y objetivo. Paso salteado: menos de 5 s o del 10% de su tiempo.
 - "Mis tiempos" (Ajustes): aparece con 10 estudios de ese modo y propone el tiempo que ella alcanza en 3 de cada 4 lecturas. Pregunta antes y se puede deshacer.
 - Los porcentajes por paso usan la mediana, para que una interrupción no los deforme.
+- Borde de arriba: usar siempre `--top`. Instalada en iPhone, iOS difumina lo que está justo debajo de la hora.
 - Avance arriba a la derecha: "7 de 19".
 - Estadísticas: un estudio "muy rápido" (3 o más pasos salteados) queda en el historial, pero no suma tiempo a favor ni cuenta como dentro del objetivo.
-- Pantalla final: primero el resultado (a tiempo, tarde o muy rápido), después los números y Foxy, que lo dice con la cara y en un globo, llamándola por su nombre. A tiempo y tarde: un mensaje de Luca. Muy rápido: pregunta por un paso salteado. Foxy no aparece en ninguna otra pantalla.
+- Pantalla final: primero el resultado, después los números y Foxy, que lo dice con la cara y en un globo, llamándola por su nombre.
+- Siete finales (`SC` textos, `scene` reglas, `foxy` caras): Impecable, A tiempo, Casi a tiempo (hasta 10% de más), Tarde (hasta 50%), Muy tarde, Casi completo (1 o 2 pasos salteados) y Muy rápido (3 o más). Los salteados van antes que el tiempo. Impecable: a tiempo, sin saltear y con 8 de cada 10 pasos dentro de su tiempo; nunca premia apurarse. Con salteados, al tocar el globo se ven todos (`skp`).
+- "Vestir a Foxy" (menú, y la percha junto a él en la pantalla final): cabeza, anteojos y cuerpo (`FOX`). Con las flechas se ven los siete finales con lo puesto. Se guarda en `CFG.fox`; "Restaurar todo" no lo borra. Anteojos siempre transparentes. Foxy aparece solo ahí y en la pantalla final.
 - Confirmaciones en un popup al centro (`ask`); "Deshacer" abajo (`toast`).
 - Ajustes: pestañas PET y Tomografía; con y sin preinforme van dentro de PET.
 - Cánceres: 18 frecuentes y "Más", que abre los menos frecuentes (`MORE`).
@@ -50,7 +53,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 
 1. Actualizar `<meta name="pet-version" content="...">` en `index.html` (fecha y hora, `AAAAMMDDhhmmss`). La app compara ese número y se recarga sola en el celular cuando cambia.
    Cambiar solo esa etiqueta: un reemplazo en todo el archivo ya rompió una vez la búsqueda de versión (`verOf`).
-2. Correr las pruebas, que cubren 440×956, 956×440, 390×844 y 844×390:
+2. Correr las pruebas, que cubren 440×956, 430×932 y 390×844, parado y acostado, con las barras del iPhone simuladas:
    - `python pruebas/build.py index.html pruebas` y `node pruebas/sw.test.mjs sw.js`
-   - Desde `pruebas/`, un `python -m http.server 8765` en 127.0.0.1, otro en 127.0.0.2 y otro en 127.0.0.3. Abrir `http://localhost:8765/driver.html` y ejecutar `await both()` en la consola. No tiene que haber líneas FALLA, ERROR ni SE MUEVE.
+   - `python pruebas/servir.py`, abrir `http://localhost:8765/driver.html` y ejecutar `await both()` en la consola. No tiene que haber líneas FALLA, ERROR ni SE MUEVE.
 3. Commit y push a `main`.
