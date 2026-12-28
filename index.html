@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228153507">
+<meta name="pet-version" content="20261228154332">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -908,7 +908,9 @@ function toast(txt,btn,fn){clearTimeout(tT);$("tTxt").textContent=txt;const b=$(
 function ask(q,txt,no,yes,fn,good){hush();$("aYes").className=good?"good":"";$("aT").textContent=q;$("aP").textContent=txt;$("aNo").textContent=no;$("aYes").textContent=yes;const t=Date.now();$("aYes").onclick=()=>{if(Date.now()-t<400)return;hush();fn()};$("ask").showModal()}
 $("aNo").onclick=()=>hush();$("ask").onclick=e=>{if(e.target===$("ask")){const r=$("ask").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hush()}};
 function hush(){if($("ask").open)$("ask").close();clearTimeout(tT);$("rMenu").hidden=true;$("toast").hidden=true}
-function delStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
+/* Pregunta solo lo que hace perder algo: borrar, restaurar, recalcular un estudio, salir. */
+function delStudy(t){const r=H().find(x=>x.t===t);if(r)ask("¿Borrar este estudio?",`${kind(r)}, ${f(r.tot)}`,"Cancelar","Borrar",()=>rmStudy(t))}
+function rmStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
  put("petHist",h.filter(x=>x.t!==t));delRecs([t]);stats();
  toast("Estudio borrado","Deshacer",()=>{const d=ids("petDel");d.delete(t);putIds("petDel",d);put("petHist",[...H().filter(x=>x.t!==t),r].sort((a,b)=>a.t-b.t));saveRec(r);stats()})}
 /* Si el paso que tenía "Caso raro" se va, el botón pasa al paso común más cercano y se avisa. */
@@ -932,9 +934,9 @@ addEventListener("resize",()=>{if($("stats").classList.contains("show"))drawHist
 $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row)return;const t=+row.dataset.t;
  if(e.target.closest(".op")){detail(t);return}
  if(e.target.closest(".x")){delStudy(t);return}
- if(e.target.closest(".cx")){const h=H(),r=h.find(x=>x.t===t);if(!r)return;const c=r.c?0:1;
+ if(e.target.closest(".cx")){const o=H().find(x=>x.t===t);if(o)ask(`¿Pasar a ${CXN[o.c?0:1]}?`,"Cambia el objetivo de este estudio.","Cancelar","Pasar",()=>{const h=H(),r=h.find(x=>x.t===t);if(!r)return;const old=JSON.stringify(r),c=r.c?0:1;
   const cur=stepsOf(r.m,c);r.st=r.st.map(s=>{const x=cur.find(y=>y.id===(s.id||NAME2ID[s.n]));return{...s,d:x?x.b:Math.round(s.d*CX[c]/CX[r.c||0])}});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
-  put("petHist",h);saveRec(r);stats()}});
+  put("petHist",h);saveRec(r);stats();toast("Pasó a "+CXN[c],"Deshacer",()=>{const b=JSON.parse(old);put("petHist",H().map(x=>x.t===t?b:x));saveRec(b);stats()})},true)}});
 $("instSkip").onclick=home;
 $("bInst").onclick=()=>{menu(false);if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
 $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;home()};
@@ -996,7 +998,7 @@ $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)re
  if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),L=cfgList(),x=L[i],st=(up?x.b>=120:x.b>120)?30:15;x.b=Math.max(5,Math.min(1800,(up?Math.floor(x.b/st)+1:Math.ceil(x.b/st)-1)*st));saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cSum").textContent=f(L.reduce((a,y)=>a+y.b,0));rstVis();return}
  if(e.target.closest(".rg")){setTimeout(()=>rOpen(i));return}
  if(e.target.closest(".rr")){if(!L[i].raro)cfgUndo("",()=>{const M=cfgList();M.forEach(z=>delete z.raro);M[i].raro=1;return`"Caso raro" pasó a: ${M[i].n}`});return}
- if(e.target.closest(".x")){if(L.length<=1)return;cfgUndo("Paso borrado",()=>{const M=cfgList(),[x]=M.splice(i,1);if(x.raro)return rareTo(M,i)})}});
+ if(e.target.closest(".x")){if(L.length<=1)return;const id=L[i].id;ask("¿Borrar este paso?",L[i].n,"Cancelar","Borrar",()=>{const at=stepsOf(cm,cc).findIndex(z=>z.id===id);if(at>=0)cfgUndo("Paso borrado",()=>{const M=cfgList(),[x]=M.splice(at,1);if(x.raro)return rareTo(M,at)})})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
 window.addEventListener("pet-cfg",e=>{hush();CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("fox").classList.contains("show"))foxDraw();else if($("home").classList.contains("show"))home()});
 
@@ -1031,7 +1033,7 @@ if(firebaseConfig.apiKey){
   /* Ajustes de pasos: documento "_cfg" sin campo t, así no aparece en el historial (que se ordena por t). */
   C.saveCfg=c=>{const u=C.user?.uid,v=JSON.stringify(c);if(u)setDoc(doc(col(u),"_cfg"),{cfg:v}).then(()=>C.cfgSaved(u,v)).catch(()=>{})};
   document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
-  document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;C.leaving=true;signOut(auth).catch(()=>{C.leaving=false})};
+  document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;ask("¿Cerrar sesión?","Tu historial queda guardado en tu cuenta.","Cancelar","Cerrar",()=>{C.leaving=true;signOut(auth).catch(()=>{C.leaving=false})})};
   onAuthStateChanged(auth,async u=>{
    if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
    /* Directo del servidor: sin conexión falla (hist queda en null) en vez de devolver una lista vacía que parecería todo borrado. */
