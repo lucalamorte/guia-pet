@@ -7,7 +7,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 ## Archivos
 
 - `index.html`: toda la app (HTML, CSS y JS en un archivo).
-- `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon.png`: instalación como app e íconos.
+- `mip.webmanifest`, `mip-64.png`, `mip-180.png`, `mip-192.png`, `mip-512.png`: instalación como app e íconos. `mip-link.png`: vista previa al compartir el link. El iPhone guarda los íconos: si cambia el dibujo, cambiar también el nombre del archivo.
 - Foxy, el husky, es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
 - `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).
 
@@ -29,9 +29,11 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - Lectura: una orden por pantalla, el círculo es el botón para pasar de paso. "Vas a tiempo / Vas X tarde" usa el acumulado: lo que sobra de un paso compensa otros.
 - 4 modos editables en "Ajustar pasos": con/sin preinforme × simple/complejo (claves `con0`, `con1`, `sin0`, `sin1` en `petCfg`). De fábrica, complejo = simple × 5/3.
 - Tomografía (`tc0`, `tc1`): se elige el tipo de cáncer (`CA`) y vienen marcadas sus regiones (C, N, T, A, P). Un paso con `r` aparece solo si su región está elegida. `SITE` marca en qué pasos se avisa "Frecuente: ...". Lo ajustado por cáncer va en `petCfg.ca`.
+- Dibujo de cada paso (`draw`, `ORG`, `ACT`): sale de las palabras del título o del detalle, así que al editar el texto cambia solo. Lila: lo que se mira. Rosa: sitio frecuente de ese cáncer. En pantallas de menos de 770 px de alto no se muestra.
 - "Caso raro": lo lleva el paso con `raro`. Cambia las regiones sin cortar el estudio. Si se borra ese paso, pasa al paso común más cercano.
 - El contenido médico se cambia solo con fuente y con el visto bueno de ella.
 - Puntaje: 90 justo en el objetivo, +1 por cada 1% ahorrado (tope 100), −1 por cada 1% de exceso, −10 por paso salteado (menos de 5 s o del 10% de su tiempo).
+- Estadísticas: un estudio "muy rápido" (3 o más pasos salteados) queda en el historial, pero no suma tiempo a favor ni cuenta como dentro del objetivo.
 - Pantalla final: primero el resultado (a tiempo, tarde o muy rápido), después los números y Foxy, que lo dice con la cara y en un globo, llamándola por su nombre. A tiempo y tarde: un mensaje de Luca. Muy rápido: pregunta por un paso salteado. Foxy no aparece en ninguna otra pantalla.
 - Confirmaciones en un popup al centro (`ask`); "Deshacer" abajo (`toast`).
 - Ajustes: pestañas PET y Tomografía; con y sin preinforme van dentro de PET.

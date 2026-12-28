@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228123750">
+<meta name="pet-version" content="20261228124644">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -10,17 +10,30 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mip">
-<link rel="apple-touch-icon" href="icon-512.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="icon" type="image/png" href="favicon.png?v=4">
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<meta name="application-name" content="Mip">
+<meta name="description" content="Lectura de PET-CT y tomografía oncológica paso a paso y a tiempo.">
+<link rel="canonical" href="https://lucalamorte.github.io/guia-pet/">
+<link rel="apple-touch-icon" sizes="180x180" href="mip-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="mip-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="mip-192.png">
+<link rel="manifest" href="mip.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mip">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Mip">
+<meta property="og:description" content="Lectura de PET-CT y tomografía oncológica paso a paso y a tiempo.">
+<meta property="og:url" content="https://lucalamorte.github.io/guia-pet/">
+<meta property="og:image" content="https://lucalamorte.github.io/guia-pet/mip-link.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Mip</title>
-<meta name="claude:search" content="App mínima para leer un PET-CT paso a paso: dos botones para empezar, un paso por pantalla con cuenta regresiva y pistas cortas, y un botón grande para avanzar. Cada paso es una orden con un círculo que se toca al terminar. El tiempo que sobra de un paso se acumula a favor para los siguientes. Al terminar muestra puntaje y resumen del día, y un historial permite ver, consultar y borrar cada estudio. Funciona en vertical y horizontal, como un cronómetro de vueltas.">
+<meta name="claude:search" content="Mip: app para leer PET-CT (con o sin preinforme) y tomografía oncológica paso a paso. Un paso por pantalla con cuenta regresiva y el dibujo de lo que se mira. En tomografía se elige el tipo de cáncer y vienen marcadas las regiones y los sitios frecuentes de metástasis. El tiempo que sobra se acumula a favor. Al terminar, Foxy, un husky, dice el resultado. Guarda historial, estadísticas y pasos editables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Lila: ahora. Rojo: tiempo pasado. Gris: hecho. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f3f3f5,#1c1c20);--line:light-dark(#e4e4e8,#2c2c32);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#6b6b75,#9a9aa5);--acc:light-dark(#7440e0,#b79aff);--warn:light-dark(#e5484d,#ff6b70)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f3f3f5,#1c1c20);--line:light-dark(#e4e4e8,#2c2c32);--ink:light-dark(#111113,#f5f5f7);--dim:light-dark(#6b6b75,#9a9aa5);--acc:light-dark(#7440e0,#b79aff);--warn:light-dark(#e5484d,#ff6b70);--hot:light-dark(#c93a78,#f28db5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -149,7 +162,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .reg .fig [data-r]{cursor:pointer;pointer-events:all}
 .fig .on{fill:var(--acc);stroke:var(--acc)}.fig .todo{stroke:var(--acc)}.fig .done{fill:var(--dim);stroke:var(--dim);opacity:.45}
 #mini{height:48px}#mini svg{height:48px;display:block}#mini .out{display:none}#mini [data-r]{stroke-width:5}#mini .todo{fill:var(--acc);fill-opacity:.3}
-.foc{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
+.foc{display:inline-flex;align-items:center;gap:6px;color:var(--hot);font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
 .foc svg{flex:none}
 #rare{display:flex;align-items:center;gap:8px}
 @media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#cfg .l2{margin:-8px 0}#eRst{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
@@ -167,8 +180,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </section>
 <style>
 #run{gap:16px;text-align:center}
+#draw{flex:none;width:150px;height:min(138px,calc(100dvh - 690px))}#draw svg{display:block;width:100%;height:100%;fill:none;stroke:color-mix(in srgb,var(--dim) 45%,var(--bg));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#draw .o{stroke:var(--dim);stroke-width:2.500}#draw .on,#draw .hot{fill:var(--acc);stroke:var(--bg);stroke-width:1.500}#draw .s.on,#draw .s.hot{fill:none;stroke:var(--acc);stroke-width:4.500}#draw .hot{fill:var(--hot)}#draw .s.hot{stroke:var(--hot)}#draw .all .o{stroke:var(--acc)}
+#draw .fig [data-r],#draw .fig .out{stroke:var(--dim);stroke-width:3}#draw .fig .todo{stroke:var(--acc)}#draw .act{stroke:var(--acc);stroke-width:1.200;padding:18px}
+@media (orientation:portrait) and (max-height:770px){#draw{display:none}}
 .cmd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px)}
-@media (orientation:landscape) and (max-height:560px){.ring{width:min(30vw,62vh,300px)}.cmd{flex-direction:row;gap:40px;text-align:left}.cmd .txt{width:min(46vw,380px)}}
+@media (orientation:landscape) and (max-height:560px){.ring{width:min(30vw,62vh,300px)}.cmd{flex-direction:row;gap:28px;text-align:left}.cmd .txt{width:min(40vw,380px)}#draw{width:130px;height:130px}}
 #rare i,#rare i svg{display:block;width:22px;height:22px}
 /* Lugares fijos: el título apoya abajo de sus dos renglones, el detalle y el aviso tienen el suyo. Nada se mueve entre pasos. */
 .txt{flex:none;width:min(400px,100%);display:flex;flex-direction:column;gap:8px}
@@ -190,7 +207,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </style>
 <section class="scr" id="run">
 <div class="foot"><button class="ic" id="quit" aria-label="Salir sin guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mini"></div></div>
-<div class="cmd">
+<div class="cmd"><div id="draw" aria-hidden="true"></div>
 <div class="txt"><h2><span id="name"></span></h2><div class="sub"><span id="sub"></span></div><div class="fs"><div class="foc" id="foc"></div></div></div>
 <button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8aa0ff"/><stop offset=".5" stop-color="#b58bff"/><stop offset="1" stop-color="#f28db5"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
 </div>
@@ -461,6 +478,59 @@ function focus(ca,id){const w=(CA[ca]?caOf(ca)[1]:"").split(" ").map(k=>SITE[k]?
 /* Figura del cuerpo: una sola para todas las combinaciones. st(r) devuelve la clase de cada zona. */
 function fig(st){const z=(r,d)=>`<path data-r="${r}" class="${st(r)}" d="${d}"/>`;
  return`<svg class="fig" viewBox="0 0 100 200" aria-hidden="true"><path class="out" d="M21 60C13 78 12 98 10 122M79 60C87 78 88 98 90 122M35 172L34 197M65 172L66 197"/>${z("C","M50 3C61 3 66 11 66 20S59 39 50 39 34 29 34 20 39 3 50 3z")}${z("N","M43 42H57V53H43z")}${z("T","M42 56H58C68 57 74 60 75 68L71 98H29L25 68C26 60 32 57 42 56z")}${z("A","M29.500 101H70.500L69 133H31z")}${z("P","M31 136H69L73 156C73 163 66 169 58 169H42C34 169 27 163 27 156z")}</svg>`}
+/* Dibujo de cada paso: sale de las palabras del título (o del detalle), así que al editar el texto cambia solo.
+   Lila: lo que se mira ahora. Rosa: sitio frecuente de ese cáncer. Cada órgano: [palabras, forma, s = trazo sin relleno, h = solo se ve encendido]. */
+const dots=(r,...p)=>p.map(([x,y])=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`).join("");
+const ORG={
+C:{o:"M60 5C87 5 97 25 96 48C95 71 80 101 60 105C40 101 25 71 24 48C23 25 33 5 60 5z",g:[
+ [/cr[aá]neo|cerebro|base/i,"M33 38C33 21 45 12 60 12S87 21 87 38C76 32 44 32 33 38z"],
+ [/[oó]rbita|ojo/i,dots(7.5,[45,49],[75,49])],[/seno/i,"M37 62H51L49 75C42 76 37 70 37 62zM83 62H69L71 75C78 76 83 70 83 62z"],
+ [/nariz|nasal/i,"M60 48L67 69H53z"],[/cavum|nasofaringe/i,dots(4,[60,76])],[/boca|lengua|mand[ií]bula/i,"M45 85Q60 79 75 85Q60 98 45 85z"]]},
+N:{o:"M40 3C41 28 41 44 36 55C29 67 15 71 5 77M80 3C79 28 79 44 84 55C91 67 105 71 115 77",g:[
+ [/faringe|v[ií]a a[eé]rea/i,"M56 6H64Q67 6 67 10V29Q60 34 53 29V10Q53 6 56 6z"],[/laringe/i,"M52 37Q60 32 68 37L65 54Q60 57 55 54z"],
+ [/tr[aá]quea/i,"M56 84H64V106H56z"],[/tiroides/i,"M60 66C57 59 49 57 45 61C42 68 45 79 51 81C56 81 58 76 60 72C62 76 64 81 69 81C75 79 78 68 75 61C71 57 63 59 60 66z"],
+ [/gangli/i,dots(4,[46,14],[45,28],[44,42],[39,56],[29,68],[17,76],[74,14],[75,28],[76,42],[81,56],[91,68],[103,76])]]},
+T:{o:"M42 3C41 12 30 14 18 18C7 22 5 34 8 50L14 106M78 3C79 12 90 14 102 18C113 22 115 34 112 50L106 106",g:[
+ [/pulm[oó]n/i,"M53 26C41 21 25 40 22 72C21 85 25 91 31 89C40 85 51 88 53 80zM67 26C79 21 95 40 98 72C99 85 95 91 89 89C82 86 77 86 74 80C82 68 76 54 67 51z"],
+ [/mediastino|coraz[oó]n|vasos/i,"M57 8H63V38C74 42 80 58 73 70C68 80 57 80 55 70C52 58 57 50 57 42z"],
+ [/hilio/i,dots(5,[49,50],[73,46])],[/ganglios(?! axilares)/i,dots(4,[50,36],[70,36],[49,50],[73,48],[60,58]),"h"],
+ [/pleura/i,"M53 22C38 17 21 38 18 72C17 88 23 95 31 93C40 89 52 92 55 84M67 22C82 17 99 38 102 72C103 88 97 95 89 93C80 89 68 92 65 84","sh"],
+ [/hueso|costilla|columna/i,"M54 32C40 28 26 36 20 48M54 48C40 44 25 52 18 64M54 64C40 60 25 68 18 80M66 32C80 28 94 36 100 48M66 48C80 44 95 52 102 64M66 64C80 60 95 68 102 80M60 26V104","sh"],
+ [/pared|piel|m[uú]sculo/i,"M18 18C7 22 5 34 8 50L14 106M102 18C113 22 115 34 112 50L106 106","sh"],
+ [/axila/i,dots(4,[14,32],[20,40],[13,44],[106,32],[100,40],[107,44]),"h"],[/mamas?\b/i,dots(13,[36,68],[84,68]),"h"],[/es[oó]fago/i,"M60 8V104","sh"]]},
+A:{o:"M12 3C17 30 17 62 12 107M108 3C103 30 103 62 108 107",g:[
+ [/ri[nñ][oó]n/i,"M35 57C43 55 46 62 43 69C46 76 42 85 35 83C26 81 26 59 35 57zM86 59C78 57 75 64 78 71C75 78 79 87 86 85C95 83 95 61 86 59z"],
+ [/h[ií]gado/i,"M21 17C34 6 62 8 73 17C71 27 57 31 47 39C37 49 25 52 22 42C20 34 19 24 21 17z"],
+ [/ves[ií]cula|v[ií]a biliar/i,"M45 42C51 41 53 50 49 54C43 55 40 46 45 42z"],[/bazo/i,"M94 17C104 22 104 40 95 44C88 40 86 24 94 17z"],
+ [/est[oó]mago/i,"M75 20C84 17 88 29 84 38C79 50 66 53 58 47C66 43 72 38 71 28z"],
+ [/p[aá]ncreas/i,"M48 57C54 51 63 55 71 51C79 47 87 46 88 50C87 56 77 58 69 61C60 67 48 67 48 57z"],
+ [/suprarrenal/i,"M29 54L36 45L43 54z M79 56L86 47L93 56z"],
+ [/colon/i,"M29 102V68Q29 62 35 63Q60 72 85 63Q92 62 92 68V102","sh"],
+ [/intestin|tubo digestivo|digestivo/i,"M29 102V68Q29 62 35 63Q60 72 85 63Q92 62 92 68V102M41 80C47 73 53 87 60 80S73 87 80 80M41 94C47 87 53 101 60 94S73 101 80 94","sh"],
+ [/retroperitoneo|gangli/i,dots(4,[51,64],[51,75],[51,86],[69,64],[69,75],[69,86],[60,96]),"h"],
+ [/(^|[^o])peritoneo|epipl[oó]n|mesenterio/i,"M21 10C26 34 26 70 21 98Q60 112 99 98C94 70 94 34 99 10","sh"],
+ [/pared|piel|m[uú]sculo/i,"M12 3C17 30 17 62 12 107M108 3C103 30 103 62 108 107","sh"],
+ [/hueso|columna/i,"M54 8H66V20H54zM54 25H66V37H54zM54 42H66V54H54zM54 59H66V71H54zM54 76H66V88H54zM54 93H66V105H54z","h"],
+ [/vasos|aorta/i,"M74 8V84L64 105M74 84L84 105","sh"]]},
+P:{o:"M15 3C18 24 5 44 7 66C9 84 19 99 25 107M105 3C102 24 115 44 113 66C111 84 101 99 95 107",g:[
+ [/hueso|sacro/i,"M22 18C35 12 47 24 48 42C45 58 36 70 27 68C17 56 15 34 22 18zM98 18C85 12 73 24 72 42C75 58 84 70 93 68C103 56 105 34 98 18zM51 14H69L65 38H55z"],
+ [/[uú]tero|vagina/i,"M50 45H70L64 60H56z"],[/ovario/i,dots(4.5,[43,48],[77,48])],
+ [/vejiga/i,"M60 64C74 64 80 71 76 80C70 87 50 87 44 80C40 71 46 64 60 64z"],[/pr[oó]stata/i,"M51 94C51 88 69 88 69 94C69 101 51 101 51 94z"],
+ [/recto|tubo digestivo/i,"M70 22C52 30 74 44 60 56V104","sh"],
+ [/gangli/i,dots(4,[42,24],[78,24],[40,38],[80,38],[36,54],[84,54],[30,76],[90,76],[36,86],[84,86]),"h"],
+ [/peritoneo|fondo de saco/i,"M34 50Q60 74 86 50","sh"],[/pared|piel|m[uú]sculo/i,"M15 3C18 24 5 44 7 66C9 84 19 99 25 107M105 3C102 24 115 44 113 66C111 84 101 99 95 107","sh"]]}};
+/* Pasos sin región: un ícono por palabra. */
+const ACT=[[/anterior.*estudio|estudios anteriores/i,'<path d="M8 3h9l3 3v11H8zM4 7v14h12M12 9h4M12 13h4"/>'],[/compar/i,'<rect x="3" y="6" width="7.500" height="12" rx="1.500"/><rect x="13.500" y="6" width="7.500" height="12" rx="1.500"/><circle cx="6.700" cy="12" r="1.200"/><circle cx="17.200" cy="12" r="2.300"/>'],
+[/preinforme/i,'<path d="M13 21H5V3h8l4 4v4M9 9h4M9 13h2"/><circle cx="16" cy="16" r="3.500"/><path d="M18.600 18.600L21 21"/>'],[/historia|biopsia/i,'<path d="M6 3h8l4 4v14H6zM9 11h6M9 15h6"/>'],
+[/t[eé]cnica|contraste/i,'<circle cx="12" cy="10" r="7.500"/><circle cx="12" cy="10" r="3"/><path d="M4 21h16"/>'],[/trampa/i,'<path d="M12 4L21 20H3zM12 10v4.500M12 17.300v.01"/>'],[/hallazgo/i,'<circle cx="12" cy="12" r="6.500"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>'],
+[/criterio/i,'<path d="M4 6.500l1.500 1.500L8 5M4 12.500L5.500 14 8 11M4 18.500L5.500 20 8 17M12 7h8M12 13h8M12 19h8"/>'],[/firm/i,'<path d="M3 17c3-9 6-12 7-9 1 4-5 9-3 10 2 .5 3-4 5-4 1.500 0 0 3 2 3s2-1 3-1M3 21h18"/>'],[/conclusi|informe|escrib|dict/i,'<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500M13 20.500h7"/>']];
+/* Pasos que miran todo el cuerpo: los puntos marcan las zonas que nombra el detalle. */
+const SPOT=[[/cavum/i,[50,29]],[/axila/i,[30,66],[70,66]],[/suprarrenal/i,[42,107],[58,107]],[/pelvis/i,[50,152]],[/cuello/i,[50,48]],[/m[eé]dula|columna/i,[50,84],[50,122]]];
+function draw(x,hot,r=x.r){const D=ORG[r];
+ if(D){const hit=s=>D.g.filter(g=>g[0].test(s)),own=hit(x.n).length?hit(x.n):hit(x.t),h=hot?hot.split(", ").flatMap(hit):[];
+  return`<svg viewBox="0 0 120 110" class="org${own.length||h.length?"":" all"}"><path class="o" d="${D.o}"/>${D.g.map(g=>{const c=h.includes(g)?"hot":own.includes(g)?"on":"",m=g[2]||"";return[c?1:0,c||!m.includes("h")?`<path class="${c}${m.includes("s")?" s":""}" d="${g[1]}"/>`:""]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join("")}</svg>`}
+ if(/zonas|cabeza a pies|mip\b|cuerpo/i.test(x.n)){const p=SPOT.filter(s=>s[0].test(x.t)).flatMap(s=>s.slice(1)),z=/zonas/i.test(x.n)&&p.length;return fig(()=>z?"":/mip\b/i.test(x.n)?"todo":"on").replace("</svg>",z?`<path class="on" d="${dots(6,...p)}"/></svg>`:"</svg>")}
+ const a=ACT.find(a=>a[0].test(x.n));return`<svg viewBox="0 0 24 24" class="act">${a?a[1]:IC.foco}</svg>`}
 const groups=st=>{const o=[];let mid=false;st.forEach(x=>{if(x.r)mid=true;const k=x.r||(mid?"z":"a");let g=o.find(y=>y.k===k);if(!g)o.push(g={k,n:RN[k]||(k==="a"?"Inicio":"Cierre"),d:0,u:0});g.d+=x.d;g.u+=x.u});return o};
 const OK=["Bien ahí{n}.","Uno menos{n}.","Vas re bien{n}.","Sos una genia{n}.","Seguí así{n}.","Estoy orgulloso de vos{n}.","Qué crack{n}.","Te admiro mucho{n}.","Impecable{n}.","Así se hace{n}.","Te quiero{n}."];
 const LATE=["Tranqui{n}. El próximo sale.","No pasa nada{n}. Seguí.","Hecho es mejor que perfecto{n}.","Respirá{n}, y seguimos.","Tomá agua y dale{n}.","Vas bien igual{n}.","Ya falta menos{n}."];
@@ -521,7 +591,8 @@ function rushed(r){return r.st.filter(s=>s.u<Math.max(5,s.d*.1))}
 function score(r){const pct=Math.min(10,(r.goal-r.tot)/r.goal*100);return Math.max(0,Math.round(90+pct-10*rushed(r).length))}
 function dateTxt(t){const d=new Date(t);return`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 function today(){const d0=new Date().setHours(0,0,0,0);return H().filter(r=>r.t>=d0)}
-function bal(rs){return rs.reduce((a,r)=>a+r.goal-r.tot,0)}
+/* Un estudio muy rápido no suma tiempo a favor: saltear pasos no es ahorrar. Si además fue tarde, eso sí cuenta. */
+function bal(rs){return rs.reduce((a,r)=>{const d=r.goal-r.tot;return a+(state(r)==="fast"?Math.min(0,d):d)},0)}
 function show(id){hush();document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("show",s.id===id));document.querySelector(".scr.show").scrollTop=0}
 function home(){
  document.querySelectorAll("#sCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cx));
@@ -555,7 +626,7 @@ const fitRun=()=>{if($("run").classList.contains("show"))fit($("name"),$("sub"),
 function step(){
  const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
  $("back").style.visibility=k?"visible":"hidden";
- const tc=mode==="tc",w=tc?focus(ca,x.id):"";$("foc").innerHTML=w?ico("foco",18)+esc(w.startsWith("cerebro")?"Cerebro: ¿tiene control?":"Frecuente: "+w):"";
+ const tc=mode==="tc",w=tc?focus(ca,x.id):"";$("foc").innerHTML=w?ico("foco",18)+esc(w.startsWith("cerebro")?"Cerebro: ¿tiene control?":"Frecuente: "+w):"";$("draw").innerHTML=draw(x,w);
  const seen=steps.slice(0,k).map(y=>y.r);$("mini").innerHTML=tc?fig(r=>r===x.r?"on":!regs.includes(r)?"":seen.includes(r)&&!steps.slice(k).some(y=>y.r===r)?"done":"todo"):"";
  $("rare").style.visibility=tc&&k===Math.max(0,steps.findIndex(y=>y.raro))?"visible":"hidden";fitRun();tick();
 }
@@ -660,7 +731,7 @@ let sty="pet";$("sTy").onclick=e=>{const b=e.target.closest("button");if(b){sty=
 function stats(){
  const h=H(),l=h.slice(-20),t=today();
  if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("sTy").style.display="none";$("hist").innerHTML="";setTab(0);show("stats");return}
- $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
+ $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>state(r)==="ok").length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
  const T=x=>x.m==="tc"?"tc":"pet",kinds=[...new Set(l.map(T))];if(!kinds.includes(sty))sty=kinds[0];
  $("sTy").style.display=kinds.length>1?"":"none";document.querySelectorAll("#sTy button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sty));
  const sn={},nm={};l.filter(r=>T(r)===sty).map(r=>sty==="tc"?{st:groups(r.st).map(g=>({...g,id:g.k}))}:r).forEach(r=>r.st.forEach(s=>{const k=s.id||NAME2ID[s.n]||s.n;(sn[k]=sn[k]||[]).push(s.u/s.d);nm[k]=s.n}));
@@ -781,7 +852,7 @@ addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()}
 window.addEventListener("pet-cfg",e=>{hush();CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
 
 /* Auto-actualización: al volver a la app, si hay una versión nueva publicada y no hay un estudio en curso, se recarga sola. */
-async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="20261228123750(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch(e){}}
+async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="20261228124644(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
 
 const R0=get("petRun",null);

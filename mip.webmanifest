@@ -1,0 +1,33 @@
+{
+ "name": "Mip",
+ "short_name": "Mip",
+ "description": "Lectura de PET-CT y tomografía oncológica paso a paso y a tiempo.",
+ "lang": "es-AR",
+ "categories": [
+  "medical",
+  "productivity"
+ ],
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111113",
+ "theme_color": "#111113",
+ "icons": [
+  {
+   "src": "mip-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "mip-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "mip-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
