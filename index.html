@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228111107">
+<meta name="pet-version" content="20261228113215">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -158,7 +158,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .tt span{font-size:13px;color:var(--dim)}
 .scr p{margin:0;text-align:center;max-width:46ch}
 .rows{width:min(560px,100%);margin-inline:auto;display:flex;flex-direction:column;gap:8px}
-.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
 .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
 .tr{height:8px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
 .tr i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--dim)}
@@ -244,18 +244,17 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 #cfg{gap:12px}
 .ctot{text-align:center;font-size:15px;color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
 .ctot b{color:var(--ink);font-size:20px}
-.clist{flex:1 1 0;min-height:0;width:min(620px,100%);margin:0 auto;display:flex;flex-direction:column}
-.cr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);min-height:68px}
-.ct{display:flex;flex-direction:column}
-.ct input{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:3px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
-.ct input.cs{font-weight:400;color:var(--dim)}
-.ct input:focus{outline:none;border-bottom-color:var(--acc)}
+.clist{flex:1 1 0;min-height:0;overflow:hidden;width:min(620px,100%);margin:0 auto;display:flex;flex-direction:column}
+.cr{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cr textarea{display:block;resize:none;overflow:hidden;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:2px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
+.cr textarea.cs{grid-column:1/-1;font-weight:400;color:var(--dim)}
+.cr textarea:focus{outline:none;border-bottom-color:var(--acc)}
 .tm{display:flex;align-items:center}
 .tm b{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
 .tm button{width:40px;height:44px;font-size:22px;color:var(--acc)}
 .cr .x{width:40px;height:44px;display:grid;place-items:center;color:var(--warn);border-radius:50%}
 .cr .x[data-a]{background:var(--warn);color:#fff}
-@media (orientation:landscape) and (max-height:600px){.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.cr{min-height:60px}}
+@media (orientation:landscape) and (max-height:600px){.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.ctot{position:absolute;top:max(20px,env(safe-area-inset-top));right:calc(max(20px,env(safe-area-inset-right)) + 60px);line-height:44px;margin-top:56px}}
 </style>
 <style>
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
@@ -312,7 +311,7 @@ let CFG={};
 const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
 const defMode=(m,c)=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
 const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
-function saveCfg(){put("petCfg",CFG);C.saveCfg(CFG)}
+function saveCfg(){put("petCfg",CFG);if(get("petOwner",""))put("petCfgD",true);C.saveCfg(CFG)}
 const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
 const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
 const CX=[1,5/3],CXN=["Simple","Complejo"];
@@ -328,18 +327,42 @@ const H=()=>get("petHist",[]);
 CFG=get("petCfg",{});if(CFG.con||CFG.sin){if(CFG.con)CFG.con0=CFG.con;if(CFG.sin)CFG.sin0=CFG.sin;delete CFG.con;delete CFG.sin;put("petCfg",CFG)}
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
 const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>',PL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const C={user:null,ready:false,save(){},del(){},delAll(){},saveCfg(){}};window.PET_C=C;
+const C={user:null,ready:false,save(){},del(){},saveCfg(){}};window.PET_C=C;
 const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
 const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(document.querySelector("#home.show,#inst.show"))home()});
 setTimeout(()=>{if(!C.ready){C.ready=true;if(!document.querySelector(".scr.show"))home()}},4000);
+/* Sincronización. petOwner: cuenta dueña de los datos locales. petSync: estudios ya confirmados en la nube. petDel: borrados sin confirmar. petKeep: pendientes de cuentas que cerraron sesión. */
+const ids=k=>new Set(get(k,[])),putIds=(k,x)=>put(k,[...x]);
+function saveRec(r){const x=ids("petSync");if(x.delete(r.t))putIds("petSync",x);C.save(r)}
+function delRecs(ts){if(get("petOwner","")){const x=ids("petDel");ts.forEach(t=>x.add(t));putIds("petDel",x)}ts.forEach(t=>C.del(t))}
+C.saved=(uid,t)=>{if(get("petOwner","")===uid)putIds("petSync",ids("petSync").add(t))};
+C.cfgSaved=(uid,v)=>{if(get("petOwner","")===uid&&JSON.stringify(CFG)===v)put("petCfgD",false)};
+C.deleted=(uid,t)=>{if(get("petOwner","")===uid){const x=ids("petDel");x.delete(t);putIds("petDel",x)}};
+/* Deja el celular limpio para otra cuenta. Lo que no llegó a subirse se guarda y sube cuando esa cuenta vuelve a entrar. */
+function leave(){const o=get("petOwner","");
+ if(o){const x=ids("petSync"),h=H().filter(r=>!x.has(r.t)),d=get("petDel",[]);if(h.length||d.length){const K=get("petKeep",{});K[o]={h,d};put("petKeep",K)}}
+ ["petHist","petCfg","petName","petGuest","petSync","petDel","petOwner","petCfgD"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});CFG={}}
+function restore(uid){const K=get("petKeep",{}),x=K[uid];if(!x)return;
+ const has=new Set(H().map(r=>r.t));put("petHist",[...H(),...x.h.filter(r=>!has.has(r.t))]);putIds("petDel",new Set([...get("petDel",[]),...x.d]));delete K[uid];put("petKeep",K)}
+/* Un estudio ya confirmado que no está en la nube se borró en otro dispositivo: se quita. Uno sin confirmar se sube. */
+function merge(hist){const S=ids("petSync"),D=ids("petDel"),R=new Map(hist.map(r=>[r.t,r])),out=new Map(),up=[];
+ const old=hist.length>=2000?Math.min(...hist.map(r=>r.t)):0;
+ hist.forEach(r=>{if(!D.has(r.t))out.set(r.t,r)});
+ H().forEach(r=>{if(D.has(r.t))return;const x=R.get(r.t);
+  if(S.has(r.t)){if(!x&&r.t<old)out.set(r.t,r);return}
+  out.set(r.t,r);if(!x||x.c!==r.c||x.goal!==r.goal)up.push(r)});
+ put("petHist",[...out.values()].sort((a,b)=>a.t-b.t));
+ const pend=new Set(up.map(r=>r.t));put("petSync",[...out.keys()].filter(t=>!pend.has(t)));
+ up.forEach(r=>C.save(r));D.forEach(t=>C.del(t))}
 window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;C.ready=true;
- if(u){put("petName",u.name);const loc=H(),ids=new Set(loc.map(r=>r.t));const m=[...loc,...u.hist.filter(r=>!ids.has(r.t))].sort((a,b)=>a.t-b.t);put("petHist",m);
-  const rem=new Set(u.hist.map(r=>r.t));loc.filter(r=>!rem.has(r.t)).forEach(r=>C.save(r))}
- if(!$("run").classList.contains("show"))home()});
+ if(!u&&C.leaving)leave();C.leaving=false;
+ if(u){const o=get("petOwner","");if(o&&o!==u.uid)leave();
+  put("petOwner",u.uid);put("petName",u.name);restore(u.uid);if(u.hist)merge(u.hist)}
+ const at=document.querySelector(".scr.show")?.id;if(at==="stats")stats();else if(!["run","end","det","cfg","inst"].includes(at))home()});
 window.addEventListener("pet-err",e=>{$("gErr").textContent=e.detail});
-let cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
+let lastTap=0,cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
 function gl(m){const t=stepsOf(m,cx).reduce((a,x)=>a+x.b,0);return t%60?f(t):t/60}
 const el=()=>used[k]+(run?now()-t0:0);
 /* Paso salteado: menos de 5 segundos o menos del 10% de su tiempo. */
@@ -355,7 +378,7 @@ function home(){
  $("cxTxt").textContent=cx?"Muchas lesiones o hallazgos dudosos.":"Pocas lesiones y hallazgos claros.";
  $("gSin").textContent=`${gl("sin")} min`;$("gCon").textContent=`${gl("con")} min`;
  if(CLOUDX&&!C.ready){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("show"));return}
- if(cloudOn()&&!C.user&&!get("petGuest",false)){$("gErr").textContent="";show("hi");return}
+ if(cloudOn()&&!C.user&&!get("petGuest",false)&&!get("petOwner","")){$("gErr").textContent="";show("hi");return}
  const nm=get("petName","");
  if(!C.user&&!nm){show("nm");setTimeout(()=>$("iNm").focus(),50);return}
  $("bInst").style.display=!STAND&&(IOS||dp)?"":"none";
@@ -372,8 +395,8 @@ function wake(on){awake=on;if(on)grab();else{try{lock&&lock.release()}catch(e){}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")grab()});
 function mk(m,c){return stepsOf(m,c).map(x=>({...x,d:x.b}))}
 /* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
-function save(){put("petRun",{mode,cx,k,used,run,t0,at:now()})}
-function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
+function save(){put("petRun",{mode,cx,steps,k,used,run,t0,at:now()})}
+function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();lastTap=Date.now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
 function step(){
  const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
  $("back").style.visibility=k?"visible":"hidden";tick();
@@ -383,8 +406,8 @@ function tick(){
  const d=steps[k].d,r=d-el(),over=r<0;
  const b=steps.slice(0,k).reduce((a,s,i)=>a+s.d-used[i],0)+Math.min(0,r);
  $("left").textContent=run?f(r):"Pausa";
- $("lab").textContent=!run?"Tocá Seguir":k===steps.length-1?"Tocá para terminar":"Tocá al terminar";
- $("ring").classList.toggle("over",b<0);
+ $("lab").textContent=!run?"Tocá para seguir":k===steps.length-1?"Tocá para terminar":"Tocá al terminar";
+ $("ring").classList.toggle("over",b<0);$("ring").setAttribute("aria-label",run?"Terminé este paso":"Seguir");$("pause").setAttribute("aria-label",run?"Pausa":"Seguir");
  $("arc").style.strokeDashoffset=over?0:100*(1-r/d);
  $("bank").innerHTML=b>=0?`<span class="pos">Vas a tiempo${b>=5?` · ${f(b)} a favor`:""}</span>`:`<span class="neg">Vas ${f(b)} tarde</span>`;
  if(b<0&&buzzed!==k){buzzed=k;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
@@ -393,6 +416,8 @@ function bank(){if(run){const n=now();used[k]+=n-t0;t0=n}save()}
 function next(){bank();if(k<steps.length-1){k++;save();step()}else finish()}
 function back(){if(!k)return;bank();k--;save();step()}
 function pause(){if(run){bank();run=false}else{run=true;t0=now()}save();$("pause").innerHTML=run?PA:PL;tick()}
+/* El círculo (o la barra espaciadora): en pausa reanuda; si no, pasa de paso. */
+function go(){run?next():pause()}
 function rowsHtml(st){const mx=Math.max(...st.map(s=>Math.max(s.d,s.u)));return st.map(s=>`<div class="row${s.u>s.d?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.u/mx*100}%"></i><u style="left:${s.d/mx*100}%"></u></div><span>${f(s.u)}</span></div>`).join("")}
 /* Un solo estado por estudio: muy rápido (3+ pasos salteados), a tiempo o tarde. */
 function state(r){return rushed(r).length>=3?"fast":r.tot<=r.goal?"ok":"late"}
@@ -403,7 +428,7 @@ function finish(){
  put("petRun",null);
  const st=steps.map((s,i)=>({id:s.id,n:s.n,d:s.d,u:Math.round(used[i]*10)/10}));
  const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st};
- const h=H();h.push(r);put("petHist",h.slice(-2000));C.save(r);
+ const h=H();h.push(r);put("petHist",h.slice(-2000));saveRec(r);
  $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);
  const x=state(r),pool=x==="ok"?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
  $("eNote").innerHTML=`${esc(pool[ix].replace(", {n}",get("petName","")?", "+get("petName",""):""))}<small>Luca</small>`;$("eNote").style.visibility=x==="fast"?"hidden":"";
@@ -441,18 +466,18 @@ function detail(t){
 }
 /* Doble toque para confirmar: el primer toque marca el botón en rojo, el segundo ejecuta. */
 function arm(b,txt,fn){if(b.dataset.a){delete b.dataset.a;fn();return}b.dataset.a=1;setTimeout(()=>{delete b.dataset.a},3000)}
-$("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));C.del(cur.t);stats()});
-$("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{C.delAll(H());put("petHist",[]);stats()});
+$("delOne").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para confirmar",()=>{put("petHist",H().filter(r=>r.t!==cur.t));delRecs([cur.t]);stats()});
+$("delAll").onclick=e=>arm(e.currentTarget,"Tocá de nuevo para borrar todo",()=>{delRecs(H().map(r=>r.t));put("petHist",[]);stats()});
 /* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar pide un segundo toque. */
 $("sTab").onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.v)};
 $("pPrev").onclick=()=>{hp--;drawHist()};$("pNext").onclick=()=>{hp++;drawHist()};
 addEventListener("resize",()=>{if($("stats").classList.contains("show"))drawHist()});
 $("hist").addEventListener("click",e=>{const row=e.target.closest(".he");if(!row)return;const t=+row.dataset.t;
  if(e.target.closest(".op")){detail(t);return}
- if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));C.del(t);stats()});return}
+ if(e.target.closest(".x")){arm(e.target.closest(".x"),"¿Seguro?",()=>{put("petHist",H().filter(r=>r.t!==t));delRecs([t]);stats()});return}
  if(e.target.closest(".cx")){const h=H(),r=h.find(x=>x.t===t);if(!r)return;const c=r.c?0:1;
   const cur=stepsOf(r.m,c);r.st=r.st.map(s=>{const x=cur.find(y=>y.id===(s.id||NAME2ID[s.n]));return{...s,d:x?x.b:Math.round(s.d*CX[c]/CX[r.c||0])}});r.c=c;r.goal=r.st.reduce((a,s)=>a+s.d,0);
-  put("petHist",h);C.save(r);stats()}});
+  put("petHist",h);saveRec(r);stats()}});
 $("instSkip").onclick=home;
 $("bInst").onclick=()=>{menu(false);if(dp&&!IOS){$("instBtn").click();return}$("instIos").style.display="";$("instBtn").style.display="none";show("inst")};
 $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;home()};
@@ -461,25 +486,28 @@ $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value
 $("gLater").onclick=()=>{menu(false);$("gErr").textContent="";show("hi")};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
-let lastTap=0;$("ring").onclick=()=>{grab();const n=Date.now();if(!run||n-lastTap<700)return;lastTap=n;next()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()});$("back").onclick=back;$("pause").onclick=pause;
-$("again").onclick=home;$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
+$("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()});$("back").onclick=back;$("pause").onclick=pause;
+$("again").onclick=()=>{if(Date.now()-lastTap>700)home()};$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
 function menu(o){$("menu").hidden=!o;$("bMenu").setAttribute("aria-expanded",o)}
 $("bMenu").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest("#menu"))menu(false)});$("sBack").onclick=home;$("dBack").onclick=stats;
-document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;
- if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();next()}else if(e.key==="ArrowLeft")back()});
+document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))return;if(e.repeat){e.preventDefault();return}
+ if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();go()}else if(e.key==="ArrowLeft")back()});
 /* Pantalla de ajustes: editar título, detalle y tiempo de cada paso; agregar y borrar pasos; volver a los de fábrica. Sin scroll: paginado. */
 let cm="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function cfgOpen(){menu(false);cp=0;cc=cx;cfgDraw();show("cfg");cfgDraw()}
 function cfgList(){const k=cm+cc;if(!CFG[k])CFG[k]=defMode(cm,cc);return CFG[k]}
+function grow(a){a.style.height="auto";a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+"px"}
 function cfgDraw(){
  document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));document.querySelectorAll("#cCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cc));
  const L=stepsOf(cm,cc),box=$("cList");
  const land=matchMedia("(orientation:landscape) and (max-height:600px)").matches;
- const per=Math.max(1,Math.floor((box.clientHeight||500)/(land?60:68))*(land?2:1));
- const pages=Math.max(1,Math.ceil(L.length/per));cp=Math.min(cp,pages-1);
  $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+x.b,0))}</b> en total`;
- box.innerHTML=L.slice(cp*per,cp*per+per).map((x,j)=>{const i=cp*per+j;return`<div class="cr" data-i="${i}"><div class="ct"><input class="cn" value="${esc(x.n)}" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done"><input class="cs" value="${esc(x.t)}" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done"></div><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button></div>`}).join("");
+ box.innerHTML=L.map((x,i)=>`<div class="cr" data-i="${i}"><textarea class="cn" rows="1" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done">${esc(x.n)}</textarea><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button><textarea class="cs" rows="1" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done">${esc(x.t)}</textarea></div>`).join("");
+ /* Cada texto se ve entero, así que las filas tienen alto variable: se miden y se reparten en páginas. */
+ const rows=[...box.children],w=land?2:1,pg=[];rows.forEach(r=>r.querySelectorAll("textarea").forEach(grow));
+ let y=0,n=0;for(let i=0;i<rows.length;i+=w){const g=rows.slice(i,i+w),q=Math.max(...g.map(r=>r.offsetHeight));if(y&&y+q>box.clientHeight){n++;y=0}y+=q;g.forEach(()=>pg.push(n))}
+ const pages=n+1;cp=Math.min(cp,n);rows.forEach((r,i)=>{if(pg[i]!==cp)r.remove()});
  $("cNum").textContent=pages>1?`${cp+1}/${pages}`:"";$("cPrev").style.visibility=cp>0?"visible":"hidden";$("cNext").style.visibility=cp<pages-1?"visible":"hidden";
  $("cReset").style.visibility=CFG[cm+cc]?"visible":"hidden";
 }
@@ -491,20 +519,24 @@ $("cReset").onclick=e=>arm(e.currentTarget,"",()=>{delete CFG[cm+cc];saveCfg();c
 $("cResetAll").onclick=e=>{const b=e.currentTarget;if(!b.dataset.a){b.dataset.a=1;b.textContent="Tocá de nuevo para confirmar";b.style.color="var(--warn)";setTimeout(()=>{if(b.dataset.a){delete b.dataset.a;b.textContent="Restaurar todo de fábrica";b.style.color=""}},3000);return}
  delete b.dataset.a;CFG={};saveCfg();b.textContent="Listo";b.style.color="";setTimeout(()=>b.textContent="Restaurar todo de fábrica",1500);cp=0;cfgDraw()};
 $("cCx").onclick=e=>{const b=e.target.closest("button");if(b){cc=+b.dataset.v;cp=0;cfgDraw()}};
-$("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=e.target.value.trim();if(v)x.n=v;else e.target.value=x.n}else x.t=e.target.value.trim();saveCfg()});
+$("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=clean(e.target.value);if(v)x.n=v;e.target.value=x.n}else e.target.value=x.t=clean(e.target.value);grow(e.target);saveCfg()});
+const clean=v=>v.replace(/\s+/g," ").trim();
+$("cList").addEventListener("input",e=>grow(e.target));
+/* Si al escribir una fila creció y la página ya no entra, se reparte de nuevo al terminar de editar. */
+$("cList").addEventListener("focusout",()=>setTimeout(()=>{const b=$("cList");if(!b.contains(document.activeElement)&&b.scrollHeight>b.clientHeight)cfgDraw()},300));
 $("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const i=+r.dataset.i,L=cfgList();
- if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),x=L[i],st=x.b>=120?30:15;x.b=Math.max(5,Math.min(1800,x.b+(up?st:-(x.b>120?30:15))));if(x.b<15&&!up)x.b=5;saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+y.b,0))}</b> en total`;$("cReset").style.visibility="visible";return}
+ if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),x=L[i],st=(up?x.b>=120:x.b>120)?30:15;x.b=Math.max(5,Math.min(1800,(up?Math.floor(x.b/st)+1:Math.ceil(x.b/st)-1)*st));saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+y.b,0))}</b> en total`;$("cReset").style.visibility="visible";return}
  if(e.target.closest(".x")){if(L.length<=1)return;arm(e.target.closest(".x"),"",()=>{L.splice(i,1);saveCfg();cfgDraw()})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
 window.addEventListener("pet-cfg",e=>{CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
 
 /* Auto-actualización: al volver a la app, si hay una versión nueva publicada y no hay un estudio en curso, se recarga sola. */
-async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run)location.reload()}catch(e){}}
+async function upd(){if(run||location.protocol==="file:")return;try{const t=await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text();const m=t.match(/name="pet-version" content="(\d+)"/),cur=document.querySelector('meta[name="pet-version"]').content;if(m&&m[1]!==cur&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
 
 const R0=get("petRun",null);
-if(R0&&R0.mode&&now()-R0.at<4*3600){mode=R0.mode;cx=R0.c??R0.cx;steps=mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
+if(R0&&R0.mode&&now()-R0.at<4*3600&&(R0.steps||mk(R0.mode,R0.cx)).length===R0.used.length){mode=R0.mode;cx=R0.c??R0.cx;steps=R0.steps||mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
  $("pause").innerHTML=run?PA:PL;show("run");step();timer=setInterval(tick,250);wake(true)}
 else{put("petRun",null);home()}
 }
@@ -518,22 +550,22 @@ if(firebaseConfig.apiKey){
  try{
   const {initializeApp}=await import(B+"firebase-app.js");
   const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import(B+"firebase-auth.js");
-  const {getFirestore,collection,doc,setDoc,getDoc,deleteDoc,getDocs,query,orderBy,limit}=await import(B+"firebase-firestore.js");
+  const {getFirestore,collection,doc,setDoc,getDoc,deleteDoc,getDocsFromServer,query,orderBy,limit}=await import(B+"firebase-firestore.js");
   const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),C=window.PET_C;
   const col=uid=>collection(db,"users",uid,"studies");
-  C.save=r=>{if(C.user)setDoc(doc(col(C.user.uid),String(r.t)),r).catch(()=>{})};
-  C.del=t=>{if(C.user)deleteDoc(doc(col(C.user.uid),String(t))).catch(()=>{})};
-  C.delAll=h=>{h.forEach(r=>C.del(r.t))};
+  C.save=r=>{const u=C.user?.uid;if(u)setDoc(doc(col(u),String(r.t)),r).then(()=>C.saved(u,r.t)).catch(()=>{})};
+  C.del=t=>{const u=C.user?.uid;if(u)deleteDoc(doc(col(u),String(t))).then(()=>C.deleted(u,t)).catch(()=>{})};
   /* Ajustes de pasos: documento "_cfg" sin campo t, así no aparece en el historial (que se ordena por t). */
-  C.saveCfg=c=>{if(C.user)setDoc(doc(col(C.user.uid),"_cfg"),{cfg:JSON.stringify(c)}).catch(()=>{})};
+  C.saveCfg=c=>{const u=C.user?.uid,v=JSON.stringify(c);if(u)setDoc(doc(col(u),"_cfg"),{cfg:v}).then(()=>C.cfgSaved(u,v)).catch(()=>{})};
   document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
-  document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;signOut(auth)};
+  document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;C.leaving=true;signOut(auth).catch(()=>{C.leaving=false})};
   onAuthStateChanged(auth,async u=>{
    if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
-   let hist=[];try{const q=await getDocs(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
-   let cfg=null;try{const d=await getDoc(doc(col(u.uid),"_cfg"));if(d.exists())cfg=JSON.parse(d.data().cfg)}catch(e){}
+   /* Directo del servidor: sin conexión falla (hist queda en null) en vez de devolver una lista vacía que parecería todo borrado. */
+   let hist=null;try{const q=await getDocsFromServer(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
+   let cfg=null,noCfg=false;try{const d=await getDoc(doc(col(u.uid),"_cfg"));noCfg=!d.exists();if(d.exists())cfg=JSON.parse(d.data().cfg)}catch(e){}
    window.dispatchEvent(new CustomEvent("pet-user",{detail:{uid:u.uid,name:(u.displayName||"").split(" ")[0]||"",hist}}));
-   if(cfg)window.dispatchEvent(new CustomEvent("pet-cfg",{detail:cfg}));else if(Object.keys(JSON.parse(localStorage.getItem("petCfg")||"{}")).length)C.saveCfg(JSON.parse(localStorage.getItem("petCfg")));
+   if(localStorage.getItem("petCfgD")==="true")C.saveCfg(JSON.parse(localStorage.getItem("petCfg")||"{}"));else if(cfg)window.dispatchEvent(new CustomEvent("pet-cfg",{detail:cfg}));else if(noCfg&&Object.keys(JSON.parse(localStorage.getItem("petCfg")||"{}")).length)C.saveCfg(JSON.parse(localStorage.getItem("petCfg")));
   });
  }catch(e){window.CLOUD=false;window.dispatchEvent(new CustomEvent("pet-user",{detail:null}))}
 }
