@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228132937">
+<meta name="pet-version" content="20261228133628">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -42,7 +42,7 @@
 html,body{height:100%}
 body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.seg button:focus-visible{outline-offset:-3px;border-radius:12px}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;padding:var(--top) max(20px,env(safe-area-inset-right)) var(--bot) max(20px,env(safe-area-inset-left));animation:in .25s ease;overflow:hidden}
 .scr.show{display:flex}
 .big{height:60px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;padding:0 22px}
@@ -327,11 +327,10 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <section class="scr" id="cfg">
 <div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="pet"><i data-i="pet"></i>PET</button><button data-v="tc"><i data-i="tc"></i>Tomografía</button></div></div>
 <div class="crow"><div class="csub"><div class="seg" id="cPre"><button data-v="con">Con preinforme</button><button data-v="sin">Sin preinforme</button></div><button class="link" id="cCa">Cánceres ›</button></div>
-<div class="seg" id="cCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
-<div class="ctot" id="cTot"><span id="cSum"></span><button class="link" id="cMine">Mis tiempos</button></div>
+<div class="c2"><div class="seg" id="cCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div><div class="ctot" id="cTot"><span id="cSum"></span></div></div></div>
 <div class="clist" id="cList"></div>
 <div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-<div class="crs"><button class="link" id="cReset">Restaurar este modo</button><button class="link" id="cResetAll">Restaurar todo</button></div>
+<div class="crs"><button class="link" id="cMine">Mis tiempos</button><button class="link" id="cReset">Restaurar modo</button><button class="link" id="cResetAll">Restaurar todo</button></div>
 </section>
 <style>#fox{align-items:center;gap:16px}#fox .shead{align-self:stretch}.fsee{flex:none;display:grid;grid-template-columns:44px 220px 44px;gap:10px 14px;align-items:center;justify-content:center;margin:auto 0}#fDog{width:220px;height:242px;padding:0}#fNam{grid-column:1/-1;text-align:center;font-size:18px;line-height:24px}
 #fOpt{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(380px,100%);margin-bottom:auto}
@@ -346,12 +345,12 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <div class="toast" id="toast" role="status" hidden><span id="tTxt"></span><button id="tBtn"></button></div>
 <style>
 #cfg{gap:12px}/* Los dos renglones miden igual en PET y en Tomografía: al cambiar de pestaña nada se corre. */
-.crow{flex:none;display:flex;flex-direction:column;align-items:center}.csub{width:320px;height:44px;display:flex;justify-content:center}.csub .seg{flex:1}#cPre button{font-size:16px;white-space:nowrap}#cCx{flex:none;width:200px}#cCa{min-height:44px}
-#cTab{padding-right:54px}#cTab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;padding:0 2px 9px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
+.crow{flex:none;display:flex;flex-direction:column;align-items:center}.csub{width:320px;height:44px;display:flex;justify-content:center}.csub .seg{flex:1}#cPre button{font-size:16px;white-space:nowrap}.c2{width:320px;height:44px;display:flex;align-items:center;justify-content:space-between}#cCx{flex:none;width:190px;margin-left:-4px}#cCa{min-height:44px}
+#cTab{padding-right:54px;max-width:374px;margin:0 auto}#cTab button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;padding:0 2px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
 .l2{grid-column:1/-1;display:flex;align-items:center;margin:-2px 0 -6px}.l2 .cs{flex:1}.cr .rg{flex:none;min-height:44px;min-width:44px;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--dim)}.cr .rr{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--dim);opacity:.45}.cr .rr svg{width:20px;height:20px}.cr .rr[aria-pressed=true]{color:var(--acc);opacity:1}
-.crs{display:flex;justify-content:space-between;flex:none;width:min(400px,100%);align-self:center}
-.ctot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(440px,100%);align-self:center;font-size:15px;color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
-.ctot span{grid-column:2}.ctot .link{grid-column:3;justify-self:end;min-height:44px;margin:-12px 0;padding:0;font-size:15px;white-space:nowrap}.ctot b{color:var(--ink);font-size:20px}
+/* Las acciones de abajo: se muestran solo las que hacen falta y siempre quedan centradas; el renglón mide igual. */
+.crs{display:flex;justify-content:center;gap:8px;flex:none;height:50px;width:100%}.crs .link{font-size:15px;padding:0 6px;white-space:nowrap}
+.ctot{font-size:14px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}.ctot b{color:var(--ink);font-size:20px}
 .clist{flex:1 1 0;min-height:0;overflow:hidden;width:min(620px,100%);margin:0 auto;display:flex;flex-direction:column}
 .cr{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
 .cr textarea{display:block;resize:none;overflow:hidden;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:2px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
@@ -361,7 +360,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .tm b{min-width:2.7em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
 .tm button{width:44px;height:44px;font-size:22px;color:var(--acc)}
 .cr .x{width:44px;height:44px;display:grid;place-items:center;color:var(--warn);border-radius:50%}
-@media (orientation:landscape) and (max-height:600px){.crow{flex-direction:row;justify-content:center;gap:16px;padding-right:60px}.csub{width:300px}#cCx{width:180px}.cr{padding-bottom:2px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}.ctot .link{position:absolute;top:-56px;right:0;margin:0;line-height:1}.ctot{display:block;width:auto;position:absolute;top:var(--top);right:max(20px,env(safe-area-inset-right));line-height:44px;margin-top:56px}}
+@media (orientation:landscape) and (max-height:600px){.crow{flex-direction:row;justify-content:center;gap:40px}.csub{width:300px}.cr{padding-bottom:2px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}}
 </style>
 <style>
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
@@ -896,7 +895,7 @@ function mine(){const h=H().filter(r=>r.m===cm&&(r.c||0)===cc).slice(-20);if(h.l
  const M=stepsOf(cm,cc).map(x=>{const u=h.flatMap(r=>r.st.filter(s=>s.id===x.id&&!skip(s)).map(s=>s.u));if(u.length<5)return x;const b=Math.max(5,Math.min(1800,Math.ceil(pct(u,.75)/5)*5));if(b!==x.b)ch=true;return{...x,b}});return ch?M:null}
 const sum=L=>L.reduce((a,x)=>a+x.b,0);
 $("cMine").onclick=()=>{const M=mine(),key=cm+cc;if(M)ask("¿Usar tus tiempos?",`El total pasa de ${f(sum(stepsOf(cm,cc)))} a ${f(sum(M))}.`,"Cancelar","Usar",()=>cfgUndo("Tiempos actualizados",()=>{CFG[key]=M}),true)};
-function rstVis(){$("cMine").style.visibility=mine()?"visible":"hidden";$("cReset").style.visibility=CFG[cm+cc]?"visible":"hidden";$("cResetAll").style.visibility=Object.keys(CFG).some(k=>k!=="fox")?"visible":"hidden"}
+function rstVis(){const on=(k,v)=>$(k).style.display=v?"":"none";on("cMine",mine());on("cReset",CFG[cm+cc]);on("cResetAll",Object.keys(CFG).some(k=>k!=="fox"))}
 function cfgDraw(){
  const on=(q,v)=>document.querySelectorAll(q+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v))),tc=cm==="tc";on("#cTab",tc?"tc":"pet");on("#cPre",cm);on("#cCx",cc);$("cPre").style.display=tc?"none":"";$("cCa").style.display=tc?"":"none";
  const L=stepsOf(cm,cc),box=$("cList");
