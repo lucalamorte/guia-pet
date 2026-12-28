@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228115024">
+<meta name="pet-version" content="20261228115912">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -113,17 +113,60 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <div class="pac"><div class="seg" id="sCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
 <p class="dim" id="cxTxt" style="margin:-10px 0 0;font-size:14px"></p>
 <div class="modes">
-<button class="mode" data-m="con"><b>Con preinforme</b><span id="gCon"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<button class="mode" data-m="sin"><b>Sin preinforme</b><span id="gSin"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="mode" data-m="con"><i data-i="con"></i><b>PET con preinforme</b><span id="gCon"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="mode" data-m="sin"><i data-i="sin"></i><b>PET sin preinforme</b><span id="gSin"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="mode" data-m="tc"><i data-i="tc"></i><b>Tomografía</b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 <p id="hBal" class="dim"></p>
 
 </section>
 
 <style>
+.ttl{flex:1;text-align:center;font-size:20px;font-weight:700;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding-right:54px}
+.ttl svg{width:26px;height:26px;color:var(--acc)}
+#ca{gap:12px}
+.cas{flex:1;min-height:0;width:min(620px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+.cas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;font-size:13px;font-weight:600;line-height:1.15;border-radius:14px}
+.cas button:active{background:var(--soft)}
+.cas svg{width:42px;height:42px;color:var(--acc);stroke-width:1.6}
+.cas span{min-height:2.3em}
+#reg{gap:16px;align-items:center}
+.rbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px;width:100%}
+.rbox svg.fig{height:min(100%,380px);flex:none}
+.regs{display:flex;flex-direction:column}
+.regs button{display:flex;align-items:center;gap:12px;min-height:56px;font-size:18px;font-weight:600;color:var(--dim);text-align:left;padding:0}
+.regs button::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--dim)}
+.regs button[aria-pressed=true]{color:var(--ink)}.regs button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc)}
+.sites{flex:1;align-content:center;width:min(700px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.sites button{min-height:48px;font-size:16px}
+.go{flex:none;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.go .big{width:100%}.go .big:disabled{opacity:.35}
+.go b{font-size:20px;font-variant-numeric:tabular-nums}
+.fig .out{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fig [data-r]{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.reg .fig [data-r]{cursor:pointer;pointer-events:all}
+.fig .on{fill:var(--acc);stroke:var(--acc)}.fig .todo{stroke:var(--acc)}.fig .done{fill:var(--dim);stroke:var(--dim);opacity:.45}
+#mini{height:48px}#mini svg{height:48px;display:block}#mini .out{display:none}#mini [data-r]{stroke-width:5}#mini .todo{fill:var(--acc);fill-opacity:.3}
+.txt{max-width:26ch}.foc{display:flex;align-items:center;gap:6px;color:var(--acc);font-size:16px;font-weight:600;min-height:1.4em;line-height:1.3}
+.foc svg{flex:none}
+#rare{display:flex;align-items:center;gap:8px}
+@media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#cfg .l2{margin:-8px 0}#eRst{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
+</style>
+<section class="scr" id="ca">
+<div class="shead"><button class="ic" id="caBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl">Tipo de cáncer</h2></div>
+<div class="cas" id="cas"></div>
+</section>
+<section class="scr reg" id="reg">
+<div class="shead"><button class="ic" id="rBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl" id="rTtl"></h2></div>
+<div class="seg" id="eTab" style="flex:none;gap:20px"><button data-v="0">Regiones</button><button data-v="1">Sitios frecuentes</button></div>
+<div class="regs sites" id="sites"></div>
+<div class="rbox" id="rBox"><div id="rFig" style="height:100%;display:flex;align-items:center"></div><div class="regs" id="regs"></div></div>
+<div class="go"><b id="rTot"></b><button class="big" id="rGo">Empezar</button><button class="link" id="eRst">Restaurar</button></div>
+</section>
+<style>
 #run{gap:16px;text-align:center}
 .cmd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px)}
 @media (orientation:landscape) and (max-height:560px){.ring{width:min(30vw,62vh,300px)}.cmd{flex-direction:row;gap:40px;text-align:left}.cmd .txt{align-items:flex-start}}
+.cmd .foc:empty{display:none}#rare i,#rare i svg{display:block;width:22px;height:22px}
 .txt{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:22ch}
 .cmd h2{margin:0;font-size:clamp(30px,6vmin,48px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
 .sub{font-size:clamp(16px,2.4vmin,20px);color:var(--dim)}
@@ -141,13 +184,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .foot{display:flex;justify-content:space-between;flex:none}
 </style>
 <section class="scr" id="run">
-<div class="foot"><button class="ic" id="quit" aria-label="Salir sin guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="foot"><button class="ic" id="quit" aria-label="Salir sin guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mini"></div></div>
 <div class="cmd">
-<div class="txt"><h2 id="name"></h2><div class="sub" id="sub"></div></div>
+<div class="txt"><h2 id="name"></h2><div class="sub" id="sub"></div><div class="foc" id="foc"></div></div>
 <button class="ring" id="ring" aria-label="Terminé este paso"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="47"/><circle class="fg" id="arc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span><b id="left">0:00</b><small id="lab">Tocá al terminar</small></span></button>
 </div>
 <div class="st" id="bank"></div>
-<div class="foot"><button class="ic" id="back" aria-label="Paso anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="ic" id="pause" aria-label="Pausa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div>
+<div class="foot"><button class="ic" id="back" aria-label="Paso anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="link" id="rare"><i data-i="raro"></i>Caso raro</button><button class="ic" id="pause" aria-label="Pausa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div>
 </section>
 
 <style>
@@ -218,7 +261,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 
 <section class="scr" id="stats">
 <div class="shead"><button class="ic" id="sBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="sTab"><button data-v="0" aria-pressed="true">Resumen</button><button data-v="1" aria-pressed="false">Historial</button></div></div>
-<div class="pane" id="pSum"><div class="kpi" id="kpi"></div><div class="rows" id="sRows"></div></div>
+<div class="pane" id="pSum"><div class="kpi" id="kpi"></div><div class="seg" id="sTy" style="flex:none"><button data-v="pet">PET</button><button data-v="tc">Tomografía</button></div><div class="rows" id="sRows"></div></div>
 <div class="pane" id="pHist" style="display:none"><div class="hist" id="hist"></div><div class="pager"><button class="ic" id="pPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="pNum"></span><button class="ic" id="pNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic del" id="delAll" aria-label="Borrar todo el historial"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
 </section>
 
@@ -231,16 +274,19 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 </section>
 
 <section class="scr" id="cfg">
-<div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="con" aria-pressed="true">Con preinforme</button><button data-v="sin" aria-pressed="false">Sin preinforme</button></div></div>
-<div class="seg" id="cCx" style="align-self:center;flex:none"><button data-v="0" aria-pressed="true">Simple</button><button data-v="1" aria-pressed="false">Complejo</button></div>
+<div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="con" aria-pressed="true"><i data-i="con"></i>Con preinforme</button><button data-v="sin" aria-pressed="false"><i data-i="sin"></i>Sin preinforme</button><button data-v="tc" aria-pressed="false"><i data-i="tc"></i>Tomografía</button></div></div>
+<div class="seg" id="cCx" style="align-self:center;flex:none"><button data-v="0" aria-pressed="true">Simple</button><button data-v="1" aria-pressed="false">Complejo</button><button data-v="ca" id="cCa" style="color:var(--acc)">Cánceres ›</button></div>
 <div class="ctot" id="cTot"></div>
 <div class="clist" id="cList"></div>
 <div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="ic" id="cAdd" aria-label="Agregar paso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <div class="crs"><button class="link" id="cReset">Restaurar este modo</button><button class="link" id="cResetAll">Restaurar todo</button></div>
 </section>
+<div class="menu" id="rMenu" hidden></div>
 <div class="toast" id="toast" role="status" hidden><span id="tTxt"></span><button id="tBtn"></button></div>
 <style>
 #cfg{gap:12px}
+#cTab{grid-template-columns:repeat(3,auto)}#cTab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;padding:0 2px 9px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
+.l2{grid-column:1/-1;display:flex;align-items:center;margin:-2px 0 -6px}.l2 .cs{flex:1}.cr .rg{flex:none;min-height:44px;min-width:44px;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--dim)}.cr .rr{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--dim);opacity:.45}.cr .rr svg{width:20px;height:20px}.cr .rr[aria-pressed=true]{color:var(--acc);opacity:1}
 .crs{display:flex;justify-content:space-between;flex:none;width:min(400px,100%);align-self:center}
 .ctot{text-align:center;font-size:15px;color:var(--dim);flex:none;font-variant-numeric:tabular-nums}
 .ctot b{color:var(--ink);font-size:20px}
@@ -268,12 +314,15 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .modes{gap:0;grid-template-columns:1fr!important}
 .mode{background:none;border-radius:0;padding:22px 4px;flex-direction:row;align-items:center;gap:12px;border-top:1px solid var(--line)}
 .mode:last-child{border-bottom:1px solid var(--line)}
-.mode b{flex:1;font-size:26px}
+.mode b{flex:1;font-size:21px}
+.mode i{flex:none;width:28px;height:28px;color:var(--acc)}.mode i svg{width:28px;height:28px;color:var(--acc)}
 .mode span{font-size:17px;font-variant-numeric:tabular-nums}
 .mode svg{color:var(--dim)}
 .menu{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 50px);right:max(16px,env(safe-area-inset-right));z-index:5;background:var(--soft);border-radius:16px;padding:6px;display:flex;flex-direction:column;min-width:250px;box-shadow:0 12px 40px #0006}
+#rMenu{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);min-width:220px}#rMenu button[aria-pressed=true]{color:var(--acc)}
 .menu[hidden],.toast[hidden]{display:none}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:min(400px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:16px;padding:4px 6px 4px 18px;font-size:16px;box-shadow:0 12px 40px #0006}
+#tTxt{padding:8px 0;line-height:1.25}
 .toast button{min-height:44px;padding:0 12px;font-weight:600;color:var(--acc)}.toast button.neg{color:var(--warn)}
 .menu button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;text-align:left;font-size:16px;border-radius:10px}
 .menu button svg{color:var(--dim);flex:none}
@@ -284,7 +333,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .he .x{background:none}
 #nm input{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0}
 #nm input:focus{outline:none;border-bottom-color:var(--acc)}
-@media (orientation:landscape) and (max-height:600px){#pSum .rows{gap:2px;font-size:12px}#pSum .row{min-height:16px}.mode{padding:14px 4px}.mode b{font-size:22px}}
+@media (orientation:landscape) and (max-height:600px){#pSum .rows{gap:2px;font-size:12px}#pSum .row{min-height:16px}.mode{padding:9px 4px}.mode b{font-size:20px}}
 </style>
 <script>
 {
@@ -309,9 +358,73 @@ const NAME2ID=Object.fromEntries(DEF.map(x=>[x.n,x.id]));
 let CFG={};
 /* 4 modos independientes: con/sin preinforme × paciente simple/complejo (claves con0, con1, sin0, sin1). De fábrica, complejo = simple × 5/3. */
 const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
-const defMode=(m,c)=>DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
+const defMode=(m,c)=>m==="tc"?DEFT.map(x=>({...x,b:scale(x.b,c)})):DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
 const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
 function saveCfg(){hush();put("petCfg",CFG);if(get("petOwner",""))put("petCfgD",true);C.saveCfg(CFG)}
+/* Íconos: grilla de 24, trazo de 2, un solo color. */
+const IC={
+con:'<path d="M6 3h8l4 4v14H6zM9 11h6M9 15h6"/>',sin:'<path d="M6 3h8l4 4v14H6z"/>',tc:'<circle cx="12" cy="10" r="7.500"/><circle cx="12" cy="10" r="3"/><path d="M4 21h16"/>',
+raro:'<circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l5 5M8.500 8.800a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M10.500 14.400v.01"/>',foco:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500"/>',
+cyc:'<path d="M9 21v-4H7a2 2 0 0 1-2-2v-2.500H3.500L5.500 9A7 7 0 0 1 19 9.500c0 3-2 4.500-2 7V21"/>',
+tiroides:'<path d="M12 10.500c-.8-4-3-6-5.500-5C3.500 7 3.500 13 5.500 16.500c1.500 2.500 4 2 5-1 .3-1 .7-1.500 1.500-1.500s1.200.5 1.500 1.500c1 3 3.500 3.500 5 1 2-3.500 2-9.500-1-11-2.500-1-4.700 1-5.500 5z"/>',
+pulmon:'<path d="M12 3v7l-3 2.500M12 10l3 2.500M9 6C6 7 3 12 3 17c0 3 1 4 3 3.500 2-.5 3-1.500 3-3.500zM15 6c3 1 6 6 6 11 0 3-1 4-3 3.500-2-.5-3-1.500-3-3.500z"/>',
+mama:'<path d="M7.500 21l7.300-11.500a3.700 3.700 0 1 0-5.600 0L16.500 21"/>',
+esofago:'<path d="M9 3v8c0 3.500 1.500 4 1.500 7v3M14 3v8c0 3.500 1.500 4 1.500 7v3M9 7h5"/>',
+estomago:'<path d="M8 3v4c0 3-4 3.500-4 8.500C4 19 6.500 21 9.500 21c6 0 10.500-4.500 10.500-10.500C20 7.500 18.500 6 16 6c-2 0-3.500.5-3.500-3"/>',
+higado:'<path d="M3 9.500C3 6.500 5.500 5 9.500 5H19c2 0 2.500 2 1.500 4-2 4-6 4.500-8.500 7.500-2 2.500-5 3.500-7 1.500S3 13 3 9.500zM13 5v8"/>',
+pancreas:'<path d="M3 15c-1-4 1.500-6 4.500-5 3 .8 4.500-1.500 7.500-2.500 3-1.200 6-.5 6 1.500s-2.500 2.500-5 3.500-4 2-5.500 4.500c-2 3-6.500 2.500-7.500-2z"/>',
+rinon:'<path d="M14.500 3C18 3 20 7 20 12s-2 9-5.500 9c-3 0-4-2.200-3.200-4.500.7-2-.8-2.500-.8-4.500s1.500-2.500.8-4.500C10.500 5.200 11.500 3 14.500 3zM10.500 12H8c-2 0-3 1.500-3 3.500V21"/>',
+colon:'<path d="M5 20V8.500A3.500 3.500 0 0 1 8.500 5h7A3.500 3.500 0 0 1 19 8.500V15c0 2.500-1.500 3-3.500 3S12 19 12 21.500M3 12h4M3 16h4M10 3v4M14 3v4M17 11h4"/>',
+vejiga:'<path d="M5 3v3c0 2.500 1 3.500 2 5M19 3v3c0 2.500-1 3.500-2 5M12 9.500c5 0 7.500 1.500 7.500 4.500S16 19 12 19s-7.500-2-7.500-5S7 9.500 12 9.500zM12 19v3"/>',
+prostata:'<path d="M5 3c0 5 3 7 7 7s7-2 7-7M12 11c4 0 6.500 1.800 6.500 4.300S15 20 12 18c-3 2-6.500-.2-6.500-2.700S8 11 12 11zM12 18v4"/>',
+testiculo:'<ellipse cx="11" cy="15" rx="5" ry="6"/><path d="M11 9V3M17.500 10c2 2 2 7-.5 9.500"/>',
+utero:'<path d="M8 6h8l-2 9.500V21h-4v-5.500zM8 6C5.500 4 3.500 4.500 3.500 8M16 6c2.500-2 4.500-1.500 4.500 2"/><circle cx="3.500" cy="10.500" r="1.500"/><circle cx="20.500" cy="10.500" r="1.500"/>',
+cervix:'<path d="M8 4h8l-2 9h-4zM8 4C5.500 2.500 3.500 3 3.500 6M16 4c2.500-1.500 4.500-1 4.500 2"/><path d="M9 15h6v6H9z" fill="currentColor"/>',
+ovario:'<ellipse cx="12" cy="12" rx="9" ry="7"/><circle cx="8.500" cy="11" r="2"/><circle cx="14.500" cy="14" r="1.500"/><circle cx="15" cy="9.500" r=".8"/>',
+melanoma:'<path d="M8 5c3-2 6 0 8 1s4 4 3 7 1 4-2 6-5 0-8 1-5-2-5-5-1-3 0-6 2-3 4-4z" fill="currentColor" fill-opacity=".25"/><path d="M10 10v.01M14 9v.01M13 14v.01M9 15v.01"/>',
+linfoma:'<ellipse cx="12" cy="12" rx="5" ry="6.500"/><path d="M2.500 6L7.500 9M2.500 18l5-3M16.500 9l5-3M16.500 15l5 3M12 10v4"/>',
+otro:'<path d="M5 12v.01M12 12v.01M19 12v.01" stroke-width="4"/>'};
+const ico=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+document.querySelectorAll("i[data-i]").forEach(e=>e.innerHTML=ico(e.dataset.i));
+/* Tomografía. Regiones: C macizo craneofacial, N cuello, T tórax, A abdomen, P pelvis. Tiempos en segundos para un paciente simple. */
+const RN={C:"Craneofacial",N:"Cuello",T:"Tórax",A:"Abdomen",P:"Pelvis"};
+const DEFT=[
+{id:"t0",n:"Leé la historia y la biopsia",t:"Primario, tratamientos, pregunta clínica",b:45,raro:1},
+{id:"t1",n:"Abrí los estudios anteriores",t:"El último y el primero",b:30},
+{id:"t2",n:"Chequeá la técnica",t:"Contraste, fase, regiones",b:15},
+{id:"c1",r:"C",n:"Mirá nariz, senos y órbitas",t:"Lecho del tumor primero",b:45},
+{id:"c2",r:"C",n:"Mirá boca, cavum y cráneo",t:"Glándulas salivales, mandíbula, base",b:45},
+{id:"n1",r:"N",n:"Mirá faringe, laringe y tiroides",t:"Lecho del tumor, vía aérea",b:45},
+{id:"n2",r:"N",n:"Recorré los ganglios del cuello",t:"Nivel por nivel, supraclaviculares, vasos, columna",b:30},
+{id:"x1",r:"T",n:"Mirá los pulmones",t:"De los vértices a las bases",b:60},
+{id:"x2",r:"T",n:"Mirá mediastino e hilios",t:"Ganglios, corazón, tromboembolismo",b:30},
+{id:"x3",r:"T",n:"Mirá pleura, pared y hueso",t:"Axilas, mamaria interna, columna, costillas",b:30},
+{id:"a1",r:"A",n:"Mirá el hígado",t:"También en fase arterial",b:45},
+{id:"a2",r:"A",n:"Mirá páncreas, bazo y riñones",t:"Vía biliar, suprarrenales",b:45},
+{id:"a3",r:"A",n:"Mirá retroperitoneo y peritoneo",t:"Ganglios, epiplón, mesenterio",b:45},
+{id:"a4",r:"A",n:"Mirá intestino, vasos y pared",t:"Estómago, colon entero, músculo, columna",b:45},
+{id:"p1",r:"P",n:"Mirá los órganos de la pelvis",t:"Vejiga, recto, próstata o útero y ovarios",b:45},
+{id:"p2",r:"P",n:"Mirá ganglios y hueso pelviano",t:"Ilíacos, inguinales, fondo de saco, sacro",b:30},
+{id:"t3",n:"Compará con el anterior",t:"¿Qué es nuevo? ¿Qué creció?",b:60},
+{id:"t4",n:"Escribí la conclusión",t:"Primera línea: responder la pregunta",b:60},
+{id:"t5",n:"Controlá y firmá",t:"Lateralidad, coherencia, hallazgo crítico avisado",b:15}];
+/* Sitios donde suele haber metástasis: en qué paso se avisa y con qué palabra. */
+const SITE={pul:{x1:"pulmón"},hig:{a1:"hígado"},hue:{x3:"hueso",a4:"hueso",p2:"hueso"},sup:{a2:"suprarrenales"},per:{a3:"peritoneo",p2:"peritoneo"},ple:{x3:"pleura"},rin:{a2:"riñón"},pan:{a2:"páncreas"},baz:{a2:"bazo"},ova:{p1:"ovarios"},vag:{p1:"vagina"},int:{a4:"tubo digestivo"},mus:{x3:"piel y músculo",a4:"piel y músculo",p2:"piel y músculo"},
+gcu:{n2:"ganglios"},gto:{x2:"ganglios"},gax:{x3:"ganglios axilares"},gre:{a3:"ganglios"},gpe:{p2:"ganglios"},cer:{t4:"cerebro"}};
+/* Tipo de cáncer: nombre, regiones y sitios. Fuentes en IDENTIDAD.md. Orden de la cabeza a los pies. */
+const CA={cyc:["Cabeza y cuello","CNTA","pul hue hig gcu"],tiroides:["Tiroides","NTAP","hue hig pul gcu"],pulmon:["Pulmón","TAP","sup hue cer hig pul gto"],mama:["Mama","TAP","hue cer hig pul gax"],
+esofago:["Esófago","NTA","hig pul ple rin gcu"],estomago:["Estómago","TAP","hig pul per"],higado:["Hígado","TAP","pul per hue sup gre"],pancreas:["Páncreas","TAP","hig pul per"],
+rinon:["Riñón","TAP","sup hue cer hig pul"],colon:["Colon y recto","TAP","hig pul per"],vejiga:["Vejiga","TAP","hue hig pul gpe"],prostata:["Próstata","TAP","hue sup hig pul gpe"],
+testiculo:["Testículo","TAP","gre pul hig hue cer"],utero:["Útero","TAP","hue hig pul per vag"],cervix:["Cuello de útero","TAP","hue pul cer hig gre"],ovario:["Ovario","TAP","hig pul per"],
+melanoma:["Melanoma","CNTAP","hue cer hig pul mus"],linfoma:["Linfoma","NTAP","gcu gto gax gre gpe baz hig int"],otro:["Otro","",""]};
+const SN={pul:"Pulmón",hig:"Hígado",hue:"Hueso",cer:"Cerebro",sup:"Suprarrenales",per:"Peritoneo",ple:"Pleura",rin:"Riñón",pan:"Páncreas",baz:"Bazo",int:"Tubo digestivo",ova:"Ovarios",vag:"Vagina",mus:"Piel y músculo",gcu:"Ganglios del cuello",gto:"Ganglios del tórax",gax:"Ganglios axilares",gre:"Ganglios del abdomen",gpe:"Ganglios de la pelvis"};
+/* Lo que ella cambió en Ajustes (CFG.ca) o lo de fábrica: [regiones, sitios]. */
+const caOf=k=>CFG.ca?.[k]||[CA[k][1],CA[k][2]];
+function focus(ca,id){const w=(CA[ca]?caOf(ca)[1]:"").split(" ").map(k=>SITE[k]?.[id]).filter(Boolean);return w.join(", ")}
+/* Figura del cuerpo: una sola para todas las combinaciones. st(r) devuelve la clase de cada zona. */
+function fig(st){const z=(r,d)=>`<path data-r="${r}" class="${st(r)}" d="${d}"/>`;
+ return`<svg class="fig" viewBox="0 0 100 200" aria-hidden="true"><path class="out" d="M21 60C13 78 12 98 10 122M79 60C87 78 88 98 90 122M35 172L34 197M65 172L66 197"/>${z("C","M50 3C61 3 66 11 66 20S59 39 50 39 34 29 34 20 39 3 50 3z")}${z("N","M43 42H57V53H43z")}${z("T","M42 56H58C68 57 74 60 75 68L71 98H29L25 68C26 60 32 57 42 56z")}${z("A","M29.500 101H70.500L69 133H31z")}${z("P","M31 136H69L73 156C73 163 66 169 58 169H42C34 169 27 163 27 156z")}</svg>`}
+const groups=st=>{const o=[];let mid=false;st.forEach(x=>{if(x.r)mid=true;const k=x.r||(mid?"z":"a");let g=o.find(y=>y.k===k);if(!g)o.push(g={k,n:RN[k]||(k==="a"?"Inicio":"Cierre"),d:0,u:0});g.d+=x.d;g.u+=x.u});return o};
 const OK=["Bien ahí.","Uno menos.","Vas re bien.","Sos una genia.","Seguí así.","Estoy orgulloso de vos.","Qué crack.","Te admiro mucho.","Impecable.","Así se hace.","Te quiero.","Bien, {n}."];
 const LATE=["Tranqui, el próximo sale.","No pasa nada, seguí.","Hecho es mejor que perfecto.","Respirá y seguimos.","Tomá agua y dale.","Vas bien igual.","Ya falta menos."];
 const CX=[1,5/3],CXN=["Simple","Complejo"];
@@ -360,9 +473,9 @@ window.addEventListener("pet-user",e=>{const u=e.detail;C.user=u;C.ready=true;
  if(!u&&C.leaving)leave();C.leaving=false;
  if(u){const o=get("petOwner","");if(o&&o!==u.uid)leave();
   put("petOwner",u.uid);put("petName",u.name);restore(u.uid);if(u.hist)merge(u.hist)}
- const at=document.querySelector(".scr.show")?.id;if(at==="stats")stats();else if(!["run","end","det","cfg","inst"].includes(at))home()});
+ const at=document.querySelector(".scr.show")?.id;if(at==="stats")stats();else if(!["run","end","det","cfg","inst","ca","reg"].includes(at))home()});
 window.addEventListener("pet-err",e=>{$("gErr").textContent=e.detail});
-let lastTap=0,cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
+let ca="",regs="",lastTap=0,cx=get("petCx",0),mode,steps=[],k=0,used=[],run=false,t0=0,timer=null,lock=null,buzzed=-1,cur=null;
 function gl(m){const t=stepsOf(m,cx).reduce((a,x)=>a+x.b,0);return t%60?f(t):t/60}
 const el=()=>used[k]+(run?now()-t0:0);
 /* Paso salteado: menos de 5 segundos o menos del 10% de su tiempo. */
@@ -393,14 +506,44 @@ let awake=false;const vid=document.createElement("video");vid.muted=true;vid.loo
 async function grab(){if(!awake)return;try{if(navigator.wakeLock&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}try{await vid.play()}catch(e){}}
 function wake(on){awake=on;if(on)grab();else{try{lock&&lock.release()}catch(e){}lock=null;vid.pause()}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")grab()});
-function mk(m,c){return stepsOf(m,c).map(x=>({...x,d:x.b}))}
+function mk(m,c,rg=regs){return stepsOf(m,c).filter(x=>m!=="tc"||!x.r||rg.includes(x.r)).map(x=>({...x,d:x.b}))}
 /* Estado en curso guardado: si se cierra o recarga la página, el estudio sigue donde estaba. */
-function save(){put("petRun",{mode,cx,steps,k,used,run,t0,at:now()})}
+function save(){put("petRun",{mode,cx,ca,regs,steps,k,used,run,t0,at:now()})}
 function begin(m){mode=m;steps=mk(m,cx);k=0;used=steps.map(()=>0);run=true;t0=now();lastTap=Date.now();buzzed=-1;save();$("pause").innerHTML=PA;show("run");step();clearInterval(timer);timer=setInterval(tick,250);wake(true)}
 function step(){
  const x=steps[k];$("name").textContent=x.n;$("sub").textContent=x.t;
- $("back").style.visibility=k?"visible":"hidden";tick();
+ $("back").style.visibility=k?"visible":"hidden";
+ const tc=mode==="tc",w=tc?focus(ca,x.id):"";$("foc").innerHTML=w?ico("foco",18)+esc(w.startsWith("cerebro")?"Cerebro: ¿tiene control?":"Frecuente: "+w):"";
+ const seen=steps.slice(0,k).map(y=>y.r);$("mini").innerHTML=tc?fig(r=>r===x.r?"on":!regs.includes(r)?"":seen.includes(r)&&!steps.slice(k).some(y=>y.r===r)?"done":"todo"):"";
+ $("rare").style.visibility=tc&&k===Math.max(0,steps.findIndex(y=>y.raro))?"visible":"hidden";tick();
 }
+/* Tomografía: tipo de cáncer, regiones ya elegidas y a leer. En "Caso raro" la misma pantalla cambia las regiones sin cortar el estudio. */
+/* edit: la misma pantalla, abierta desde Ajustes, cambia lo que viene elegido para cada cáncer. */
+let pick="",rareOn=false,edit=false,eca="",etab=0;
+$("cas").innerHTML=Object.entries(CA).map(([k,v])=>`<button data-c="${k}">${ico(k)}<span>${v[0]}</span></button>`).join("");
+$("cas").onclick=e=>{const b=e.target.closest("button");if(b){if(edit){eca=b.dataset.c;etab=0}else ca=b.dataset.c;pick=caOf(b.dataset.c)[0];rareOn=false;regDraw();show("reg")}};
+function regDraw(){
+ const c=edit?eca:ca;$("rTtl").innerHTML=ico(rareOn?"raro":c)+(rareOn?"Caso raro":CA[c][0]);
+ $("eTab").style.display=edit?"":"none";document.querySelectorAll("#eTab button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===etab));
+ $("rBox").style.display=edit&&etab?"none":"";$("sites").style.display=edit&&etab?"":"none";$("rGo").style.display=$("rTot").style.display=edit?"none":"";$("eRst").style.display=edit?"":"none";$("eRst").style.visibility=CFG.ca?.[c]?"visible":"hidden";
+ if(edit){const on=caOf(c)[1].split(" ");$("sites").innerHTML=Object.keys(SN).map(k=>`<button data-s="${k}" aria-pressed="${on.includes(k)}">${SN[k]}</button>`).join("")}$("rFig").innerHTML=fig(r=>pick.includes(r)?"on":"");
+ $("regs").innerHTML=Object.keys(RN).map(r=>`<button data-r="${r}" aria-pressed="${pick.includes(r)}">${RN[r]}</button>`).join("");
+ if(edit)return;$("rTot").textContent=f((rareOn?rebuild(pick).steps:mk("tc",cx,pick)).reduce((a,x)=>a+x.d,0));$("rGo").textContent=rareOn?"Seguir":"Empezar";$("rGo").disabled=!pick}
+$("reg").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=b.dataset.r;pick=Object.keys(RN).filter(x=>x===r?!pick.includes(x):pick.includes(x)).join("");if(edit)caSet(pick,caOf(eca)[1]);regDraw()});
+function caSet(r,w){const same=r===CA[eca][1]&&w.split(" ").sort().join()===CA[eca][2].split(" ").sort().join();
+ const m={...CFG.ca};if(same)delete m[eca];else m[eca]=[r,w];if(Object.keys(m).length)CFG.ca=m;else delete CFG.ca;saveCfg()}
+$("sites").onclick=e=>{const b=e.target.closest("button");if(!b)return;const on=caOf(eca)[1].split(" "),s=b.dataset.s;caSet(pick,Object.keys(SN).filter(k=>k===s?!on.includes(k):on.includes(k)).join(" "));regDraw()};
+$("eTab").onclick=e=>{const b=e.target.closest("button");if(b){etab=+b.dataset.v;regDraw()}};
+$("eRst").onclick=()=>{const old=JSON.stringify(CFG),go=()=>{pick=caOf(eca)[0];regDraw()};caSet(CA[eca][1],CA[eca][2]);go();toast(CA[eca][0]+" restaurado","Deshacer",()=>{CFG=JSON.parse(old);saveCfg();go()})};
+/* Arma los pasos con las regiones nuevas y conserva lo ya leído con su tiempo. */
+function rebuild(rg){const old=new Map(steps.map((x,i)=>[x.id,i])),want=new Set(mk("tc",cx,rg).map(x=>x.id)),keep=i=>i<=k||used[i]>0;
+ const all=[...stepsOf("tc",cx).map(x=>old.has(x.id)?steps[old.get(x.id)]:{...x,d:x.b})];steps.forEach((x,i)=>{if(keep(i)&&!all.some(y=>y.id===x.id))all.splice(Math.min(i,all.length),0,x)});
+ const st=all.filter(x=>want.has(x.id)||(old.has(x.id)&&keep(old.get(x.id))));
+ return{steps:st,used:st.map(x=>old.has(x.id)?used[old.get(x.id)]:0),k:st.findIndex(x=>x.id===steps[k].id)}}
+$("rare").onclick=()=>{bank();edit=false;pick=regs;rareOn=true;regDraw();show("reg")};
+$("rBack").onclick=()=>{if(rareOn){show("run");step()}else show("ca")};$("caBack").onclick=()=>edit?cfgBack():home();
+$("rGo").onclick=()=>{if(!pick)return;if(!rareOn){regs=pick;begin("tc");return}
+ bank();const n=rebuild(pick);regs=pick;steps=n.steps;used=n.used;k=n.k;save();show("run");step()};
 /* Tiempo a favor: lo que sobra de cada paso compensa los siguientes. */
 function tick(){
  const d=steps[k].d,r=d-el(),over=r<0;
@@ -426,8 +569,8 @@ function msg(r){const x=state(r);
 function finish(){
  bank();run=false;clearInterval(timer);wake(false);
  put("petRun",null);
- const st=steps.map((s,i)=>({id:s.id,n:s.n,d:s.d,u:Math.round(used[i]*10)/10}));
- const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st};
+ const st=steps.map((s,i)=>({id:s.id,n:s.n,d:s.d,u:Math.round(used[i]*10)/10,...(s.r&&{r:s.r})}));
+ const r={t:Date.now(),m:mode,c:cx,tot:Math.round(used.reduce((a,b)=>a+b,0)),goal:st.reduce((a,s)=>a+s.d,0),st,...(mode==="tc"&&{ca,rg:regs})};
  const h=H();h.push(r);put("petHist",h.slice(-2000));saveRec(r);
  $("eTot").textContent=f(r.tot);$("eSc").textContent=score(r);$("eMsg").innerHTML=msg(r);
  const x=state(r),pool=x==="ok"?OK:LATE;let ix,last=get("petNote",-1);do{ix=Math.floor(Math.random()*pool.length)}while(pool.length>1&&ix===last);put("petNote",ix);
@@ -435,44 +578,58 @@ function finish(){
  const t=today();
  show("end");
 }
+let sty="pet";$("sTy").onclick=e=>{const b=e.target.closest("button");if(b){sty=b.dataset.v;stats()}};
 function stats(){
  const h=H(),l=h.slice(-20),t=today();
- if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("hist").innerHTML="";setTab(0);show("stats");return}
+ if(!h.length){$("kpi").innerHTML="";$("sRows").innerHTML="";$("sTy").style.display="none";$("hist").innerHTML="";setTab(0);show("stats");return}
  $("kpi").innerHTML=[[t.length,"estudios hoy"],[`<span class="${bal(t)>=0?"pos":"neg"}">${sg(bal(t))}</span>`,"a favor hoy"],[Math.round(avg(l.map(score))),"puntaje promedio"],[Math.round(100*l.filter(r=>r.tot<=r.goal).length/l.length)+"%","dentro del objetivo"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("");
- const sn={},nm={};l.forEach(r=>r.st.forEach(s=>{const k=s.id||NAME2ID[s.n]||s.n;(sn[k]=sn[k]||[]).push(s.u/s.d);nm[k]=s.n}));
+ const T=x=>x.m==="tc"?"tc":"pet",kinds=[...new Set(l.map(T))];if(!kinds.includes(sty))sty=kinds[0];
+ $("sTy").style.display=kinds.length>1?"":"none";document.querySelectorAll("#sTy button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sty));
+ const sn={},nm={};l.filter(r=>T(r)===sty).map(r=>sty==="tc"?{st:groups(r.st).map(g=>({...g,id:g.k}))}:r).forEach(r=>r.st.forEach(s=>{const k=s.id||NAME2ID[s.n]||s.n;(sn[k]=sn[k]||[]).push(s.u/s.d);nm[k]=s.n}));
  const ALL=[...stepsOf("con",0),...stepsOf("con",1),...stepsOf("sin",0),...stepsOf("sin",1)];ALL.forEach(x=>nm[x.id]=x.n);
  const order=[...new Set(ALL.map(x=>x.id).concat(Object.keys(sn)))];
- const sr=order.filter(k=>sn[k]).map(k=>({n:nm[k],r:avg(sn[k]),q:sn[k].filter(v=>v<.1).length/sn[k].length}));
+ const sr=order.filter(k=>sn[k]).sort((a,b)=>sty==="tc"?"aCNTAPz".indexOf(a)-"aCNTAPz".indexOf(b):0).map(k=>({n:nm[k],r:avg(sn[k]),q:sn[k].filter(v=>v<.1).length/sn[k].length}));
 
  const mr=Math.max(1.5,...sr.map(s=>s.r));
  $("sRows").innerHTML=sr.map(s=>`<div class="row${s.r>1?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.r/mr*100}%"></i><u style="left:${100/mr}%"></u></div><span>${Math.round(s.r*100)}%</span></div>`).join("");
  show("stats");drawHist();
 }
 /* Historial paginado: entran tantas filas como permite la pantalla, sin scroll. */
+const kind=r=>r.m==="tc"?"TC "+(CA[r.ca]?.[0]||""):(r.m==="sin"?"Sin":"Con")+" preinforme";
 let hp=0,tab=0;
 function setTab(v){tab=v;document.querySelectorAll("#sTab button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v));$("pSum").style.display=v?"none":"";$("pHist").style.display=v?"":"none";drawHist()}
 function drawHist(){
  if(!tab)return;const h=H().slice().reverse(),box=$("hist");
  const per=Math.max(1,Math.floor((box.clientHeight+6)/62));const pages=Math.max(1,Math.ceil(h.length/per));hp=Math.min(hp,pages-1);
- box.innerHTML=h.slice(hp*per,hp*per+per).map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${r.m==="sin"?"Sin":"Con"} preinforme</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x" aria-label="Borrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join("");
+ box.innerHTML=h.slice(hp*per,hp*per+per).map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${kind(r)}</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${score(r)}</b><small class="${r.tot>r.goal?"neg":""}">${f(r.tot)}</small></div><button class="x" aria-label="Borrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join("");
  $("pNum").textContent=h.length?`${hp+1}/${pages}`:"";$("pPrev").style.visibility=hp>0?"visible":"hidden";$("pNext").style.visibility=hp<pages-1?"visible":"hidden";$("delAll").style.display=h.length?"":"none";
 }
 function detail(t){
  cur=H().find(r=>r.t===t);if(!cur)return;
  $("dTot").textContent=f(cur.tot);$("dSc").textContent=score(cur);
- $("dMeta").textContent=`${dateTxt(cur.t)} · ${cur.m==="sin"?"Sin":"Con"} preinforme · Paciente ${CXN[cur.c||0].toLowerCase()}`;
- $("dMsg").innerHTML=msg(cur);$("dRows").innerHTML=rowsHtml(cur.st);
+ $("dMeta").textContent=`${dateTxt(cur.t)} · ${kind(cur)} · Paciente ${CXN[cur.c||0].toLowerCase()}`;
+ $("dMsg").innerHTML=msg(cur);$("dRows").innerHTML=rowsHtml(cur.m==="tc"?groups(cur.st):cur.st);
  show("det");
 }
 /* Aviso con una acción: deshacer un borrado o confirmar uno grande. Se va solo o al cambiar de pantalla. */
 let tT=null;
 function toast(txt,btn,fn,red){clearTimeout(tT);$("tTxt").textContent=txt;const b=$("tBtn");b.textContent=btn;b.className=red?"neg":"";b.onclick=()=>{hush();fn()};$("toast").hidden=false;tT=setTimeout(hush,6000)}
-function hush(){clearTimeout(tT);$("toast").hidden=true}
+function hush(){clearTimeout(tT);$("rMenu").hidden=true;$("toast").hidden=true}
 function delStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
  put("petHist",h.filter(x=>x.t!==t));delRecs([t]);stats();
  toast("Estudio borrado","Deshacer",()=>{const d=ids("petDel");d.delete(t);putIds("petDel",d);put("petHist",[...H().filter(x=>x.t!==t),r].sort((a,b)=>a.t-b.t));saveRec(r);stats()})}
+/* Si el paso que tenía "Caso raro" se va, el botón pasa al paso común más cercano y se avisa. */
+function rareTo(M,i){const y=M.slice(i).find(z=>!z.r)||M.find(z=>!z.r);if(y){y.raro=1;return`"Caso raro" pasó a: ${y.n}`}}
+/* Región de un paso: decide en qué estudios aparece y lo ubica con los de esa región. */
+let rIx=-1,rGoTo="";
+function rOpen(i){rIx=i;const r=stepsOf(cm,cc)[i].r||"";$("rMenu").innerHTML=[["","Siempre"],...Object.entries(RN)].map(([k,n])=>`<button data-r="${k}" aria-pressed="${k===r}">${n}</button>`).join("");$("rMenu").hidden=false}
+document.addEventListener("click",e=>{const m=$("rMenu");if(m.hidden)return;const b=e.target.closest("#rMenu button");e.stopPropagation();e.preventDefault();m.hidden=true;if(!b)return;
+ const r=b.dataset.r,i=rIx;if((stepsOf(cm,cc)[i].r||"")===r)return;
+ cfgUndo(r?"Pasó a "+RN[r]:"Aparece siempre",()=>{const M=cfgList(),[x]=M.splice(i,1),was=x.raro;delete x.raro;if(r)x.r=r;else delete x.r;
+  const ord="CNTAP",last=M.reduce((a,z,j)=>z.r&&(!r||ord.indexOf(z.r)<=ord.indexOf(r))?j:a,-1),first=M.findIndex(z=>z.r);
+  const at=last>=0?last+1:first>=0?first:Math.min(i,M.length);M.splice(at,0,x);cp=99;const say=was?rareTo(M,0):"";rGoTo=x.id;return say||undefined})},true);
 /* Cambia los pasos y ofrece volver a como estaban. */
-function cfgUndo(txt,fn){const old=JSON.stringify(CFG);fn();saveCfg();cfgDraw();toast(txt,"Deshacer",()=>{CFG=JSON.parse(old);saveCfg();cfgDraw()})}
+function cfgUndo(txt,fn){const old=JSON.stringify(CFG);const say=fn();saveCfg();cfgDraw();toast(typeof say==="string"?say:txt,"Deshacer",()=>{CFG=JSON.parse(old);saveCfg();cfgDraw()})}
 $("delOne").onclick=()=>delStudy(cur.t);
 $("delAll").onclick=()=>{const n=H().length;toast(n>1?`¿Borrar los ${n} estudios?`:"¿Borrar el estudio?","Borrar",()=>{delRecs(H().map(r=>r.t));put("petHist",[]);stats()},true)};
 /* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar se puede deshacer. */
@@ -491,7 +648,7 @@ $("instBtn").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice
 $("guest").onclick=()=>{$("iNm").value=get("petName","");show("nm");setTimeout(()=>$("iNm").focus(),50)};
 $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value.trim();if(v){put("petName",v);put("petGuest",true);home()}});
 $("gLater").onclick=()=>{menu(false);$("gErr").textContent="";show("hi")};
-document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>b.dataset.m==="tc"?(edit=false,show("ca")):begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
 $("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=()=>toast("¿Salir sin guardar?","Salir",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()},true);$("back").onclick=back;$("pause").onclick=pause;
 $("again").onclick=()=>{if(Date.now()-lastTap>700)home()};$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
@@ -502,20 +659,21 @@ document.addEventListener("keydown",e=>{if(!$("run").classList.contains("show"))
  if(e.code==="Space"||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();go()}else if(e.key==="ArrowLeft")back()});
 /* Pantalla de ajustes: editar título, detalle y tiempo de cada paso; agregar y borrar pasos; volver a los de fábrica. Sin scroll: paginado. */
 let cm="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function cfgBack(){edit=false;show("cfg");cfgDraw()}
 function cfgOpen(){menu(false);cp=0;cc=cx;cfgDraw();show("cfg");cfgDraw()}
 function cfgList(){const k=cm+cc;if(!CFG[k])CFG[k]=defMode(cm,cc);return CFG[k]}
 function grow(a){a.style.height="auto";a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+"px"}
 function rstVis(){$("cReset").style.visibility=CFG[cm+cc]?"visible":"hidden";$("cResetAll").style.visibility=Object.keys(CFG).length?"visible":"hidden"}
 function cfgDraw(){
- document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));document.querySelectorAll("#cCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cc));
+ document.querySelectorAll("#cTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cm));document.querySelectorAll("#cCx button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===cc));$("cCa").style.display=cm==="tc"?"":"none";$("cCx").style.gridTemplateColumns=cm==="tc"?"repeat(3,auto)":"";
  const L=stepsOf(cm,cc),box=$("cList");
  const land=matchMedia("(orientation:landscape) and (max-height:600px)").matches;
  $("cTot").innerHTML=`<b>${f(L.reduce((a,x)=>a+x.b,0))}</b> en total`;
- box.innerHTML=L.map((x,i)=>`<div class="cr" data-i="${i}"><textarea class="cn" rows="1" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done">${esc(x.n)}</textarea><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button><textarea class="cs" rows="1" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done">${esc(x.t)}</textarea></div>`).join("");
+ box.innerHTML=L.map((x,i)=>`<div class="cr${cm==="tc"?" com":""}" data-i="${i}"><textarea class="cn" rows="1" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done">${esc(x.n)}</textarea><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button>${cm==="tc"?`<div class="l2">`:""}<textarea class="cs" rows="1" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done">${esc(x.t)}</textarea>${cm==="tc"?`<button class="rg" aria-haspopup="true" aria-label="Región: ${RN[x.r]||"siempre"}">${RN[x.r]||"Siempre"} ▾</button>${x.r?"":`<button class="rr" aria-label="Botón Caso raro en este paso" title="Botón Caso raro" aria-pressed="${!!x.raro}">${ico("raro")}</button>`}</div>`:""}</div>`).join("");
  /* Cada texto se ve entero, así que las filas tienen alto variable: se miden y se reparten en páginas. */
  const rows=[...box.children],w=land?2:1,pg=[];rows.forEach(r=>r.querySelectorAll("textarea").forEach(grow));
  let y=0,n=0;for(let i=0;i<rows.length;i+=w){const g=rows.slice(i,i+w),q=Math.max(...g.map(r=>r.offsetHeight));if(y&&y+q>box.clientHeight){n++;y=0}y+=q;g.forEach(()=>pg.push(n))}
- const pages=n+1;cp=Math.min(cp,n);rows.forEach((r,i)=>{if(pg[i]!==cp)r.remove()});
+ const pages=n+1,to=rGoTo?L.findIndex(x=>x.id===rGoTo):-1;rGoTo="";cp=to>=0?pg[to]:Math.min(cp,n);rows.forEach((r,i)=>{if(pg[i]!==cp)r.remove()});
  $("cNum").textContent=pages>1?`${cp+1}/${pages}`:"";$("cPrev").style.visibility=cp>0?"visible":"hidden";$("cNext").style.visibility=cp<pages-1?"visible":"hidden";
  rstVis();
 }
@@ -525,7 +683,7 @@ $("cPrev").onclick=()=>{cp--;cfgDraw()};$("cNext").onclick=()=>{cp++;cfgDraw()};
 $("cAdd").onclick=()=>{const L=cfgList();L.push({id:"u"+Date.now(),n:"Nuevo paso",t:"",b:60});saveCfg();cp=99;cfgDraw();const ins=$("cList").querySelectorAll(".cn");const el=ins[ins.length-1];if(el){el.focus();el.select()}};
 $("cReset").onclick=()=>cfgUndo("Modo restaurado",()=>{delete CFG[cm+cc];cp=0});
 $("cResetAll").onclick=()=>cfgUndo("Todo restaurado",()=>{CFG={};cp=0});
-$("cCx").onclick=e=>{const b=e.target.closest("button");if(b){cc=+b.dataset.v;cp=0;cfgDraw()}};
+$("cCx").onclick=e=>{const b=e.target.closest("button");if(b&&b.id==="cCa"){edit=true;show("ca")}else if(b){cc=+b.dataset.v;cp=0;cfgDraw()}};
 $("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=clean(e.target.value);if(v)x.n=v;e.target.value=x.n}else e.target.value=x.t=clean(e.target.value);grow(e.target);saveCfg();rstVis()});
 const clean=v=>v.replace(/\s+/g," ").trim();
 $("cList").addEventListener("input",e=>grow(e.target));
@@ -534,7 +692,9 @@ $("cList").addEventListener("focusout",()=>setTimeout(()=>{const b=$("cList");if
 $("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const i=+r.dataset.i,L=stepsOf(cm,cc);
  if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),L=cfgList(),x=L[i],st=(up?x.b>=120:x.b>120)?30:15;x.b=Math.max(5,Math.min(1800,(up?Math.floor(x.b/st)+1:Math.ceil(x.b/st)-1)*st));saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cTot").innerHTML=`<b>${f(L.reduce((a,y)=>a+y.b,0))}</b> en total`;rstVis();return}
- if(e.target.closest(".x")){if(L.length<=1)return;cfgUndo("Paso borrado",()=>cfgList().splice(i,1))}});
+ if(e.target.closest(".rg")){setTimeout(()=>rOpen(i));return}
+ if(e.target.closest(".rr")){if(!L[i].raro)cfgUndo("",()=>{const M=cfgList();M.forEach(z=>delete z.raro);M[i].raro=1;return`"Caso raro" pasó a: ${M[i].n}`});return}
+ if(e.target.closest(".x")){if(L.length<=1)return;cfgUndo("Paso borrado",()=>{const M=cfgList(),[x]=M.splice(i,1);if(x.raro)return rareTo(M,i)})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
 window.addEventListener("pet-cfg",e=>{hush();CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("home").classList.contains("show"))home()});
 
@@ -543,7 +703,7 @@ async function upd(){if(run||location.protocol==="file:")return;try{const t=awai
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
 
 const R0=get("petRun",null);
-if(R0&&R0.mode&&now()-R0.at<4*3600&&(R0.steps||mk(R0.mode,R0.cx)).length===R0.used.length){mode=R0.mode;cx=R0.c??R0.cx;steps=R0.steps||mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
+if(R0&&R0.mode&&now()-R0.at<4*3600&&(R0.steps||mk(R0.mode,R0.cx)).length===R0.used.length){mode=R0.mode;cx=R0.c??R0.cx;ca=R0.ca||"";regs=R0.regs||"";steps=R0.steps||mk(mode,cx);k=R0.k;used=R0.used;run=R0.run;t0=R0.t0;
  $("pause").innerHTML=run?PA:PL;show("run");step();timer=setInterval(tick,250);wake(true)}
 else{put("petRun",null);home()}
 }

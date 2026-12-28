@@ -25,6 +25,9 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 - Inicio: saludo, paciente Simple/Complejo, modos "Con preinforme" (arriba) y "Sin preinforme".
 - Lectura: una orden por pantalla, el círculo es el botón para pasar de paso. "Vas a tiempo / Vas X tarde" usa el acumulado: lo que sobra de un paso compensa otros.
 - 4 modos editables en "Ajustar pasos": con/sin preinforme × simple/complejo (claves `con0`, `con1`, `sin0`, `sin1` en `petCfg`). De fábrica, complejo = simple × 5/3.
+- Tomografía (`tc0`, `tc1`): se elige el tipo de cáncer (`CA`) y vienen marcadas sus regiones (C, N, T, A, P). Un paso con `r` aparece solo si su región está elegida. `SITE` marca en qué pasos se avisa "Frecuente: ...". Lo ajustado por cáncer va en `petCfg.ca`.
+- "Caso raro": lo lleva el paso con `raro`. Cambia las regiones sin cortar el estudio. Si se borra ese paso, pasa al paso común más cercano.
+- El contenido médico se cambia solo con fuente y con el visto bueno de ella.
 - Puntaje: 90 justo en el objetivo, +1 por cada 1% ahorrado (tope 100), −1 por cada 1% de exceso, −10 por paso salteado (menos de 5 s o del 10% de su tiempo).
 - Pantalla final: un solo estado (a tiempo, tarde o muy rápido) y un mensaje de Luca acorde. Con "muy rápido" no hay mensaje.
 - Datos en `localStorage`; con login de Google (Firebase Auth + Firestore) se sincronizan. Los ajustes van en el doc `_cfg`, sin campo `t`, para que no aparezca en el historial.
