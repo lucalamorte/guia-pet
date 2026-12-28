@@ -1,0 +1,37 @@
+# Guía PET
+
+App web de una sola página (`index.html`) que guía la lectura de un PET-CT paso a paso con cronómetro. La hizo Luca para su novia, que es quien la usa en el trabajo (iPhone 18 Pro Max, Safari en español, instalada en la pantalla de inicio).
+
+Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la rama `main`, carpeta raíz.
+
+## Archivos
+
+- `index.html`: toda la app (HTML, CSS y JS en un archivo).
+- `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon.png`: instalación como app e íconos.
+- `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).
+
+## Reglas de producto (pedidas explícitamente)
+
+- Es para trabajar en serio, no para aprender: nada de niveles, tutoriales ni textos explicativos.
+- Simpleza máxima: las menos palabras posibles; nada que tenga que ser interpretado.
+- Sin cajas ni tarjetas: tipografía, aire y líneas finas. Íconos SVG en vez de texto donde se pueda (borrar = tacho, etc.).
+- Todo lo que se toca es un botón claro; las opciones secundarias van en el menú de tres puntos.
+- Ninguna pantalla puede tener scroll, ni en vertical ni en horizontal. Si algo no entra, se pagina.
+- Cada cambio tiene que sumar y no restar. Ante la duda, no agregar.
+- Textos en español rioplatense (vos). Nunca usar el guion largo.
+
+## Cómo funciona
+
+- Inicio: saludo, paciente Simple/Complejo, modos "Con preinforme" (arriba) y "Sin preinforme".
+- Lectura: una orden por pantalla, el círculo es el botón para pasar de paso. "Vas a tiempo / Vas X tarde" usa el acumulado: lo que sobra de un paso compensa otros.
+- 4 modos editables en "Ajustar pasos": con/sin preinforme × simple/complejo (claves `con0`, `con1`, `sin0`, `sin1` en `petCfg`). De fábrica, complejo = simple × 5/3.
+- Puntaje: 90 justo en el objetivo, +1 por cada 1% ahorrado (tope 100), −1 por cada 1% de exceso, −10 por paso salteado (menos de 5 s o del 10% de su tiempo).
+- Pantalla final: un solo estado (a tiempo, tarde o muy rápido) y un mensaje de Luca acorde. Con "muy rápido" no hay mensaje.
+- Datos en `localStorage`; con login de Google (Firebase Auth + Firestore) se sincronizan. Los ajustes van en el doc `_cfg`, sin campo `t`, para que no aparezca en el historial.
+- Invitado: pide nombre. Al loguearse después, el historial local se sube a la cuenta.
+
+## Al publicar un cambio
+
+1. Actualizar `<meta name="pet-version" content="...">` en `index.html` (fecha y hora, `AAAAMMDDhhmmss`). La app compara ese número y se recarga sola en el celular cuando cambia.
+2. Revisar que no haya errores de JS y que ninguna pantalla tenga scroll en 440×956, 956×440, 390×844 y 844×390.
+3. Commit y push a `main`.
