@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228141802">
+<meta name="pet-version" content="20261228150308">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -278,7 +278,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .say{position:relative;width:100%;height:74px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 8px;white-space:nowrap;font-size:20px;font-weight:600;line-height:1.25}
 .say::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:0 0 5px 0;background:inherit;transform:rotate(45deg)}
 .say span{height:26px;line-height:26px}.say:not(.tap){cursor:default}.say.tap small{color:var(--acc);font-weight:600}.say small{position:absolute;left:0;right:0;bottom:9px;z-index:1;text-align:center;font-size:14px;font-weight:500;color:var(--dim);min-height:1.25em}
-#eEd,.edn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:var(--acc)}#eEd{position:absolute;left:0;right:0;bottom:100%;margin-bottom:10px;height:20px;font-size:15px}.res{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}.res h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.res p{height:1.45em}.res .tt{margin-top:16px!important}
+#eEd,.edn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:var(--acc)}#eEd svg,.edn svg{flex:none}#eEd{position:absolute;left:-14px;right:-14px;bottom:100%;margin-bottom:10px;height:20px;font-size:14px}.res{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}.res h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.res p{height:1.45em}.res .tt{margin-top:16px!important}
 /* Foxy se mueve unos segundos y queda quieto; después solo parpadea. */
 .fx{display:block;width:100%;height:100%;overflow:visible}.fx g{transform-box:view-box}
 .fxH{transform-origin:200px 320px}.fxE{transform-origin:140px 130px}.fxP{transform-origin:330px 430px}
@@ -778,8 +778,8 @@ xra:{n:"Radiología",on:(m,d)=>m===11&&d<9,
  f:["Lentes plomados","",`<g ${K}><path fill="#f6d365" fill-opacity=".28" stroke="#2f55c8" stroke-width="8" d="M122 166H278Q292 166 291 182L288 212Q286 230 268 230H238Q222 230 214 214Q200 196 186 214Q178 230 162 230H132Q114 230 112 212L109 182Q108 166 122 166Z"/><path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round" d="M126 192L136 180M262 192L272 180"/></g>`],
  b:["Delantal plomado","#2f55c8",top1("#2f55c8")+NK("#f6c445")+`<path fill="none" stroke="#1f3b94" stroke-width="6" d="M136 344L122 440M264 344L278 440"/><circle cx="303" cy="398" r="17" fill="#f6c445" ${K} stroke-width="3"/><g fill="#1c2040"><circle cx="303" cy="398" r="3.500"/><path d="M297.500 388.500A11 11 0 0 1 308.500 388.500L305.500 393.700A5 5 0 0 0 300.500 393.700ZM314 398A11 11 0 0 1 308.500 407.500L305.500 402.300A5 5 0 0 0 308 398ZM297.500 407.500A11 11 0 0 1 292 398L298 398A5 5 0 0 0 300.500 402.300Z"/></g>`]}};
 function edOf(t){const d=new Date(t*1000);return Object.keys(ED).find(k=>ED[k].on(d.getMonth()+1,d.getDate(),d.getFullYear()))||""}
-/* Lo que se dice en cada edición: el saludo va el día justo; antes, que se acerca. */
-const EDS={xco:(m,d)=>d===29?"¡Un día como hoy se conocieron!":"Se acerca el 29 de mayo",xan:(m,d)=>m===12&&d===4?"¡Feliz aniversario!":"Se acerca tu aniversario",xna:(m,d)=>m===1?"¡Feliz año nuevo!":d<24?"Se acerca la Navidad":d<26?"¡Feliz Navidad!":"¡Felices fiestas!",xre:(m,d)=>d<6?"Se acercan los Reyes":"¡Feliz día de Reyes!",xva:(m,d)=>d===14?"¡Feliz San Valentín!":"Se acerca San Valentín",xmu:()=>"¡Que ruede la pelota!",xha:(m,d)=>d===31?"¡Feliz Halloween!":"Se acerca Halloween",xra:(m,d)=>d===8?"¡Feliz día de la Radiología!":"Se acerca el día de la Radiología"};
+/* Lo que se dice en cada edición: el saludo va el día justo; antes, qué día es. */
+const EDS={xco:(m,d)=>d===29?"¡Un día como hoy, Luca y vos se conocieron!":"29 de mayo: el día en que conociste a Luca",xan:(m,d)=>m===12&&d===4?"¡Feliz aniversario con Luca!":"4 de diciembre: tu aniversario con Luca",xna:(m,d)=>m===1?"¡Feliz año nuevo!":d<24?"25 de diciembre: Navidad":d<26?"¡Feliz Navidad!":"¡Felices fiestas!",xre:(m,d)=>d<6?"6 de enero: día de Reyes":"¡Feliz día de Reyes!",xva:(m,d)=>d===14?"¡Feliz San Valentín!":"14 de febrero: San Valentín",xmu:()=>"¡Llegó el Mundial!",xha:(m,d)=>d===31?"¡Feliz Halloween!":"31 de octubre: Halloween",xra:(m,d)=>d===8?"¡Feliz día de la Radiología!":"8 de noviembre: día de la Radiología"};
 const edSay=()=>{const e=edOf(now()),d=new Date(now()*1000);return e?`<svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Edición limitada"><path fill="currentColor" d="${[...Array(24)].map((_,i)=>{const r=i%2?9.6:11.6,t=Math.PI*i/12;return(i?"L":"M")+(12+r*Math.cos(t)).toFixed(1)+" "+(12+r*Math.sin(t)).toFixed(1)}).join("")}Z"/><path fill="var(--bg)" d="${st5(12,12.4,6.4,2.8)}"/></svg>${EDS[e](d.getMonth()+1,d.getDate())}`:""};
 /* Una pieza de temporada se ve solo en su época. */
 const piece=(k,v)=>FOX[k][v]||(v&&v===edOf(now())&&ED[v]?.[k])||null,neck=()=>{const c=(fd||CFG.fox)?.c;return c==="no"?"":FOX.c[c]?.[1]||LI};
