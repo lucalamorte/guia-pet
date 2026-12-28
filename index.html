@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228114048">
+<meta name="pet-version" content="20261228115024">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -195,7 +195,6 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .hist{flex:1;min-height:0;justify-content:flex-start}
 @media (orientation:landscape) and (max-height:600px){#pSum{width:min(860px,100%);gap:10px}#sRows{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;width:100%}#dRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#det .tt b{font-size:36px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;width:min(760px,100%)}#inst{gap:12px}#det{gap:10px}.row{min-height:18px}#home{gap:12px}#cxTxt{display:none}}
 .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--soft);color:var(--ink);flex:none;transition:background .15s,color .15s}
-.ic[data-a],.he .x[data-a]{background:var(--warn);color:#fff}
 .del{color:var(--warn)}
 .tright{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
 .tl{align-self:flex-start}
@@ -260,7 +259,6 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
 .ic{background:none;width:44px;height:44px;color:var(--ink)}
 .ic.del,.he .x{color:var(--warn)}
-.ic[data-a],.he .x[data-a]{background:var(--warn);color:#fff;border-radius:50%}
 .link{background:none;color:var(--acc);padding:0 8px}
 .seg{background:none;padding:0;gap:4px;width:auto}
 .seg button{background:none!important;box-shadow:none!important;border-radius:0;color:var(--dim);font-size:17px;position:relative}
@@ -419,7 +417,7 @@ function next(){bank();if(k<steps.length-1){k++;save();step()}else finish()}
 function back(){if(!k)return;bank();k--;save();step()}
 function pause(){if(run){bank();run=false}else{run=true;t0=now()}save();$("pause").innerHTML=run?PA:PL;tick()}
 /* El círculo (o la barra espaciadora): en pausa reanuda; si no, pasa de paso. */
-function go(){run?next():pause()}
+function go(){hush();run?next():pause()}
 function rowsHtml(st){const mx=Math.max(...st.map(s=>Math.max(s.d,s.u)));return st.map(s=>`<div class="row${s.u>s.d?" o":""}"><span>${esc(s.n)}</span><div class="tr"><i style="width:${s.u/mx*100}%"></i><u style="left:${s.d/mx*100}%"></u></div><span>${f(s.u)}</span></div>`).join("")}
 /* Un solo estado por estudio: muy rápido (3+ pasos salteados), a tiempo o tarde. */
 function state(r){return rushed(r).length>=3?"fast":r.tot<=r.goal?"ok":"late"}
@@ -475,8 +473,6 @@ function delStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
  toast("Estudio borrado","Deshacer",()=>{const d=ids("petDel");d.delete(t);putIds("petDel",d);put("petHist",[...H().filter(x=>x.t!==t),r].sort((a,b)=>a.t-b.t));saveRec(r);stats()})}
 /* Cambia los pasos y ofrece volver a como estaban. */
 function cfgUndo(txt,fn){const old=JSON.stringify(CFG);fn();saveCfg();cfgDraw();toast(txt,"Deshacer",()=>{CFG=JSON.parse(old);saveCfg();cfgDraw()})}
-/* Doble toque para confirmar: el primer toque marca el botón en rojo, el segundo ejecuta. */
-function arm(b,txt,fn){if(b.dataset.a){delete b.dataset.a;fn();return}b.dataset.a=1;setTimeout(()=>{delete b.dataset.a},3000)}
 $("delOne").onclick=()=>delStudy(cur.t);
 $("delAll").onclick=()=>{const n=H().length;toast(n>1?`¿Borrar los ${n} estudios?`:"¿Borrar el estudio?","Borrar",()=>{delRecs(H().map(r=>r.t));put("petHist",[]);stats()},true)};
 /* Historial editable en la lista: tocar el estudio abre el detalle, Simple/Complejo cambia el tipo (recalcula objetivo y puntaje), Borrar se puede deshacer. */
@@ -497,7 +493,7 @@ $("fNm").addEventListener("submit",e=>{e.preventDefault();const v=$("iNm").value
 $("gLater").onclick=()=>{menu(false);$("gErr").textContent="";show("hi")};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>begin(b.dataset.m));
 $("sCx").onclick=e=>{const b=e.target.closest("button");if(b){cx=+b.dataset.v;put("petCx",cx);home()}};
-$("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=e=>arm(e.currentTarget,"Tocá de nuevo: sale sin guardar",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()});$("back").onclick=back;$("pause").onclick=pause;
+$("ring").onclick=()=>{grab();const n=Date.now();if(n-lastTap<700)return;lastTap=n;go()};$("quit").onclick=()=>toast("¿Salir sin guardar?","Salir",()=>{run=false;clearInterval(timer);wake(false);put("petRun",null);home()},true);$("back").onclick=back;$("pause").onclick=pause;
 $("again").onclick=()=>{if(Date.now()-lastTap>700)home()};$("eStats").onclick=stats;$("bStats").onclick=()=>{menu(false);stats()};
 function menu(o){$("menu").hidden=!o;$("bMenu").setAttribute("aria-expanded",o)}
 $("bMenu").onclick=e=>{e.stopPropagation();menu($("menu").hidden)};
