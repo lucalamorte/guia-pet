@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228154332">
+<meta name="pet-version" content="20261228175034">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -278,7 +278,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .say{position:relative;width:100%;height:74px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 8px;white-space:nowrap;font-size:20px;font-weight:600;line-height:1.25}
 .say::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:0 0 5px 0;background:inherit;transform:rotate(45deg)}
 .say span{height:26px;line-height:26px}.say:not(.tap){cursor:default}.say.tap small{color:var(--acc);font-weight:600}.say small{position:absolute;left:0;right:0;bottom:9px;z-index:1;text-align:center;font-size:14px;font-weight:500;color:var(--dim);min-height:1.25em}
-#eEd,.edn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:var(--acc)}#eEd svg,.edn svg{flex:none}#eEd{position:absolute;left:-14px;right:-14px;bottom:100%;margin-bottom:10px;height:20px;font-size:14px}.res{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}.res h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.res p{height:1.45em}.res .tt{margin-top:16px!important}
+.edn{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:var(--acc)}.edn svg{flex:none}.res{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%}.res h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.res p{height:1.45em}.res .tt{margin-top:16px!important}
 /* Foxy se mueve unos segundos y queda quieto; después solo parpadea. */
 .fx{display:block;width:100%;height:100%;overflow:visible}.fx g{transform-box:view-box}
 .fxH{transform-origin:200px 320px}.fxE{transform-origin:140px 130px}.fxP{transform-origin:330px 430px}
@@ -295,7 +295,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 @media (orientation:landscape) and (max-height:600px){#end.show{display:grid;grid-template-columns:320px 320px;grid-template-rows:1fr auto auto auto 1fr;column-gap:64px;row-gap:14px;justify-content:center;justify-items:center}.mip{grid-area:2/1/5/2;gap:16px}.res{grid-area:2/2;margin:0}#again{grid-area:3/2}#eStats{grid-area:4/2;margin:0}#eDog{width:150px;height:165px}#eFox{left:calc(50% + 58px)}}
 </style>
 <section class="scr" id="end">
-<div class="res"><b id="eEd"></b><h2 id="eMsg"></h2><p id="eSub" class="dim"></p>
+<div class="res"><h2 id="eMsg"></h2><p id="eSub" class="dim"></p>
 <div class="tt"><div><span>Tiempo total</span><b id="eTot"></b></div><div><span>Objetivo</span><b id="eGoal"></b></div></div></div>
 <div class="mip"><button class="say" id="eNote"><span></span><small></small></button><div id="eDog"></div><button class="ic" id="eFox" aria-label="Vestir a Foxy"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V7.500a2 2 0 1 0-2-2M12 9l8.500 6.200c1 .8.500 2.300-.8 2.300H4.300c-1.300 0-1.800-1.500-.8-2.300Z"/></svg></button></div>
 <button class="big w" id="again">Nuevo estudio</button>
@@ -863,7 +863,7 @@ function endDraw(r){
  const x=scene(r),[a,b]=says(r,x),d=r.goal-r.tot;last=r;$("eNote").classList.toggle("tap",!SC[x][2]);$("eTot").textContent=f(r.tot);$("eGoal").textContent=f(r.goal);
  $("eMsg").className=SC[x][1];$("eMsg").textContent=SC[x][0];
  $("eSub").textContent=!d?"Justo en el objetivo":d<0?f(-d)+" de más":f(d)+(SC[x][2]?" a favor":" de menos");
- $("eNote").children[0].textContent=a;$("eNote").children[1].textContent=b;$("eDog").innerHTML=foxy(x);edDot();$("eEd").innerHTML=edSay();
+ $("eNote").children[0].textContent=a;$("eNote").children[1].textContent=b;$("eDog").innerHTML=foxy(x);edDot();
  show("end");fitNote();
 }
 let sty="pet";$("sTy").onclick=e=>{const b=e.target.closest("button");if(b){sty=b.dataset.v;stats()}};
