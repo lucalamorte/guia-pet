@@ -8,7 +8,7 @@ Publicada con GitHub Pages en https://lucalamorte.github.io/guia-pet/ desde la r
 
 - `index.html`: toda la app (HTML, CSS y JS en un archivo).
 - `mip.webmanifest`, `mip-64.png`, `mip-180.png`, `mip-192.png`, `mip-512.png`: instalación como app e íconos. `mip-link.png`: vista previa al compartir el link. El iPhone guarda los íconos: si cambia el dibujo, cambiar también el nombre del archivo.
-- Foxy, el husky (macho), es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
+- Foxy, el husky (macho; ojo derecho celeste y ojo izquierdo marrón, el que se ve a la derecha), es un SVG animado dentro de `index.html` (`foxy(x)`). La app se llama Mip; el husky, Foxy.
 - `sw.js`: abre la app sin internet. Pide la página a la red y, si no hay señal o tarda más de 3 s, usa la última copia. Al cambiar un ícono o la versión de Firebase, subir el número de `V`.
 - `pruebas/` (solo en la computadora, no se publica): todos los controles.
 - `firestore.rules`: reglas de Firestore (cada usuario solo ve sus datos en `users/{uid}/studies/{id}`).

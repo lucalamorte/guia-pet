@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261228175034">
+<meta name="pet-version" content="20261229020417">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -791,7 +791,7 @@ function foxy(x){const id=++fxN;
  const D="#3d4268",W="#f7f5fc",N="#1c2040",S='stroke="#1c2040" stroke-width="8" stroke-linecap="round" fill="none"';
  const ear=c=>`<g class="${c}"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C74 104 88 44 116 22C150 38 180 82 190 122Z"/><path fill="${W}" d="M103 150C97 104 105 70 119 52C142 68 160 96 168 120Z"/><path fill="#f7bccb" d="M116 140C112 110 116 92 123 82C138 94 148 110 152 126Z"/></g>`;
  const drop=`<g class="fxE"><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M84 172C76 132 80 98 98 74L152 70C172 86 184 104 190 122Z"/><path fill="${W}" d="M108 150C104 128 108 112 118 98L148 86C160 96 166 108 168 120Z"/><path fill="${D}" stroke="#8f98cc" stroke-width="5" stroke-linejoin="round" d="M96 78C108 54 142 50 154 72C142 88 120 96 106 118C94 138 70 146 56 134C48 114 68 88 96 78Z"/></g>`;
- const eye=(cx,look=0,up=0)=>`<g class="fxB" style="transform-origin:${cx}px 198px"><ellipse cx="${cx}" cy="198" rx="19" ry="21" fill="${N}"/><ellipse cx="${cx+look}" cy="${200-up}" rx="14.500" ry="16.500" fill="#47b8ee"/><circle cx="${cx+look*1.4}" cy="${199-up*1.4}" r="7.500" fill="${N}"/><circle cx="${cx+look+5}" cy="${192-up*.6}" r="4.500" fill="#fff"/></g>`;
+ const eye=(cx,look=0,up=0)=>`<g class="fxB" style="transform-origin:${cx}px 198px"><ellipse cx="${cx}" cy="198" rx="19" ry="21" fill="${N}"/><ellipse cx="${cx+look}" cy="${200-up}" rx="14.500" ry="16.500" fill="${cx>200?"#b36b34":"#47b8ee"}"/><circle cx="${cx+look*1.4}" cy="${199-up*1.4}" r="7.500" fill="${N}"/><circle cx="${cx+look+5}" cy="${192-up*.6}" r="4.500" fill="#fff"/></g>`;
  const shut=cx=>`<path ${S} d="M${cx-21} 205Q${cx} 178 ${cx+21} 205"/>`;
  const open=`<path fill="${N}" d="M160 252Q182 270 200 260Q218 270 240 252C242 288 226 308 200 308C174 308 158 288 160 252Z"/><path fill="#ff7d9e" d="M176 288C182 274 194 274 200 279C206 274 218 274 224 288C220 300 212 304 200 304C188 304 180 300 176 288Z"/>`;
  const smile=`<path ${S} d="M200 250V260M164 258Q182 280 200 262Q218 280 236 258"/>`;
