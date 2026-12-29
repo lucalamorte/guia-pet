@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261229020417">
+<meta name="pet-version" content="20261229105846">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -39,6 +39,8 @@
 /* --top: borde de arriba. Instalada en iPhone, iOS difumina unos 38 px debajo de la barra de la hora: los títulos empiezan más abajo. */
 :root{--top:max(20px,env(safe-area-inset-top));--bot:max(20px,env(safe-area-inset-bottom))}
 @media (display-mode:standalone) and (orientation:portrait){:root{--top:max(20px,calc(env(safe-area-inset-top) + 28px))}}
+/* Instalada, iOS puede dar una pantalla más baja que la real (WebKit 313800): queda una franja abajo que ya separa del borde, y no hace falta otro margen. */
+:root.corta{--bot:10px}
 html,body{height:100%}
 body{margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -169,7 +171,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .foc{display:inline-flex;align-items:center;gap:6px;color:var(--hot);font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
 .foc svg{flex:none}
 #rare{display:flex;align-items:center;gap:8px}
-@media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#cfg .l2{margin:-2px 0}#eRst{position:absolute;top:var(--top);right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
+@media (orientation:landscape) and (max-height:600px){.cas{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(900px,100%)}.cas svg{width:32px;height:32px}.cas button{font-size:12px;gap:5px}#reg{gap:8px}.regs button{min-height:44px}.rbox{gap:48px}.sites{grid-template-columns:repeat(4,auto);column-gap:22px;width:100%}.sites button{min-height:44px;font-size:14px;gap:8px}#eRst{position:absolute;top:var(--top);right:max(20px,env(safe-area-inset-right))}.go{flex-direction:row;justify-content:center}.go .big{width:260px;height:50px}}
 </style>
 <section class="scr" id="ca">
 <div class="shead"><button class="ic" id="caBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl" id="caTtl">Tipo de cáncer</h2></div>
@@ -241,7 +243,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .pos{color:var(--acc)}.neg{color:var(--warn)}
 .tip{background:var(--soft);border-radius:16px;padding:14px 18px;width:min(560px,100%)}
 h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
-.hist{width:min(560px,100%);display:flex;flex-direction:column;gap:6px}
+.hist{width:100%;display:flex;flex-direction:column;gap:6px}
 .he{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:14px;background:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:56px}
 .he .op{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px;justify-content:center}
 .he .cx,.he .x{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;background:var(--bg);font-size:13px;font-weight:600}
@@ -252,15 +254,15 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .del{color:var(--warn);font-weight:600;min-height:48px;padding:0 16px;border-radius:14px;background:var(--soft)}
 .end{margin-bottom:auto}
 #stats{gap:14px}#dMeta{font-size:14px;width:min(440px,100%);justify-content:center;height:2.9em;display:flex;align-items:center}#hBal{min-height:1.45em}#gErr{min-height:2.9em}
-.shead{display:flex;gap:10px;align-items:center;width:100%;flex:none}
+.shead{display:flex;gap:10px;align-items:center;width:100%;height:44px;flex:none}
 .shead .seg{flex:1}
 #stats .pane{flex:1 1 0;min-height:0;width:min(620px,100%);display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
 .pane .kpi{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}
 .pane .kpi div{padding:10px 4px}.pane .kpi b{font-size:22px}.pane .kpi small{font-size:13px;line-height:1.2;display:block}
 .rows .row span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{min-height:22px}
-.pager{display:flex;gap:10px;align-items:center;justify-content:center;flex:none}
-.pager span{min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+.pager{position:relative;display:flex;align-items:center;justify-content:center;flex:none;height:44px}#delAll{position:absolute;right:0;top:0;width:44px;height:44px;min-height:0;padding:0}
+.pager span{min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
 .hist{flex:1;min-height:0;justify-content:flex-start}
 @media (orientation:landscape) and (max-height:600px){#pSum{width:min(860px,100%);gap:10px}#sRows{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;width:100%}#dRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#det .tt b{font-size:36px}#dMeta{height:1.45em}.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;width:min(760px,100%)}#inst{gap:12px}#det{gap:10px}.row{min-height:18px}#home{gap:12px}#cxTxt{display:none}}
 .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--soft);color:var(--ink);flex:none;transition:background .15s,color .15s}
@@ -328,14 +330,14 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 <div class="shead"><button class="ic" id="cBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="seg" id="cTab"><button data-v="pet"><i data-i="pet"></i>PET</button><button data-v="tc"><i data-i="tc"></i>Tomografía</button></div></div>
 <div class="crow"><button id="cPre" role="switch">Preinforme<i></i></button><button class="link" id="cCa">Cánceres ›</button><b id="cSum" aria-label="Tiempo total"></b><div class="seg" id="cCx"><button data-v="0">Simple</button><button data-v="1">Complejo</button></div></div>
 <div class="clist" id="cList"></div>
-<div class="pager cpg"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="cAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar paso</button></div>
-<div class="crs"><button class="link" id="cMine">Mis tiempos</button><button class="link" id="cReset">Restaurar modo</button><button class="link" id="cResetAll">Restaurar todo</button></div>
+<div class="cpg"><button class="link" id="cMine">Mis tiempos</button><div class="pager"><button class="ic" id="cPrev" aria-label="Anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dim" id="cNum"></span><button class="ic" id="cNext" aria-label="Siguientes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="cAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar paso</button></div><button class="link" id="cRes" aria-haspopup="true">Restaurar ▾</button></div>
+<div class="menu" id="cMenu" hidden><button id="cReset">Restaurar modo</button><button id="cResetAll">Restaurar todo</button></div>
 </section>
 <style>#fox{align-items:center;gap:14px}#fox .shead{align-self:stretch}.fsee .ic{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--acc)}.fsee .ic svg{width:28px;height:28px}.fbar{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:12px;width:min(380px,100%)}.fbar .big{width:100%;height:52px}.fbar .link{font-size:17px}.fbar button:disabled{opacity:.35}
 .fsee{flex:none;display:grid;grid-template-columns:48px 220px 48px;gap:8px 4px;align-items:center;justify-content:center;margin:auto 0}#fDog{width:200px;height:220px;justify-self:center;padding:0}#fNam{grid-column:1/-1;text-align:center;font-size:18px;line-height:24px}
 #fOpt{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;width:100%}.fw{flex:none;width:min(380px,100%);margin-bottom:auto;display:grid;gap:8px}#fCol{display:grid;grid-template-columns:repeat(7,1fr);column-gap:4px}#fCol b{grid-column:1/-1;font-size:14px;line-height:18px;color:var(--dim)}#fCol button{height:44px;padding:0;display:grid;place-items:center;border-bottom:3px solid transparent}#fCol svg{width:100%;height:32px}#fCol [aria-pressed=true]{border-color:var(--acc)}
 #fOpt button{height:68px;padding:4px 10px 8px;border-bottom:3px solid transparent;display:grid;place-items:center}#fOpt button[aria-pressed=true]{border-color:var(--acc)}#fOpt button svg{width:100%;height:54px}#fOpt.ed{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}#fOpt.ed button{padding:4px 4px 8px}.edn{grid-column:1/-1;justify-self:end;font-size:14px;height:20px}
-@media (orientation:landscape) and (max-height:600px){#fox.show{display:grid;grid-template-columns:276px 380px;grid-template-rows:auto auto auto;align-content:start;column-gap:56px;row-gap:4px;justify-content:center}#fox .shead{grid-column:1/-1}.fsee{margin:0;grid-template-columns:48px 160px 48px;gap:4px 8px}#fDog{width:150px;height:165px}.fw{margin:0;gap:2px;grid-area:2/2/4/3}.fbar{grid-area:3/1;align-self:end}.fbar .big{height:46px}.fbar .link{min-height:46px}#fOpt button{height:62px}#fOpt button svg{height:47px}}</style>
+@media (orientation:landscape) and (max-height:600px){#fox.show{display:grid;grid-template-columns:276px 380px;grid-template-rows:auto auto auto;align-content:start;column-gap:56px;row-gap:4px;justify-content:center}#fox .shead{grid-column:1/-1;justify-self:center;width:calc(100vw - max(20px,env(safe-area-inset-left)) - max(20px,env(safe-area-inset-right)))}.fsee{margin:0;grid-template-columns:48px 160px 48px;gap:4px 8px}#fDog{width:150px;height:165px}.fw{margin:0;gap:2px;grid-area:2/2/4/3}.fbar{grid-area:3/1;align-self:end}.fbar .big{height:46px}.fbar .link{min-height:46px}#fOpt button{height:62px}#fOpt button svg{height:47px}}</style>
 <section class="scr" id="fox">
 <div class="shead"><button class="ic" id="fBack" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 class="ttl">Vestir a Foxy</h2></div>
 <div class="fsee"><button class="ic" id="fPrev" aria-label="Expresión anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button id="fDog" aria-label="Ver otra expresión"></button><button class="ic" id="fNext" aria-label="Expresión siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b id="fNam"></b></div><div class="fw"><div id="fOpt"></div><div id="fCol"></div></div><div class="fbar"><button class="link" id="fClr">Limpiar</button><button class="big" id="fSave">Guardar</button></div>
@@ -349,22 +351,21 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 #cCx{grid-column:3;justify-self:end;display:flex;gap:10px}#cCx button{font-size:15px;padding:0}
 #cPre{grid-row:1;justify-self:start;padding:0;display:flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)}#cPre i{width:36px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--dim) 50%,transparent);position:relative;transition:background .15s}#cPre i::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px #0004}#cPre[aria-checked=true] i{background:var(--acc)}#cPre[aria-checked=true] i::after{transform:translateX(14px)}
 /* Agregar paso: un renglón punteado que sigue a la lista, en todas las páginas. Acostado va junto a las páginas. */
-.cpg{height:44px}#cAdd{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:10px;border:1.5px dashed var(--dim);border-radius:12px;color:var(--acc);font-size:16px;font-weight:600}
+/* Las acciones van a los costados de las páginas, con su lugar fijo, y se ven solo si hacen falta. */
+.cpg{flex:none;display:grid;grid-template:44px/1fr auto 1fr;align-items:center;height:44px;width:min(620px,100%);align-self:center}.cpg .pager{grid-column:2;grid-row:1}.cpg .link{grid-row:1;font-size:15px;padding:0;min-height:44px;height:44px;white-space:nowrap}#cMine{justify-self:start}#cRes{grid-column:3;justify-self:end}#cMenu{top:auto;bottom:calc(var(--bot) + 50px);right:max(20px,env(safe-area-inset-right));min-width:210px}#cAdd{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:auto;border:1.5px dashed var(--dim);border-radius:12px;color:var(--acc);font-size:16px;font-weight:600}
 .cr.off{opacity:.38}
 #cTab{padding-right:54px;max-width:374px;margin:0 auto}#cTab button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;padding:0 2px;white-space:nowrap}#cTab i svg{display:block;width:22px;height:22px}
-.l2{grid-column:1/-1;display:flex;align-items:center;margin:-2px 0 -6px}.l2 .cs{flex:1}.cr .rg{flex:none;min-height:44px;min-width:44px;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--dim)}.cr .rr{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--dim);opacity:.45}.cr .rr svg{width:20px;height:20px}.cr .rr[aria-pressed=true]{color:var(--acc);opacity:1}
-/* Las acciones de abajo: se muestran solo las que hacen falta y siempre quedan centradas; el renglón mide igual. */
-.crs{display:flex;justify-content:center;gap:8px;flex:none;height:50px;width:100%}.crs .link{font-size:15px;padding:0 6px;white-space:nowrap}
+.l2{grid-column:1/-1;display:flex;align-items:center;height:38px}.l2 .cs{flex:1}.cr .rg{flex:none;min-height:44px;min-width:44px;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--dim)}.cr .rr{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--dim);opacity:.45}.cr .rr svg{width:20px;height:20px}.cr .rr[aria-pressed=true]{color:var(--acc);opacity:1}
 .clist{flex:1 1 0;min-height:0;overflow:hidden;width:min(620px,100%);margin:0 auto;display:flex;flex-direction:column}
-.cr{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
-.cr textarea{display:block;resize:none;overflow:hidden;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:2px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
-.cr textarea.cs{grid-column:1/-1;font-weight:400;color:var(--dim)}
+.cr{flex:none;height:var(--rh);overflow:hidden;display:grid;grid-template:44px 38px/minmax(0,1fr) auto auto;align-content:center;align-items:center;border-bottom:1px solid var(--line)}
+.cr textarea{display:block;resize:none;overflow:hidden;font:600 16px/1.25 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:1px 0;width:100%;-webkit-user-select:text;user-select:text;border-bottom:1px solid transparent;border-radius:0}
+.cr textarea.cs{grid-column:1/-1;font-weight:400;line-height:1.1;color:var(--dim)}
 .cr textarea:focus{outline:none;border-bottom-color:var(--acc)}
 .tm{display:flex;align-items:center}
 .tm b{min-width:2.7em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
 .tm button{width:44px;height:44px;font-size:22px;color:var(--acc)}
 .cr .x{width:44px;height:44px;display:grid;place-items:center;color:var(--warn);border-radius:50%}
-@media (orientation:landscape) and (max-height:600px){.crow{width:min(980px,100%)}#cAdd{width:180px;height:44px;margin:0 0 0 24px}.cr{padding-bottom:2px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}}
+@media (orientation:landscape) and (max-height:600px){#cfg{gap:6px}.crow,.cpg{width:min(980px,100%)}#cAdd{width:180px;height:44px;margin:0 0 0 24px}.clist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;width:min(980px,100%)}}
 </style>
 <style>
 /* Estética sin cajas: tipografía, aire y líneas finas en lugar de fondos. */
@@ -398,7 +399,7 @@ h3{margin:8px 0 0;font-size:17px;width:min(560px,100%)}
 .menu button svg{color:var(--dim);flex:none}
 .ring .bg{fill:none}
 .kpi div{background:none;padding:6px 2px}
-.he{height:56px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0}
+.he{height:var(--hh,56px);background:none;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0}
 .he .cx{background:none;color:var(--dim);font-weight:500}
 .he .x{background:none}
 #nm input{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0}
@@ -584,6 +585,10 @@ const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="cu
 const C={user:null,ready:false,save(){},del(){},saveCfg(){}};window.PET_C=C;
 const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
 const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+/* Falta abajo lo que mide la barra de la hora, y la página ya empieza debajo de ella. */
+const isShort=(st,sh,h,w,top)=>st&&h>w&&top>40&&sh-h>=20&&sh-h<=80;
+function fitH(){document.documentElement.classList.toggle("corta",isShort(STAND,screen.height,innerHeight,innerWidth,parseFloat(getComputedStyle(document.querySelector(".scr")).paddingTop)))}
+fitH();addEventListener("resize",fitH);
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(document.querySelector("#home.show,#inst.show"))home()});
 setTimeout(()=>{if(!C.ready){C.ready=true;if(!document.querySelector(".scr.show"))home()}},4000);
@@ -890,7 +895,7 @@ let hp=0,tab=0;
 function setTab(v){tab=v;document.querySelectorAll("#sTab button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v));$("pSum").style.display=v?"none":"";$("pHist").style.display=v?"":"none";drawHist()}
 function drawHist(){
  if(!tab)return;const h=H().slice().reverse(),box=$("hist");
- const per=Math.max(1,Math.floor((box.clientHeight+6)/62));const pages=Math.max(1,Math.ceil(h.length/per));hp=Math.min(hp,pages-1);
+ const per=Math.max(1,Math.floor((box.clientHeight+6)/62));const pages=Math.max(1,Math.ceil(h.length/per));hp=Math.min(hp,pages-1);box.style.setProperty("--hh",Math.floor((box.clientHeight+6)/per)-6+"px");
  box.innerHTML=h.slice(hp*per,hp*per+per).map(r=>`<div class="he" data-t="${r.t}"><button class="op"><small>${dateTxt(r.t)}</small><span>${kind(r)}</span></button><button class="cx" aria-label="Cambiar tipo de paciente">${CXN[r.c||0]}</button><div class="r"><b>${f(r.tot)}</b>${diff(r)}</div><button class="x" aria-label="Borrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join("");
  $("pNum").textContent=h.length?`${hp+1}/${pages}`:"";$("pPrev").style.visibility=hp>0?"visible":"hidden";$("pNext").style.visibility=hp<pages-1?"visible":"hidden";$("delAll").style.display=h.length?"":"none";
 }
@@ -907,7 +912,7 @@ function toast(txt,btn,fn){clearTimeout(tT);$("tTxt").textContent=txt;const b=$(
 /* Popup para lo que se pierde. Espera la respuesta e ignora el primer instante, para que un doble toque no confirme sin leer. */
 function ask(q,txt,no,yes,fn,good){hush();$("aYes").className=good?"good":"";$("aT").textContent=q;$("aP").textContent=txt;$("aNo").textContent=no;$("aYes").textContent=yes;const t=Date.now();$("aYes").onclick=()=>{if(Date.now()-t<400)return;hush();fn()};$("ask").showModal()}
 $("aNo").onclick=()=>hush();$("ask").onclick=e=>{if(e.target===$("ask")){const r=$("ask").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hush()}};
-function hush(){if($("ask").open)$("ask").close();clearTimeout(tT);$("rMenu").hidden=true;$("toast").hidden=true}
+function hush(){if($("ask").open)$("ask").close();clearTimeout(tT);$("rMenu").hidden=$("cMenu").hidden=true;$("toast").hidden=true}
 /* Pregunta solo lo que hace perder algo: borrar, restaurar, recalcular un estudio, salir. */
 function delStudy(t){const r=H().find(x=>x.t===t);if(r)ask("¿Borrar este estudio?",`${kind(r)}, ${f(r.tot)}`,"Cancelar","Borrar",()=>rmStudy(t))}
 function rmStudy(t){const h=H(),r=h.find(x=>x.t===t);if(!r)return;
@@ -957,13 +962,14 @@ let cm="con",pre="con",cc=0,cp=0;const TRS='<svg viewBox="0 0 24 24" width="18" 
 function cfgBack(){edit=false;show("cfg");cfgDraw()}
 function cfgOpen(){menu(false);cp=0;cc=cx;cfgDraw();show("cfg");cfgDraw()}
 function cfgList(){const k=cm+cc;if(!CFG[k])CFG[k]=defMode(cm,cc);return CFG[k]}
-function grow(a){a.style.height="auto";a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+"px"}
+function grow(a){const m=a.classList.contains("cn")?44:38;let s=16;do{a.style.fontSize=s+"px";a.style.height="auto";a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+"px"}while(a.offsetHeight>m&&--s>10)}
 /* Mis tiempos: con 10 estudios de este modo, lo que ella tarda en cada paso. Se toma el valor que alcanza en 3 de cada 4 lecturas, sin los pasos salteados, así llega a tiempo casi siempre. */
 function mine(){const h=H().filter(r=>r.m===cm&&(r.c||0)===cc).slice(-20);if(h.length<10)return null;let ch=false;
  const M=stepsOf(cm,cc).map(x=>{const u=h.flatMap(r=>r.st.filter(s=>s.id===x.id&&!skip(s)).map(s=>s.u));if(u.length<5)return x;const b=Math.max(5,Math.min(1800,Math.ceil(pct(u,.75)/5)*5));if(b!==x.b)ch=true;return{...x,b}});return ch?M:null}
 const sum=L=>L.reduce((a,x)=>a+x.b,0);
 $("cMine").onclick=()=>{const M=mine(),key=cm+cc;if(M)ask("¿Usar tus tiempos?",`El total pasa de ${f(sum(stepsOf(cm,cc)))} a ${f(sum(M))}.`,"Cancelar","Usar",()=>cfgUndo("Tiempos actualizados",()=>{CFG[key]=M}),true)};
-function rstVis(){const on=(k,v)=>$(k).style.display=v?"":"none";on("cMine",mine());on("cReset",CFG[cm+cc]);on("cResetAll",Object.keys(CFG).some(k=>k!=="fox"))}
+function rstVis(){const on=(k,v)=>$(k).style.display=v?"":"none";on("cMine",mine());const a=CFG[cm+cc],b=Object.keys(CFG).some(k=>k!=="fox");on("cReset",a);on("cResetAll",b);on("cRes",a||b)}
+$("cRes").onclick=e=>{e.stopPropagation();const h=$("cMenu").hidden;hush();$("cMenu").hidden=!h};document.addEventListener("click",e=>{if(!e.target.closest("#cMenu"))$("cMenu").hidden=true});
 function cfgDraw(){
  const on=(q,v)=>document.querySelectorAll(q+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v))),tc=cm==="tc";on("#cTab",tc?"tc":"pet");$("cPre").setAttribute("aria-checked",cm==="con");on("#cCx",cc);$("cPre").style.display=tc?"none":"";$("cCa").style.display=tc?"":"none";
  const L=stepsOf(cm,cc),box=$("cList");
@@ -973,11 +979,9 @@ function cfgDraw(){
  const V=L.map((x,i)=>({x,i}));if(cm==="sin"){const P=stepsOf("con",cc);P.forEach((x,i)=>{if(!DEF.some(d=>d.id===x.id&&!d.s))return;const at=P.slice(0,i).reverse().map(p=>V.findIndex(v=>v.x.id===p.id)).find(n=>n>=0)??-1;V.splice(at+1,0,{x,i:-1})})}
  const add=$("cAdd")||cfgDraw.add;cfgDraw.add=add;
  box.innerHTML=V.map(({x,i})=>`<div class="cr${cm==="tc"?" com":""}${i<0?" off":""}" data-i="${i}"${i<0?" inert":""}><textarea class="cn" rows="1" maxlength="40" aria-label="Paso ${i+1}" enterkeyhint="done">${esc(x.n)}</textarea><div class="tm"><button class="mi" aria-label="Menos tiempo">−</button><b>${f(x.b)}</b><button class="pl" aria-label="Más tiempo">+</button></div><button class="x" aria-label="Borrar paso">${TRS}</button>${cm==="tc"?`<div class="l2">`:""}<textarea class="cs" rows="1" maxlength="60" placeholder="Detalle" aria-label="Detalle del paso ${i+1}" enterkeyhint="done">${esc(x.t)}</textarea>${cm==="tc"?`<button class="rg" aria-haspopup="true" aria-label="Región: ${RN[x.r]||"siempre"}">${RN[x.r]||"Siempre"} ▾</button>${x.r?"":`<button class="rr" aria-label="Botón Caso raro en este paso" title="Botón Caso raro" aria-pressed="${!!x.raro}">${ico("raro")}</button>`}</div>`:""}</div>`).join("");
- /* Cada texto se ve entero, así que las filas tienen alto variable: se miden y se reparten en páginas. */
- const rows=[...box.children],w=land?2:1,pg=[];rows.forEach(r=>r.querySelectorAll("textarea").forEach(grow));
- const top=q=>Math.max(0,...rows.map(r=>{const e=r.querySelector(q),c=getComputedStyle(e);return e.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)})),hn=Math.max(44,top(".cn")),hs=top(cm==="tc"?".l2":".cs");rows.forEach(r=>r.style.gridTemplateRows=`minmax(${hn}px,auto) minmax(${hs}px,auto)`);
- let y=0,n=0;for(let i=0;i<rows.length;i+=w){const g=rows.slice(i,i+w),q=Math.max(...g.map(r=>r.offsetHeight));if(y&&y+q>box.clientHeight-(land?0:58)){n++;y=0}y+=q;g.forEach(()=>pg.push(n))}
- const pages=n+1,to=rGoTo?V.findIndex(v=>v.x.id===rGoTo):-1;rGoTo="";cp=to>=0?pg[to]:Math.min(cp,n);rows.forEach((r,i)=>{if(pg[i]!==cp)r.remove()});(land?document.querySelector(".cpg"):box).append(add);
+ /* Grilla fija: los mismos lugares, del mismo alto, en todas las páginas y en PET y Tomografía. Si un texto no entra, se achica él. */
+ const rows=[...box.children],w=land?2:1,H=box.clientHeight-(land?0:58),k=Math.max(1,Math.floor(H/84)),pg=rows.map((r,i)=>Math.floor(i/(k*w)));box.style.setProperty("--rh",Math.floor(H/k)+"px");
+ const n=pg.at(-1),pages=n+1,to=rGoTo?V.findIndex(v=>v.x.id===rGoTo):-1;rGoTo="";cp=to>=0?pg[to]:Math.min(cp,n);rows.forEach((r,i)=>{if(pg[i]!==cp)r.remove();else r.querySelectorAll("textarea").forEach(grow)});(land?document.querySelector(".cpg .pager"):box).append(add);
  $("cNum").textContent=pages>1?`${cp+1}/${pages}`:"";$("cPrev").style.visibility=cp>0?"visible":"hidden";$("cNext").style.visibility=cp<pages-1?"visible":"hidden";
  rstVis();
 }
@@ -991,8 +995,8 @@ $("cCx").onclick=e=>{const b=e.target.closest("button");if(b){hush();cc=+b.datas
 $("cList").addEventListener("change",e=>{const r=e.target.closest(".cr");if(!r)return;const x=cfgList()[+r.dataset.i];if(e.target.classList.contains("cn")){const v=clean(e.target.value);if(v)x.n=v;e.target.value=x.n}else e.target.value=x.t=clean(e.target.value);grow(e.target);saveCfg();rstVis()});
 const clean=v=>v.replace(/\s+/g," ").trim();
 $("cList").addEventListener("input",e=>grow(e.target));
-/* Si al escribir una fila creció y la página ya no entra, se reparte de nuevo al terminar de editar. */
-$("cList").addEventListener("focusout",()=>setTimeout(()=>{const b=$("cList");if(!b.contains(document.activeElement)&&b.scrollHeight>b.clientHeight)cfgDraw()},300));
+/* Al tocar un texto achicado vuelve a 16 px: con menos, el iPhone agranda toda la pantalla. */
+$("cList").addEventListener("pointerdown",e=>{if(e.target.matches("textarea"))e.target.style.fontSize="16px"});$("cList").addEventListener("focusout",e=>{if(e.target.matches("textarea"))grow(e.target)});
 $("cList").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const i=+r.dataset.i,L=stepsOf(cm,cc);
  if(e.target.closest(".mi")||e.target.closest(".pl")){const up=!!e.target.closest(".pl"),L=cfgList(),x=L[i],st=(up?x.b>=120:x.b>120)?30:15;x.b=Math.max(5,Math.min(1800,(up?Math.floor(x.b/st)+1:Math.ceil(x.b/st)-1)*st));saveCfg();r.querySelector(".tm b").textContent=f(x.b);$("cSum").textContent=f(L.reduce((a,y)=>a+y.b,0));rstVis();return}
