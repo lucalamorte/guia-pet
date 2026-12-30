@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="pet-version" content="20261229105846">
+<meta name="pet-version" content="20261230134706">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
@@ -431,7 +431,7 @@ let CFG={},fd=null;/* fd: la ropa que está probando en "Vestir a Foxy", todaví
 const scale=(b,c)=>Math.max(5,Math.round(b*CX[c]/5)*5);
 const defMode=(m,c)=>m==="tc"?DEFT.map(x=>({...x,b:scale(x.b,c)})):DEF.filter(x=>(m==="sin"?x.s:x.c)>0).map(x=>({id:x.id,n:x.n,t:x.t,b:scale(m==="sin"?x.s:x.c,c)}));
 const stepsOf=(m,c)=>CFG[m+c]||defMode(m,c);
-function saveCfg(){hush();put("petCfg",CFG);if(get("petOwner",""))put("petCfgD",true);C.saveCfg(CFG)}
+function saveCfg(){hush();put("petCfg",CFG);if(get("petOwner",""))put("petCfgD",true);C.cfgN++;C.saveCfg(CFG)}
 /* Íconos: grilla de 24, trazo de 2, un solo color. */
 const IC={
 pet:'<circle cx="12" cy="5.500" r="2.800"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/><circle cx="12" cy="16" r="1.200" fill="currentColor"/>',
@@ -582,7 +582,7 @@ const H=()=>get("petHist",[]);
 CFG=get("petCfg",{});if(CFG.con||CFG.sin){if(CFG.con)CFG.con0=CFG.con;if(CFG.sin)CFG.sin0=CFG.sin;delete CFG.con;delete CFG.sin;put("petCfg",CFG)}
 /* Nube opcional (Firebase): si window.CLOUD existe, sincroniza historial por usuario. Sin él, todo queda local. */
 const PA='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>',PL='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const C={user:null,ready:false,save(){},del(){},saveCfg(){}};window.PET_C=C;
+const C={user:null,ready:false,cfgN:0,save(){},del(){},saveCfg(){}};window.PET_C=C;
 const CLOUDX=document.body.dataset.cloud==="1",cloudOn=()=>CLOUDX&&window.CLOUD!==false;
 const STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 /* Falta abajo lo que mide la barra de la hora, y la página ya empieza debajo de ella. */
@@ -844,7 +844,7 @@ $("fCol").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.datas
 $("fClr").onclick=()=>{fd={};foxDraw()};
 const fGo=n=>{fx=(fx+n+FXS.length)%FXS.length;foxDraw()};$("fPrev").onclick=()=>fGo(-1);$("fNext").onclick=$("fDog").onclick=()=>fGo(1);
 /* Se abre desde el menú o desde la percha del final, y vuelve a donde estaba. */
-let fEnd=false;const foxOpen=x=>{menu(false);fEnd=!!x;fx=x?FXS.indexOf(x):1;fd=Object.fromEntries(Object.entries(CFG.fox||{}).filter(([k,v])=>piece(k,v)));edSeen();foxDraw();show("fox")};
+let fEnd=false;const foxNow=()=>Object.fromEntries(Object.entries(CFG.fox||{}).filter(([k,v])=>piece(k,v))),foxOpen=x=>{menu(false);fEnd=!!x;fx=x?FXS.indexOf(x):1;fd=foxNow();edSeen();foxDraw();show("fox")};
 $("bFox").onclick=()=>foxOpen();$("eFox").onclick=()=>foxOpen(scene(last));
 const foxEnd=()=>{if($("end").classList.contains("show"))$("eDog").innerHTML=foxy(scene(last))},foxOut=()=>{fd=null;if(!fEnd)return home();show("end");foxEnd()},foxSet=o=>{if(Object.keys(o).length)CFG.fox=o;else delete CFG.fox;saveCfg()};
 $("fBack").onclick=()=>$("fSave").disabled?foxOut():ask("¿Salir sin guardar?","Foxy queda como estaba.","Seguir","Salir",foxOut);
@@ -1004,12 +1004,13 @@ $("cList").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)re
  if(e.target.closest(".rr")){if(!L[i].raro)cfgUndo("",()=>{const M=cfgList();M.forEach(z=>delete z.raro);M[i].raro=1;return`"Caso raro" pasó a: ${M[i].n}`});return}
  if(e.target.closest(".x")){if(L.length<=1)return;const id=L[i].id;ask("¿Borrar este paso?",L[i].n,"Cancelar","Borrar",()=>{const at=stepsOf(cm,cc).findIndex(z=>z.id===id);if(at>=0)cfgUndo("Paso borrado",()=>{const M=cfgList(),[x]=M.splice(at,1);if(x.raro)return rareTo(M,at)})})}});
 addEventListener("resize",()=>{if($("cfg").classList.contains("show"))cfgDraw()});
-window.addEventListener("pet-cfg",e=>{hush();CFG=e.detail||{};put("petCfg",CFG);if($("cfg").classList.contains("show"))cfgDraw();else if($("fox").classList.contains("show"))foxDraw();else if($("home").classList.contains("show"))home()});
+window.addEventListener("pet-cfg",e=>{hush();const eq=fd&&fKey(fd)===fKey(foxNow());CFG=e.detail||{};put("petCfg",CFG);if(eq)fd=foxNow();foxEnd();if($("cfg").classList.contains("show"))cfgDraw();else if($("fox").classList.contains("show"))foxDraw();else if($("home").classList.contains("show"))home()});
 
 /* Auto-actualización: al volver a la app, si hay una versión nueva publicada y no hay un estudio en curso, se recarga sola. */
 /* Se recarga una sola vez por versión: con mala señal podría volver a abrirse la copia guardada. */
 const verOf=t=>(t.match(/pet-version\W+content\W+(\d{14})\D/)||[])[1];window.petVer=verOf;
-async function upd(){if(run||location.protocol==="file:")return;try{const v=verOf(await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text()),cur=document.querySelector('meta[name="pet-version"]').content;if(v&&v!==cur&&sessionStorage.petUp!==v&&!run&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){sessionStorage.petUp=v;location.reload()}}catch(e){}}
+const foxNew=()=>!!fd&&fKey(fd)!==fKey(foxNow());/* Ropa sin guardar: no se recarga. */
+async function upd(){if(run||foxNew()||location.protocol==="file:")return;try{const v=verOf(await(await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"})).text()),cur=document.querySelector('meta[name="pet-version"]').content;if(v&&v!==cur&&sessionStorage.petUp!==v&&!run&&!foxNew()&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){sessionStorage.petUp=v;location.reload()}}catch(e){}}
 /* Copia para abrir sin internet (sw.js). */
 if(location.protocol!=="file:")navigator.serviceWorker?.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd()});setTimeout(upd,1500);
@@ -1036,15 +1037,19 @@ if(firebaseConfig.apiKey){
   C.del=t=>{const u=C.user?.uid;if(u)deleteDoc(doc(col(u),String(t))).then(()=>C.deleted(u,t)).catch(()=>{})};
   /* Ajustes de pasos: documento "_cfg" sin campo t, así no aparece en el historial (que se ordena por t). */
   C.saveCfg=c=>{const u=C.user?.uid,v=JSON.stringify(c);if(u)setDoc(doc(col(u),"_cfg"),{cfg:v}).then(()=>C.cfgSaved(u,v)).catch(()=>{})};
+  /* Al volver a la app trae lo que se cambió en otro dispositivo, así no se pisa con lo viejo. Si mientras tanto se guardó algo acá, vale lo de acá. */
+  let pulling=false;const pull=async()=>{const u=C.user?.uid,n=C.cfgN,L=k=>localStorage.getItem(k);if(!u||pulling||document.visibilityState!=="visible"||L("petCfgD")==="true")return;pulling=true;
+   try{const d=await getDoc(doc(col(u),"_cfg")),v=d.exists()&&d.data().cfg;if(v&&C.user?.uid===u&&C.cfgN===n&&L("petCfgD")!=="true"&&v!==L("petCfg")&&!document.getElementById("ask").open&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))window.dispatchEvent(new CustomEvent("pet-cfg",{detail:JSON.parse(v)}))}catch(e){}pulling=false};
+  document.addEventListener("visibilitychange",pull);addEventListener("focus",pull);
   document.getElementById("gIn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>window.dispatchEvent(new CustomEvent("pet-err",{detail:"No se pudo entrar. Probá de nuevo."})));
   document.getElementById("out").onclick=()=>{document.getElementById("menu").hidden=true;ask("¿Cerrar sesión?","Tu historial queda guardado en tu cuenta.","Cancelar","Cerrar",()=>{C.leaving=true;signOut(auth).catch(()=>{C.leaving=false})})};
   onAuthStateChanged(auth,async u=>{
    if(!u){window.dispatchEvent(new CustomEvent("pet-user",{detail:null}));return}
    /* Directo del servidor: sin conexión falla (hist queda en null) en vez de devolver una lista vacía que parecería todo borrado. */
    let hist=null;try{const q=await getDocsFromServer(query(col(u.uid),orderBy("t","desc"),limit(2000)));hist=q.docs.map(d=>d.data())}catch(e){}
-   let cfg=null,noCfg=false;try{const d=await getDoc(doc(col(u.uid),"_cfg"));noCfg=!d.exists();if(d.exists())cfg=JSON.parse(d.data().cfg)}catch(e){}
+   let cfg=null,noCfg=false;const n0=C.cfgN;try{const d=await getDoc(doc(col(u.uid),"_cfg"));noCfg=!d.exists();if(d.exists())cfg=JSON.parse(d.data().cfg)}catch(e){}
    window.dispatchEvent(new CustomEvent("pet-user",{detail:{uid:u.uid,name:(u.displayName||"").split(" ")[0]||"",hist}}));
-   if(localStorage.getItem("petCfgD")==="true")C.saveCfg(JSON.parse(localStorage.getItem("petCfg")||"{}"));else if(cfg)window.dispatchEvent(new CustomEvent("pet-cfg",{detail:cfg}));else if(noCfg&&Object.keys(JSON.parse(localStorage.getItem("petCfg")||"{}")).length)C.saveCfg(JSON.parse(localStorage.getItem("petCfg")));
+   if(localStorage.getItem("petCfgD")==="true")C.saveCfg(JSON.parse(localStorage.getItem("petCfg")||"{}"));else if(cfg&&C.cfgN===n0)window.dispatchEvent(new CustomEvent("pet-cfg",{detail:cfg}));else if(noCfg&&Object.keys(JSON.parse(localStorage.getItem("petCfg")||"{}")).length)C.saveCfg(JSON.parse(localStorage.getItem("petCfg")));
   });
  }catch(e){window.CLOUD=false;window.dispatchEvent(new CustomEvent("pet-user",{detail:null}))}
 }
